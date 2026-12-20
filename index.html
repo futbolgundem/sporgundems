@@ -1,28 +1,408 @@
-function coverSvgDataUri(category, outlet) {
-  const palettes = {
-    "Dış Basında Türkler": ["#7f1d1d", "#111827", "#fca5a5"],
-    "Kulüplerimiz Avrupa'da": ["#064e3b", "#0f172a", "#6ee7b7"],
-    "Transfer Radarı": ["#1e3a8a", "#0f172a", "#fde68a"],
-    "Avrupa Futbol Gündemi": ["#1f2937", "#090d16", "#d1d5db"],
-  };
-  const [c1, c2, accent] = palettes[category] || palettes["Avrupa Futbol Gündemi"];
-  const label = esc(category || "FUTBOL").slice(0, 26);
-  const sub = esc(outlet || "DIŞ BASIN").slice(0, 28);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="800" height="450" fill="url(#g)"/>
-    <circle cx="650" cy="225" r="135" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="3"/>
-    <line x1="650" y1="40" x2="650" y2="410" stroke="${accent}" stroke-opacity="0.16" stroke-width="2"/>
-    <rect x="44" y="44" width="210" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>
-    <text x="62" y="65" fill="#fff" font-family="sans-serif" font-size="14" font-weight="700">${label}</text>
-    <text x="44" y="368" fill="#fff" font-family="sans-serif" font-size="34" font-weight="800">SPORGÜNDEM</text>
-    <text x="44" y="402" fill="${accent}" font-family="sans-serif" font-size="16" font-weight="600">${sub}</text>
-  </svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SporGündem — Dış Basında Futbol</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #66635d;
+      --line: #e4e0d8;
+      --accent: #0f172a;
+      --warm: #6b3e1e;
+      --chip: #f1eee8;
+      --pos-bg: #e7f5ec; --pos-ink: #176636;
+      --crit-bg: #fceaea; --crit-ink: #9f1c1c;
+      --neu-bg: #efede8; --neu-ink: #47443f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
+      padding: 6px 8px; border-radius: 7px; letter-spacing: 0.04em;
+    }
+    .brand h1 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab:hover { background: var(--chip); color: var(--ink); }
+    .tab.active { background: var(--accent); color: #fff; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .subhead {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .search {
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--surface); font-size: 13px; min-width: 240px;
+    }
+    .kpi-bar {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; margin-bottom: 20px;
+    }
+    .kpi { padding: 14px 18px; border-right: 1px solid var(--line); }
+    .kpi:last-child { border-right: none; }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hero {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; margin-bottom: 18px; cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hero:hover { border-color: #c2bcb2; box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
+    .rank-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .rank {
+      width: 28px; height: 28px; border-radius: 999px; background: var(--warm); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+    .hero-title { margin: 0 0 10px; font-size: 28px; line-height: 1.22; letter-spacing: -0.02em; }
+    .hero-desc { margin: 0 0 12px; font-size: 15px; color: #363431; }
+    .hero-media {
+      border-radius: 12px; overflow: hidden; background: #0f172a;
+      min-height: 240px; position: relative; display: flex;
+    }
+    .hero-media img, .card-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: #c2bcb2; transform: translateY(-2px); }
+    .card-media { height: 160px; position: relative; background: #0f172a; overflow: hidden; }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { margin: 0 0 8px; font-size: 16px; line-height: 1.32; font-weight: 700; }
+    .card-desc { margin: 0 0 12px; font-size: 13px; color: #47443f; flex: 1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .cat { background: var(--chip); color: var(--ink); }
+    .outlet { background: var(--accent); color: #fff; }
+    .tone-Olumlu { background: var(--pos-bg); color: var(--pos-ink); }
+    .tone-Eleştirel { background: var(--crit-bg); color: var(--crit-ink); }
+    .tone-Nötr { background: var(--neu-bg); color: var(--neu-ink); }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto;
+    }
+    .empty {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 36px; text-align: center; color: var(--muted);
+    }
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 700px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border-radius: 16px; border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28); overflow-x: hidden;
+    }
+    .modal-img { width: 100%; height: 240px; object-fit: cover; display: block; background: #0f172a; }
+    .modal-inner { padding: 22px 24px 24px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .close-btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 600; flex-shrink: 0;
+    }
+    .modal-title { margin: 0 0 12px; font-size: 22px; line-height: 1.3; }
+    .modal ul { margin: 0 0 14px; padding-left: 18px; }
+    .modal li { margin-bottom: 6px; color: #2b2b2b; }
+    .ctx { font-size: 13px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .go-link {
+      background: var(--accent); color: #fff; text-decoration: none;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo">SG</span>
+        <h1>SporGündem</h1>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </div>
 
-function mediaBlock(item, cls) {
-  const fallback = coverSvgDataUri(item.category, parseOutlet(item));
-  const src = item.image || fallback;
-  return `<div class="${cls}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}'" /></div>`;
-}
+  <div class="wrap">
+    <div class="subhead">
+      <span id="status">Dış basında futbol · Yükleniyor...</span>
+      <input class="search" id="search" type="search" placeholder="Oyuncu, kulüp veya kaynak ara..." />
+    </div>
+
+    <div class="kpi-bar" id="kpis"></div>
+    <div id="hero"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <img class="modal-img" id="modal-img" alt="" />
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div class="badges" id="modal-meta"></div>
+          <button class="close-btn" id="close-modal" type="button">Kapat ✕</button>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <ul id="modal-bullets"></ul>
+        <div class="ctx" id="modal-ctx"></div>
+        <div class="modal-actions">
+          <span id="modal-foot" style="font-size:13px;color:var(--muted);"></span>
+          <a class="go-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      "Tümü",
+      "Dış Basında Türkler",
+      "Kulüplerimiz Avrupa'da",
+      "Avrupa Futbol Gündemi",
+      "Transfer Radarı",
+    ];
+    let activeCat = "Tümü";
+    let items = [];
+    let visibleItems = [];
+
+    const tabsEl = document.getElementById("tabs");
+    const kpisEl = document.getElementById("kpis");
+    const heroEl = document.getElementById("hero");
+    const gridEl = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const searchEl = document.getElementById("search");
+    const backdropEl = document.getElementById("backdrop");
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[m]));
+    }
+
+    function parseOutlet(item) {
+      return item.outlet || item.source || "Dış Basın";
+    }
+
+    function coverSvgDataUri(category, outlet) {
+      const palettes = {
+        "Dış Basında Türkler": ["#7f1d1d", "#111827", "#fca5a5"],
+        "Kulüplerimiz Avrupa'da": ["#064e3b", "#0f172a", "#6ee7b7"],
+        "Transfer Radarı": ["#1e3a8a", "#0f172a", "#fde68a"],
+        "Avrupa Futbol Gündemi": ["#1f2937", "#090d16", "#d1d5db"],
+      };
+      const [c1, c2, accent] = palettes[category] || palettes["Avrupa Futbol Gündemi"];
+      const label = esc(category || "FUTBOL").slice(0, 26);
+      const sub = esc(outlet || "DIŞ BASIN").slice(0, 28);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">` +
+        `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+        `<stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>` +
+        `</linearGradient></defs>` +
+        `<rect width="800" height="450" fill="url(#g)"/>` +
+        `<circle cx="650" cy="225" r="135" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="3"/>` +
+        `<line x1="650" y1="40" x2="650" y2="410" stroke="${accent}" stroke-opacity="0.16" stroke-width="2"/>` +
+        `<rect x="44" y="44" width="240" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>` +
+        `<text x="62" y="65" fill="#fff" font-family="sans-serif" font-size="14" font-weight="700">${label}</text>` +
+        `<text x="44" y="368" fill="#fff" font-family="sans-serif" font-size="34" font-weight="800">SPORGÜNDEM</text>` +
+        `<text x="44" y="402" fill="${accent}" font-family="sans-serif" font-size="16" font-weight="600">${sub}</text>` +
+        `</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function mediaBlock(item, cls) {
+      const fallback = coverSvgDataUri(item.category, parseOutlet(item));
+      const src = item.image || fallback;
+      return `<div class="${cls}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}'" /></div>`;
+    }
+
+    function renderKpis(list) {
+      const total = list.length;
+      const outlets = new Set(list.map(parseOutlet)).size;
+      const toneCounts = {};
+      const catCounts = {};
+      list.forEach(x => {
+        const t = x.tone || "Nötr";
+        toneCounts[t] = (toneCounts[t] || 0) + 1;
+        const c = x.category || "Gündem";
+        catCounts[c] = (catCounts[c] || 0) + 1;
+      });
+      const topTone = Object.entries(toneCounts).sort((a,b) => b[1]-a[1])[0] || ["Nötr", 0];
+      const topTonePct = total ? Math.round((topTone[1] / total) * 100) : 0;
+      const topCat = Object.entries(catCounts).sort((a,b) => b[1]-a[1])[0] || ["—", 0];
+
+      kpisEl.innerHTML = `
+        <div class="kpi"><div class="kpi-label">Haber</div><div class="kpi-val">${total}</div><div class="kpi-sub">Sadece futbol akışı</div></div>
+        <div class="kpi"><div class="kpi-label">Kaynak</div><div class="kpi-val">${outlets}</div><div class="kpi-sub">Farklı yayın organı</div></div>
+        <div class="kpi"><div class="kpi-label">Ton · En Büyük Pay</div><div class="kpi-val">${esc(topTone[0])} %${topTonePct}</div><div class="kpi-sub">${topTone[1]} başlıkta</div></div>
+        <div class="kpi"><div class="kpi-label">Öne Çıkan Başlık</div><div class="kpi-val" style="font-size:17px;">${esc(topCat[0])}</div><div class="kpi-sub">${topCat[1]} haber</div></div>
+      `;
+    }
+
+    function openModal(item) {
+      const fallback = coverSvgDataUri(item.category, parseOutlet(item));
+      const imgEl = document.getElementById("modal-img");
+      imgEl.src = item.image || fallback;
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
+      document.getElementById("modal-meta").innerHTML = `
+        <span class="badge cat">${esc(item.category || "Gündem")}</span>
+        <span class="badge outlet">${esc(parseOutlet(item))}</span>
+        <span class="badge tone-${esc(item.tone || "Nötr")}">${esc(item.tone || "Nötr")}</span>
+      `;
+      document.getElementById("modal-title").textContent = item.title || "";
+      document.getElementById("modal-bullets").innerHTML =
+        (item.bullets || []).map(b => `<li>${esc(b)}</li>`).join("");
+      document.getElementById("modal-ctx").textContent = item.context || "";
+      document.getElementById("modal-foot").textContent = `${parseOutlet(item)} · ${item.published_at || ""}`;
+      document.getElementById("modal-link").href = item.url || "#";
+      backdropEl.classList.add("open");
+      backdropEl.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      backdropEl.classList.remove("open");
+      backdropEl.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    backdropEl.addEventListener("click", (e) => { if (e.target === backdropEl) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    function renderTabs() {
+      tabsEl.innerHTML = CATEGORIES.map(c =>
+        `<button class="tab ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
+      ).join("");
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.onclick = () => { activeCat = btn.dataset.cat; renderTabs(); renderAll(); };
+      });
+    }
+
+    function renderAll() {
+      const q = searchEl.value.trim().toLowerCase();
+      visibleItems = items.filter(it => {
+        const catOk = activeCat === "Tümü" || it.category === activeCat;
+        const hay = `${it.title} ${it.outlet || ""} ${it.source} ${(it.bullets || []).join(" ")}`.toLowerCase();
+        return catOk && (!q || hay.includes(q));
+      });
+
+      renderKpis(visibleItems);
+
+      if (!visibleItems.length) {
+        heroEl.innerHTML = "";
+        gridEl.innerHTML = `<div class="empty" style="grid-column:1/-1;">Bu sekmede henüz kayıt yok.</div>`;
+        return;
+      }
+
+      const first = visibleItems[0];
+      const firstDesc = (first.bullets && first.bullets[0]) || "";
+      heroEl.innerHTML = `
+        <article class="hero" data-idx="0">
+          <div>
+            <div class="rank-row">
+              <span class="rank">1</span>
+              <span>${esc(first.published_at || "")} · ${esc(parseOutlet(first))}</span>
+            </div>
+            <h2 class="hero-title">${esc(first.title)}</h2>
+            <p class="hero-desc">${esc(firstDesc)}</p>
+            <div class="badges">
+              <span class="badge cat">${esc(first.category || "Gündem")}</span>
+              <span class="badge outlet">${esc(parseOutlet(first))}</span>
+              <span class="badge tone-${esc(first.tone || "Nötr")}">${esc(first.tone || "Nötr")}</span>
+            </div>
+          </div>
+          ${mediaBlock(first, "hero-media")}
+        </article>
+      `;
+
+      gridEl.innerHTML = visibleItems.slice(1).map((it, i) => {
+        const idx = i + 1;
+        const desc = (it.bullets && it.bullets[0]) || "";
+        return `
+          <article class="card" data-idx="${idx}">
+            ${mediaBlock(it, "card-media")}
+            <div class="card-body">
+              <div class="rank-row" style="margin-bottom:8px;">
+                <span class="rank" style="width:24px;height:24px;font-size:12px;">${idx + 1}</span>
+                <span>${esc(it.published_at || "")}</span>
+              </div>
+              <h3 class="card-title">${esc(it.title)}</h3>
+              <p class="card-desc">${esc(desc.length > 140 ? desc.slice(0, 140) + "…" : desc)}</p>
+              <div class="badges">
+                <span class="badge cat">${esc(it.category || "Gündem")}</span>
+                <span class="badge outlet">${esc(parseOutlet(it))}</span>
+                <span class="badge tone-${esc(it.tone || "Nötr")}">${esc(it.tone || "Nötr")}</span>
+              </div>
+              <div class="card-foot"><span>Özeti aç</span><span>→</span></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-idx]").forEach(el => {
+        el.onclick = () => openModal(visibleItems[Number(el.dataset.idx)]);
+      });
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("data/news.json?t=" + Date.now());
+        const raw = await res.json();
+        items = (Array.isArray(raw) ? raw : [])
+          .filter(x => x.source !== "SporGündem / Test")
+          .sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
+        const latest = items[0] ? items[0].published_at : "—";
+        statusEl.textContent = `Dış basında futbol · Son güncelleme: ${latest}`;
+      } catch (e) {
+        statusEl.textContent = "Veri okunamadı";
+      }
+      renderTabs();
+      renderAll();
+    }
+
+    searchEl.oninput = renderAll;
+    load();
+  </script>
+</body>
+</html>
