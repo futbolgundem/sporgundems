@@ -13,11 +13,11 @@ RSS_FEEDS = [
     ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
         "Google News / Türkler",
-        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)+football+-basketball+-basketbol+-NBA+-EuroLeague&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)+football+-basketball+-basketbol+-NBA+-EuroLeague+-quiz+-game+-betting+-odds+-stream+-highlights&hl=en-US&gl=US&ceid=US:en",
     ),
     (
         "Google News / Kulüpler Avrupa",
-        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-basketbol+-NBA+-EuroLeague&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-basketbol+-NBA+-EuroLeague+-betting+-odds+-stream&hl=en-US&gl=US&ceid=US:en",
     ),
     ("BBC Sport / İngiltere", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports / İngiltere", "https://www.skysports.com/rss/11095"),
@@ -26,24 +26,63 @@ RSS_FEEDS = [
 DATA_PATH = "data/news.json"
 MAX_ITEMS = 90
 
+BLOCKED_DOMAINS = {
+    "tff.org",
+    "talkbasket.net",
+    "youtube.com",
+    "youtu.be",
+    "tiktok.com",
+    "instagram.com",
+    "x.com",
+    "twitter.com",
+}
+
 BLOCKED_WORDS = {
-    # Diğer branşlar
+    # Canlı yayın / canlı takip / gol videosu / özet-video çağrısı
+    "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
+    "maç takibi", "dakika dakika", "gol izle", "gol videosu", "golleri izle",
+    "özet izle", "maç özeti", "video izle", "watch live", "live stream", "free stream",
+    "how to watch", "watch online", "highlights", "goal video", "watch goals",
+    "live blog", "live tracker", "match tracker", "score tracker",
+    # İddia / bahis / oran / kupon / alt-üst
+    "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "banko", "üst vs alt",
+    "alt/üst", "alt üst", "over/under", "betting", "odds", "bookmaker", "sportsbook",
+    "tipster", "accumulator", "acca", "parlay", "wager", "casino", "promo code",
+    # Quiz / oyun / test / bulmaca
+    "ben kimim", "who am i", "quiz", "testleri", "zeka oyunları", "beşte beş",
+    "bulmaca", "crossword", "trivia", "predictor", "fantasy",
+    # Branş dışı
     "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
-    "talkbasket", "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
+    "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
     "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
     # Kriminal / adliye / asayiş / siyaset
     "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
     "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
     "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
-    # TFF profil / alt lig / yerel gürültü
+    # TFF profil / alt lig / gürültü
     "oyuncu detayları tff", "türkiye futbol federasyonu resmi sitesi",
     "hüdayi enes erkek", "esenler erokspor", "bandırmaspor", "1. lig", "2. lig", "3. lig",
     "spor sporları", "yuvarlak masa.io",
-    # Sosyal medya / spam / affiliate
-    "youtube.com", "youtu.be", "tiktok.com", "instagram.com", "x.com", "twitter.com",
+    # Spam / affiliate
     "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık",
-    "how to watch", "live stream", "free stream", "mashable",
+    "mashable",
 }
+
+BLOCKED_URL_PATTERNS = (
+    "/games/",
+    "/quizzes/",
+    "/quiz/",
+    "/player-profile",
+    "/oyuncu-detay",
+    "who-am-i",
+    "/live/",
+    "/live-scores",
+    "/watch/",
+    "/video/",
+    "/highlights/",
+    "/betting/",
+    "/odds/",
+)
 
 FOOTBALL_SIGNALS = {
     "football", "soccer", "futbol", "goal", "gol", "transfer", "uefa", "fifa",
@@ -63,11 +102,19 @@ def clean_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def is_blocked_item(text: str, source: str = "") -> bool:
+def is_blocked_item(text: str, source: str = "", url: str = "") -> bool:
     low = (text or "").lower()
+    low_url = (url or "").lower()
+
+    if any(dom in low_url for dom in BLOCKED_DOMAINS):
+        return True
+    if any(pat in low_url for pat in BLOCKED_URL_PATTERNS):
+        return True
     if "@" in low and ("beğeni" in low or "görüntüleme" in low or "dakika önce" in low):
         return True
     if any(w in low for w in BLOCKED_WORDS):
+        return True
+    if re.search(r"\b(canlı|live)\b.*\b(takip|skor|izle|yayın|anlatım|tracker|stream)\b", low):
         return True
     if "Alerts" in source and not any(sig in low for sig in FOOTBALL_SIGNALS):
         return True
@@ -274,7 +321,7 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     root = ET.fromstring(xml_bytes)
     items = []
     for title_raw, link, desc_raw, pub_raw, rss_img in extract_entries(root):
-        if is_blocked_item(f"{title_raw} {desc_raw} {link}", source):
+        if is_blocked_item(f"{title_raw} {desc_raw} {link}", source, link):
             continue
         pub = parse_date(pub_raw)
         core_title, outlet = split_title_and_outlet(title_raw)
@@ -314,6 +361,7 @@ def main() -> None:
                         and not is_blocked_item(
                             f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}",
                             x.get("source", ""),
+                            x.get("url", ""),
                         )
                     ]
             except Exception:
