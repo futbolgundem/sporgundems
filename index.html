@@ -1,191 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SporGündem — Dış Futbol Akışı</title>
   <style>
     :root {
       --bg: #f6f5f2;
-      --surface: #ffffff;
-      --ink: #141413;
-      --muted: #666560;
-      --line: #e3e1da;
-      --accent: #0f5132;
-      --pos-bg: #e8f5ee;
-      --pos-fg: #146c43;
-      --neu-bg: #efeee9;
-      --neu-fg: #4b4a45;
-      --neg-bg: #fdecec;
-      --neg-fg: #b02a37;
+      --card: #ffffff;
+      --ink: #171717;
+      --muted: #666666;
+      --line: #e5e2dc;
+      --accent: #111111;
+      --chip: #efede8;
+      --pos-bg: #eaf6ee;
+      --pos-ink: #196b38;
+      --crit-bg: #fdecec;
+      --crit-ink: #a61b1b;
+      --neu-bg: #f1f0ec;
+      --neu-ink: #4b4b4b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.5;
     }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(246, 245, 242, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 18px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px;
     }
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 16px;
+    h1 { margin: 0; font-size: 22px; letter-spacing: 0.04em; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; font-size: 13px;
     }
-    .brand-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0 10px;
-    }
-    .brand {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-    .brand span { color: var(--accent); }
-    .meta-note {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tab, .tone-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .search {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      min-width: 190px;
-      color: var(--ink);
-    }
-    .feed {
-      padding: 18px 0 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--card); font-size: 14px; margin-bottom: 18px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px 18px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 12px; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .card-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
+    .card:hover { border-color: #bcb7ad; transform: translateY(-1px); }
+    .top { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-weight: 600; }
+    .cat { background: var(--chip); color: var(--ink); }
+    .outlet { background: #1f2937; color: #ffffff; }
+    .tone-Olumlu { background: var(--pos-bg); color: var(--pos-ink); }
+    .tone-Eleştirel { background: var(--crit-bg); color: var(--crit-ink); }
+    .tone-Nötr { background: var(--neu-bg); color: var(--neu-ink); }
+    .title { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+    ul { margin: 0 0 10px; padding-left: 18px; }
+    li { margin-bottom: 4px; color: #2b2b2b; }
+    .ctx { font-size: 13px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px; margin: 8px 0 12px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .open-btn {
+      color: var(--ink); text-decoration: none; font-weight: 600;
+      border: 1px solid var(--line); background: var(--bg); padding: 5px 10px; border-radius: 8px;
     }
-    .badge {
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .tone-Olumlu { background: var(--pos-bg); color: var(--pos-fg); }
-    .tone-Nötr { background: var(--neu-bg); color: var(--neu-fg); }
-    .tone-Eleştirel { background: var(--neg-bg); color: var(--neg-fg); }
-    .cat-pill {
-      background: var(--bg);
-      color: var(--ink);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      line-height: 1.32;
-      letter-spacing: -0.015em;
-    }
-    ul {
-      margin: 0 0 12px;
-      padding-left: 18px;
-      font-size: 14.5px;
-    }
-    li { margin-bottom: 4px; }
-    .context {
-      font-size: 13.5px;
-      color: var(--muted);
-      border-left: 3px solid var(--line);
-      padding-left: 10px;
-      margin-bottom: 12px;
-    }
-    .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
     .empty {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: 10px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 28px; text-align: center; color: var(--muted);
+    }
+    /* Modal */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15, 15, 15, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px; max-height: 86vh; overflow-y: auto;
+      background: var(--card); border-radius: 14px; padding: 24px; border: 1px solid var(--line);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .close-btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 600;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .go-link {
+      background: var(--accent); color: #fff; text-decoration: none;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap">
-      <div class="brand-row">
-        <div class="brand">SPOR<span>GÜNDEM</span></div>
-        <div class="meta-note" id="statusText">Yabancı basın otonom akışı</div>
+  <div class="wrap">
+    <header>
+      <h1>SPORGÜNDEM</h1>
+      <div class="meta" id="status">Yükleniyor...</div>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="search" type="search" placeholder="Oyuncu, kulüp, kaynak veya lig ara..." />
+    <div id="list"></div>
+  </div>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="top" id="modal-meta"></div>
+        <button class="close-btn" id="close-modal" type="button">Kapat ✕</button>
       </div>
-      <div class="controls">
-        <div class="tabs" id="categoryTabs"></div>
-        <input class="search" id="searchInput" type="search" placeholder="Oyuncu, kulüp, lig ara..." />
+      <h2 class="title" id="modal-title" style="font-size:22px;"></h2>
+      <ul id="modal-bullets"></ul>
+      <div class="ctx" id="modal-ctx"></div>
+      <div class="foot" id="modal-foot"></div>
+      <div class="modal-actions">
+        <a class="go-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
       </div>
     </div>
-  </header>
-
-  <main class="wrap">
-    <section class="feed" id="feed"></section>
-  </main>
+  </div>
 
   <script>
     const CATEGORIES = [
@@ -193,99 +128,133 @@
       "Dış Basında Türkler",
       "Kulüplerimiz Avrupa'da",
       "Avrupa Futbol Gündemi",
-      "Transfer Radarı"
+      "Transfer Radarı",
     ];
-
-    const FALLBACK_DATA = [
-      {
-        title: "İspanyol basını Arda Güler'in son haftadaki rolünü öne çıkardı",
-        category: "Dış Basında Türkler",
-        source: "Marca / İspanya",
-        tone: "Olumlu",
-        published_at: "2026-12-20 14:30",
-        bullets: [
-          "Son lig maçında oyuna girdikten sonraki hücum bağlantıları övgü aldı.",
-          "Teknik heyetin duran top ve ceza sahası çevresi kullanımını artırdığı vurgulandı.",
-          "Kulüp kaynakları oyuncunun gelişim planında sapma olmadığını aktardı."
-        ],
-        context: "Milli takımın merkez yaratıcılığı açısından dakika sürekliliği kritik. Devre arası rotasyonunda forma rekabeti yakından izlenecek.",
-        url: "#"
-      }
-    ];
-
+    let activeCat = "Tümü";
     let items = [];
-    let activeCategory = "Tümü";
-    let query = "";
+    let visibleItems = [];
+
+    const tabsEl = document.getElementById("tabs");
+    const listEl = document.getElementById("list");
+    const statusEl = document.getElementById("status");
+    const searchEl = document.getElementById("search");
+    const backdropEl = document.getElementById("backdrop");
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[m]));
+    }
+
+    function parseOutlet(item) {
+      if (item.outlet) return item.outlet;
+      const m = String(item.title || "").match(/^(.*?)\s+[-–—]\s+([^–—-]{2,50})$/);
+      return m ? m[2].trim() : (item.source || "Dış Basın");
+    }
+
+    function cleanDisplayTitle(item) {
+      if (item.outlet) return item.title;
+      const m = String(item.title || "").match(/^(.*?)\s+[-–—]\s+([^–—-]{2,50})$/);
+      return m ? m[1].trim() : item.title;
+    }
+
+    function openModal(item) {
+      const outlet = parseOutlet(item);
+      document.getElementById("modal-meta").innerHTML = `
+        <span class="badge cat">${esc(item.category || "Gündem")}</span>
+        <span class="badge outlet">${esc(outlet)}</span>
+        <span class="badge tone-${esc(item.tone || "Nötr")}">${esc(item.tone || "Nötr")}</span>
+      `;
+      document.getElementById("modal-title").textContent = cleanDisplayTitle(item);
+      document.getElementById("modal-bullets").innerHTML =
+        (item.bullets || []).map(b => `<li>${esc(b)}</li>`).join("");
+      document.getElementById("modal-ctx").textContent = item.context || "";
+      document.getElementById("modal-foot").innerHTML = `
+        <span>${esc(item.source || "")}</span>
+        <span>${esc(item.published_at || "")}</span>
+      `;
+      const linkEl = document.getElementById("modal-link");
+      linkEl.href = item.url || "#";
+      backdropEl.classList.add("open");
+      backdropEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      backdropEl.classList.remove("open");
+      backdropEl.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    backdropEl.addEventListener("click", (e) => { if (e.target === backdropEl) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
     function renderTabs() {
-      const el = document.getElementById("categoryTabs");
-      el.innerHTML = CATEGORIES.map(cat =>
-        `<button class="tab ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      tabsEl.innerHTML = CATEGORIES.map(c =>
+        `<button class="tab ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
       ).join("");
-      el.querySelectorAll(".tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderTabs();
-          renderFeed();
-        });
+      tabsEl.querySelectorAll(".tab").forEach(btn => {
+        btn.onclick = () => { activeCat = btn.dataset.cat; renderTabs(); renderList(); };
       });
     }
 
-    function renderFeed() {
-      const feed = document.getElementById("feed");
-      const q = query.trim().toLowerCase();
-      const filtered = items.filter(item => {
-        const catOk = activeCategory === "Tümü" || item.category === activeCategory;
-        const hay = `${item.title} ${item.source} ${(item.bullets || []).join(" ")} ${item.context || ""}`.toLowerCase();
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      visibleItems = items.filter(it => {
+        const catOk = activeCat === "Tümü" || it.category === activeCat;
+        const hay = `${it.title} ${it.outlet || ""} ${it.source} ${(it.bullets || []).join(" ")}`.toLowerCase();
         return catOk && (!q || hay.includes(q));
       });
 
-      if (!filtered.length) {
-        feed.innerHTML = `<div class="empty">Bu filtrede yayınlanmış kayıt bulunamadı.</div>`;
+      if (!visibleItems.length) {
+        listEl.innerHTML = `<div class="empty">Bu sekmede henüz kayıt yok. Güncelleme akışı çalıştıkça buraya düşecek.</div>`;
         return;
       }
 
-      feed.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div class="card-top">
-            <span class="cat-pill">${item.category}</span>
-            <span class="badge tone-${item.tone || "Nötr"}">${item.tone || "Nötr"}</span>
-            <span>${item.source}</span>
-            <span>•</span>
-            <span>${item.published_at || ""}</span>
-          </div>
-          <h2>${item.title}</h2>
-          <ul>${(item.bullets || []).map(b => `<li>${b}</li>`).join("")}</ul>
-          ${item.context ? `<div class="context">${item.context}</div>` : ""}
-          <div class="card-foot">
-            <span>Otonom özet</span>
-            <a href="${item.url || "#"}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
-          </div>
-        </article>
-      `).join("");
-    }
+      listEl.innerHTML = visibleItems.map((it, idx) => {
+        const outlet = parseOutlet(it);
+        const title = cleanDisplayTitle(it);
+        const bullets = (it.bullets || []).slice(0, 2).map(b => `<li>${esc(b)}</li>`).join("");
+        return `
+          <article class="card" data-idx="${idx}">
+            <div class="top">
+              <span class="badge cat">${esc(it.category || "Gündem")}</span>
+              <span class="badge outlet">${esc(outlet)}</span>
+              <span class="badge tone-${esc(it.tone || "Nötr")}">${esc(it.tone || "Nötr")}</span>
+              <span>${esc(it.published_at || "")}</span>
+            </div>
+            <h2 class="title">${esc(title)}</h2>
+            <ul>${bullets}</ul>
+            <div class="ctx">${esc(it.context || "")}</div>
+            <div class="foot">
+              <span>Otonom özet</span>
+              <span class="open-btn">Özeti oku →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
 
-    async function init() {
-      renderTabs();
-      document.getElementById("searchInput").addEventListener("input", e => {
-        query = e.target.value;
-        renderFeed();
+      listEl.querySelectorAll(".card").forEach(card => {
+        card.onclick = () => openModal(visibleItems[Number(card.dataset.idx)]);
       });
-
-      try {
-        const res = await fetch("./data/news.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("no json");
-        const data = await res.json();
-        items = Array.isArray(data) ? data : (data.items || []);
-        document.getElementById("statusText").textContent = `${items.length} kayıt • Son akış aktif`;
-      } catch {
-        items = FALLBACK_DATA;
-        document.getElementById("statusText").textContent = "Örnek veri modu (data/news.json bekleniyor)";
-      }
-      renderFeed();
     }
 
-    init();
+    async function load() {
+      try {
+        const res = await fetch("data/news.json?t=" + Date.now());
+        const raw = await res.json();
+        items = (Array.isArray(raw) ? raw : [])
+          .filter(x => x.source !== "SporGündem / Test")
+          .sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
+        statusEl.textContent = `${items.length} kayıt · En güncel üstte`;
+      } catch (e) {
+        statusEl.textContent = "Veri okunamadı";
+      }
+      renderTabs();
+      renderList();
+    }
+
+    searchEl.oninput = renderList;
+    load();
   </script>
 </body>
 </html>
