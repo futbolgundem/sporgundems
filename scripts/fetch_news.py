@@ -15,12 +15,16 @@ RSS_FEEDS = [
         "Google News / Türkler",
         "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)&hl=en-US&gl=US&ceid=US:en",
     ),
+    (
+        "Google News / Kulüpler Avrupa",
+        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)&hl=en-US&gl=US&ceid=US:en",
+    ),
     ("BBC Sport / İngiltere", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports / İngiltere", "https://www.skysports.com/rss/11095"),
 ]
 
 DATA_PATH = "data/news.json"
-MAX_ITEMS = 60
+MAX_ITEMS = 90
 
 
 def clean_html(text: str) -> str:
@@ -29,12 +33,22 @@ def clean_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def split_title_and_outlet(title: str) -> tuple[str, str]:
+    cleaned = clean_html(title)
+    m = re.match(r"^(.*?)\s+[-–—]\s+([^–—-]{2,50})$", cleaned)
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    return cleaned, ""
+
+
 def polish_tr(text: str) -> str:
     replacements = [
         (r"\bManchester Utd\b", "Manchester United"),
         (r"\bSpurs\b", "Tottenham"),
         (r"\bLa Liga\b", "LaLiga"),
         (r"\bChampions League\b", "Şampiyonlar Ligi"),
+        (r"\bEuropa League\b", "Avrupa Ligi"),
+        (r"\bConference League\b", "Konferans Ligi"),
         (r"\btransfer penceresi\b", "transfer dönemi"),
         (r"\bTürkler\b", "Türk futbolcular"),
     ]
@@ -61,6 +75,8 @@ def translate_to_tr(text: str) -> str:
 
 
 def classify_category(title: str, summary: str, source: str) -> str:
+    if "Kulüpler" in source:
+        return "Kulüplerimiz Avrupa'da"
     if "Türkler" in source:
         return "Dış Basında Türkler"
     blob = f"{title} {summary}".lower()
@@ -106,7 +122,7 @@ def parse_date(raw: str) -> str:
     return datetime.now(tr_tz).strftime("%Y-%m-%d %H:%M")
 
 
-def build_bullets(summary: str, title_tr: str, source: str) -> list[str]:
+def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> list[str]:
     base = summary if summary and summary.lower() != title_tr.lower() else ""
     parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if len(p.strip()) > 20]
     bullets = []
@@ -117,9 +133,10 @@ def build_bullets(summary: str, title_tr: str, source: str) -> list[str]:
         if len(bullets) == 3:
             break
     if not bullets:
+        kaynak = outlet or "dış basın"
         bullets = [
-            f"{source} kaynağında öne çıkan başlık: {title_tr}.",
-            "Gelişmenin ayrıntıları ve kulüp/oyuncu cephesindeki yansımalar dış basında izleniyor.",
+            f"{kaynak} haberinde öne çıkan başlık: {title_tr}.",
+            f"{category} başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor.",
         ]
     return bullets
 
@@ -167,20 +184,23 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     items = []
     for title_raw, link, desc_raw, pub_raw in extract_entries(root):
         pub = parse_date(pub_raw)
-        title_tr = translate_to_tr(title_raw)
-        bullets = build_bullets(desc_raw, title_tr, source)
+        core_title, outlet = split_title_and_outlet(title_raw)
+        title_tr = translate_to_tr(core_title)
+        outlet_tr = translate_to_tr(outlet) if outlet else source
         cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
+        bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
         tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
 
         items.append({
             "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
             "title": title_tr,
+            "outlet": outlet_tr,
             "category": cat,
             "source": source,
             "tone": tone,
             "published_at": pub,
             "bullets": bullets,
-            "context": f"{source} üzerinden derlenen dış basın özetidir; tam metin için kaynağa gidin.",
+            "context": f"{outlet_tr} üzerinden derlenen dış basın özeti; tam metin ve güncel ayrıntılar için kaynak bağlantısına geçin.",
             "url": link,
         })
     return items
@@ -212,7 +232,10 @@ def main() -> None:
         except Exception as exc:
             print(f"Feed error ({source}): {exc}")
 
-    merged = (fresh + existing)[:MAX_ITEMS]
+    merged = (fresh + existing)
+    merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    merged = merged[:MAX_ITEMS]
+
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
