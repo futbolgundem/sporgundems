@@ -104,7 +104,6 @@ def build_bullets(summary: str, title: str) -> list[str]:
 def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
     entries = []
 
-    # Standart RSS (<item>)
     for node in root.findall(".//item")[:15]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
@@ -116,12 +115,17 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
     if entries:
         return entries
 
-    # Atom / Google Alerts (<entry>)
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     for node in root.findall(".//atom:entry", ns)[:15]:
         title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
-        summary = clean_html(node.findtext("atom:content", default="", namespaces=ns) or node.findtext("atom:summary", default="", namespaces=ns))
-        pub = (node.findtext("atom:updated", default="", namespaces=ns) or node.findtext("atom:published", default="", namespaces=ns)).strip()
+        summary = clean_html(
+            node.findtext("atom:content", default="", namespaces=ns)
+            or node.findtext("atom:summary", default="", namespaces=ns)
+        )
+        pub = (
+            node.findtext("atom:updated", default="", namespaces=ns)
+            or node.findtext("atom:published", default="", namespaces=ns)
+        ).strip()
         link = ""
         link_el = node.find("atom:link[@href]", ns)
         if link_el is not None:
@@ -151,3 +155,49 @@ def fetch_feed(source: str, url: str) -> list[dict]:
         items.append({
             "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
             "title": title_tr,
+            "category": cat,
+            "source": source,
+            "tone": tone,
+            "published_at": pub,
+            "bullets": bullets,
+            "context": "Yabancı basın özetidir; ayrıntılar için kaynak bağlantısına bakın.",
+            "url": link,
+        })
+    return items
+
+
+def main() -> None:
+    existing = []
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            try:
+                loaded = json.load(f)
+                if isinstance(loaded, list):
+                    existing = loaded
+            except Exception:
+                existing = []
+
+    seen_ids = {item.get("id") for item in existing if item.get("id")}
+    seen_urls = {item.get("url") for item in existing if item.get("url")}
+
+    fresh = []
+    for source, url in RSS_FEEDS:
+        try:
+            for entry in fetch_feed(source, url):
+                if entry["id"] in seen_ids or entry["url"] in seen_urls:
+                    continue
+                seen_ids.add(entry["id"])
+                seen_urls.add(entry["url"])
+                fresh.append(entry)
+        except Exception as exc:
+            print(f"Feed error ({source}): {exc}")
+
+    merged = (fresh + existing)[:MAX_ITEMS]
+    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=2)
+    print(f"Added {len(fresh)} new items. Total: {len(merged)}")
+
+
+if __name__ == "__main__":
+    main()
