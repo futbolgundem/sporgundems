@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -24,7 +25,7 @@ RSS_FEEDS = [
 ]
 
 DATA_PATH = "data/news.json"
-MAX_ITEMS = 90
+MAX_ITEMS = 45
 
 BLOCKED_DOMAINS = {
     "tff.org",
@@ -96,6 +97,7 @@ FOOTBALL_SIGNALS = {
 }
 
 _TRANSLATE_CACHE = {}
+_TRANSLATE_FAILS = 0
 
 
 def clean_html(text: str) -> str:
@@ -149,29 +151,84 @@ def polish_tr(text: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
+def looks_english(text: str) -> bool:
+    low = (text or "").lower()
+    if not low:
+        return False
+    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+        return False
+    hits = re.findall(
+        r"\b(the|and|with|from|after|into|over|thrash|win|wins|draw|fc|united|city|to|for|in|on|of|at|as|by|his|her|their|late|point|lead|ahead)\b",
+        low,
+    )
+    return len(hits) >= 2
+
+
+def _google_gtx_tr(text: str, timeout: int = 8) -> str:
+    q = urllib.parse.quote(text[:800])
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q={q}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json,text/plain,*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if isinstance(data, list) and data and isinstance(data[0], list):
+        return "".join(part[0] for part in data[0] if part and part[0]).strip()
+    return ""
+
+
+def _mymemory_tr(text: str, timeout: int = 8) -> str:
+    q = urllib.parse.quote(text[:400])
+    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
+    req = urllib.request.Request(url, headers={"User-Agent": "SporGundemBot/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
+    if out and "MYMEMORY WARNING" not in out.upper():
+        return out
+    return ""
+
+
 def translate_to_tr(text: str) -> str:
+    global _TRANSLATE_FAILS
     text = (text or "").strip()
     if not text:
         return text
     if text in _TRANSLATE_CACHE:
         return _TRANSLATE_CACHE[text]
-    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text) and not re.search(
-        r"\b(the|and|with|from|after|into|over|thrash|win|draw|fc|united|city)\b",
-        text.lower(),
-    ):
+    if not looks_english(text):
         res = polish_tr(text)
         _TRANSLATE_CACHE[text] = res
         return res
+
     try:
-        q = urllib.parse.quote(text[:800])
-        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q={q}"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-        res = polish_tr(translated or text)
-    except Exception:
-        res = polish_tr(text)
+        translated = _google_gtx_tr(text, timeout=8)
+        if translated and translated.lower() != text.lower():
+            time.sleep(0.2)
+            res = polish_tr(translated)
+            _TRANSLATE_CACHE[text] = res
+            return res
+    except Exception as exc:
+        _TRANSLATE_FAILS += 1
+        if _TRANSLATE_FAILS <= 5:
+            print(f"Translate GTX error: {exc}")
+
+    try:
+        fallback = _mymemory_tr(text, timeout=8)
+        if fallback and fallback.lower() != text.lower():
+            res = polish_tr(fallback)
+            _TRANSLATE_CACHE[text] = res
+            return res
+    except Exception as exc:
+        _TRANSLATE_FAILS += 1
+        if _TRANSLATE_FAILS <= 5:
+            print(f"Translate MyMemory error: {exc}")
+
+    res = polish_tr(text)
     _TRANSLATE_CACHE[text] = res
     return res
 
@@ -283,7 +340,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
 
 def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
     entries = []
-    for node in root.findall(".//item")[:15]:
+    for node in root.findall(".//item")[:12]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
         raw_desc = node.findtext("description") or ""
@@ -296,7 +353,7 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
         return entries
 
     ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for node in root.findall(".//atom:entry", ns)[:15]:
+    for node in root.findall(".//atom:entry", ns)[:12]:
         title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
         raw_summary = (
             node.findtext("atom:content", default="", namespaces=ns)
@@ -354,6 +411,31 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     return items
 
 
+def sanitize_existing(loaded: list) -> list[dict]:
+    cleaned = []
+    translated_count = 0
+    for x in loaded:
+        if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
+            continue
+        url = x.get("url", "")
+        source = x.get("source", "")
+        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}"
+        if is_blocked_item(blob, source, url):
+            continue
+        if translated_count < 20:
+            old_t = x.get("title", "")
+            new_t = translate_to_tr(old_t)
+            if new_t != old_t:
+                x["title"] = new_t
+                translated_count += 1
+            old_bullets = x.get("bullets") or []
+            new_bullets = [translate_to_tr(b) for b in old_bullets if b]
+            if new_bullets:
+                x["bullets"] = new_bullets
+        cleaned.append(x)
+    return cleaned
+
+
 def main() -> None:
     existing = []
     if os.path.exists(DATA_PATH):
@@ -361,16 +443,7 @@ def main() -> None:
             try:
                 loaded = json.load(f)
                 if isinstance(loaded, list):
-                    existing = [
-                        x for x in loaded
-                        if isinstance(x, dict)
-                        and x.get("source") != "SporGündem / Test"
-                        and not is_blocked_item(
-                            f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}",
-                            x.get("source", ""),
-                            x.get("url", ""),
-                        )
-                    ]
+                    existing = sanitize_existing(loaded)
             except Exception:
                 existing = []
 
@@ -391,13 +464,4 @@ def main() -> None:
 
     merged = fresh + existing
     merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
-    merged = merged[:MAX_ITEMS]
-
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=2)
-    print(f"Added {len(fresh)} new items. Total: {len(merged)}")
-
-
-if __name__ == "__main__":
-    main()
+    merged = merged
