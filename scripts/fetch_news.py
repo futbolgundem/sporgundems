@@ -2,7 +2,6 @@ import hashlib
 import json
 import os
 import re
-import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -61,30 +60,24 @@ BLOCKED_URL_PATTERNS = (
 )
 
 BLOCKED_WORDS = {
-    # Oyuncu profili / istatistik kartları
     "player profile", "market value", "date of birth", "preferred foot",
     "contract expires", "appearances", "goals and assists", "career stats",
     "oyuncu detayları tff", "türkiye futbol federasyonu resmi sitesi",
     "hüdayi enes erkek", "esenler erokspor", "bandırmaspor", "1. lig", "2. lig", "3. lig",
     "spor sporları", "yuvarlak masa.io",
-    # Canlı yayın / canlı takip / gol videosu
     "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
     "maç takibi", "dakika dakika", "gol izle", "gol videosu", "golleri izle",
     "özet izle", "maç özeti", "video izle", "watch live", "live stream", "free stream",
     "how to watch", "watch online", "highlights", "goal video", "watch goals",
     "live blog", "live tracker", "match tracker", "score tracker",
-    # İddia / bahis / oran / kupon
     "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "banko", "üst vs alt",
     "alt/üst", "alt üst", "over/under", "betting", "odds", "bookmaker", "sportsbook",
     "tipster", "accumulator", "acca", "parlay", "wager", "casino", "promo code",
-    # Quiz / oyun / test
     "ben kimim", "who am i", "quiz", "testleri", "zeka oyunları", "beşte beş",
     "bulmaca", "crossword", "trivia", "predictor", "fantasy",
-    # Branş dışı
     "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
     "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
     "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
-    # Asayiş / siyaset / affiliate
     "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
     "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
     "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
@@ -114,7 +107,6 @@ def clean_html(text: str) -> str:
 def is_blocked_item(text: str, source: str = "", url: str = "") -> bool:
     low = (text or "").lower()
     low_url = (url or "").lower()
-
     if any(dom in low_url for dom in BLOCKED_DOMAINS):
         return True
     if any(pat in low_url for pat in BLOCKED_URL_PATTERNS):
@@ -157,80 +149,29 @@ def polish_tr(text: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
-def looks_english(text: str) -> bool:
-    low = (text or "").lower()
-    if not low:
-        return False
-    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
-        return False
-    eng_hits = re.findall(
-        r"\b(the|and|with|from|after|into|over|thrash|win|wins|draw|fc|united|city|to|for|in|on|of|at|as|by|his|her|their)\b",
-        low,
-    )
-    return len(eng_hits) >= 2
-
-
-def _google_gtx_tr(text: str, timeout: int = 12) -> str:
-    q = urllib.parse.quote(text[:900])
-    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q={q}"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json,text/plain,*/*",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    if isinstance(data, list) and data and isinstance(data[0], list):
-        return "".join(part[0] for part in data[0] if part and part[0]).strip()
-    return ""
-
-
-def _mymemory_tr(text: str, timeout: int = 12) -> str:
-    q = urllib.parse.quote(text[:450])
-    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
-    req = urllib.request.Request(url, headers={"User-Agent": "SporGundemBot/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
-    if out and "MYMEMORY WARNING" not in out.upper():
-        return out
-    return ""
-
-
 def translate_to_tr(text: str) -> str:
     text = (text or "").strip()
     if not text:
         return text
     if text in _TRANSLATE_CACHE:
         return _TRANSLATE_CACHE[text]
-    if not looks_english(text):
+    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text) and not re.search(
+        r"\b(the|and|with|from|after|into|over|thrash|win|draw|fc|united|city)\b",
+        text.lower(),
+    ):
         res = polish_tr(text)
         _TRANSLATE_CACHE[text] = res
         return res
-
-    for attempt in range(3):
-        try:
-            translated = _google_gtx_tr(text, timeout=12 + attempt * 4)
-            if translated and translated.lower() != text.lower():
-                time.sleep(0.35)
-                res = polish_tr(translated)
-                _TRANSLATE_CACHE[text] = res
-                return res
-        except Exception:
-            time.sleep(0.8 * (attempt + 1))
-
     try:
-        fallback = _mymemory_tr(text, timeout=12)
-        if fallback and fallback.lower() != text.lower():
-            res = polish_tr(fallback)
-            _TRANSLATE_CACHE[text] = res
-            return res
+        q = urllib.parse.quote(text[:800])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
+        res = polish_tr(translated or text)
     except Exception:
-        pass
-
-    res = polish_tr(text)
+        res = polish_tr(text)
     _TRANSLATE_CACHE[text] = res
     return res
 
@@ -261,19 +202,13 @@ def fetch_og_image(article_url: str) -> str:
         return ""
     try:
         req = urllib.request.Request(article_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            html = resp.read(65536).decode("utf-8", errors="ignore")
+        with urllib.request.urlopen(req, timeout=3) as resp:
+            html = resp.read(32768).decode("utf-8", errors="ignore")
         m = re.search(
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
             html,
             flags=re.IGNORECASE,
         )
-        if not m:
-            m = re.search(
-                r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']',
-                html,
-                flags=re.IGNORECASE,
-            )
         return m.group(1).strip() if m else ""
     except Exception:
         return ""
@@ -386,7 +321,7 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
 
 def fetch_feed(source: str, url: str) -> list[dict]:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SporGundemBot/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=15) as resp:
         xml_bytes = resp.read()
 
     root = ET.fromstring(xml_bytes)
@@ -419,24 +354,6 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     return items
 
 
-def sanitize_existing(loaded: list) -> list[dict]:
-    cleaned = []
-    for x in loaded:
-        if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
-            continue
-        url = x.get("url", "")
-        source = x.get("source", "")
-        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}"
-        if is_blocked_item(blob, source, url):
-            continue
-        x["title"] = translate_to_tr(x.get("title", ""))
-        bullets = [translate_to_tr(b) for b in (x.get("bullets") or []) if b]
-        if bullets:
-            x["bullets"] = bullets
-        cleaned.append(x)
-    return cleaned
-
-
 def main() -> None:
     existing = []
     if os.path.exists(DATA_PATH):
@@ -444,7 +361,16 @@ def main() -> None:
             try:
                 loaded = json.load(f)
                 if isinstance(loaded, list):
-                    existing = sanitize_existing(loaded)
+                    existing = [
+                        x for x in loaded
+                        if isinstance(x, dict)
+                        and x.get("source") != "SporGündem / Test"
+                        and not is_blocked_item(
+                            f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}",
+                            x.get("source", ""),
+                            x.get("url", ""),
+                        )
+                    ]
             except Exception:
                 existing = []
 
