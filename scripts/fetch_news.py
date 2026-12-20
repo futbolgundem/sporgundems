@@ -35,6 +35,10 @@ BLOCKED_WORDS = {
     "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
     "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
     "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
+    # TFF profil / alt lig / yerel gürültü
+    "oyuncu detayları tff", "türkiye futbol federasyonu resmi sitesi",
+    "hüdayi enes erkek", "esenler erokspor", "bandırmaspor", "1. lig", "2. lig", "3. lig",
+    "spor sporları", "yuvarlak masa.io",
     # Sosyal medya / spam / affiliate
     "youtube.com", "youtu.be", "tiktok.com", "instagram.com", "x.com", "twitter.com",
     "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık",
@@ -65,7 +69,6 @@ def is_blocked_item(text: str, source: str = "") -> bool:
         return True
     if any(w in low for w in BLOCKED_WORDS):
         return True
-    # Google Alerts'ta futbol sinyali hiç yoksa dışla
     if "Alerts" in source and not any(sig in low for sig in FOOTBALL_SIGNALS):
         return True
     return False
