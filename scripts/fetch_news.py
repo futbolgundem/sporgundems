@@ -2,10 +2,11 @@ import hashlib
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 
@@ -28,6 +29,7 @@ MAX_ITEMS = 90
 
 BLOCKED_DOMAINS = {
     "tff.org",
+    "footballparadise.com",
     "talkbasket.net",
     "youtube.com",
     "youtu.be",
@@ -35,46 +37,19 @@ BLOCKED_DOMAINS = {
     "instagram.com",
     "x.com",
     "twitter.com",
-    "footballparadise.com",
-}
-
-BLOCKED_WORDS = {
-    # Canlı yayın / canlı takip / gol videosu / özet-video çağrısı
-    "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
-    "maç takibi", "dakika dakika", "gol izle", "gol videosu", "golleri izle",
-    "özet izle", "maç özeti", "video izle", "watch live", "live stream", "free stream",
-    "how to watch", "watch online", "highlights", "goal video", "watch goals",
-    "live blog", "live tracker", "match tracker", "score tracker",
-    # İddia / bahis / oran / kupon / alt-üst
-    "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "banko", "üst vs alt",
-    "alt/üst", "alt üst", "over/under", "betting", "odds", "bookmaker", "sportsbook",
-    "tipster", "accumulator", "acca", "parlay", "wager", "casino", "promo code",
-    # Quiz / oyun / test / bulmaca
-    "ben kimim", "who am i", "quiz", "testleri", "zeka oyunları", "beşte beş",
-    "bulmaca", "crossword", "trivia", "predictor", "fantasy",
-    # Branş dışı
-    "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
-    "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
-    "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
-    # Kriminal / adliye / asayiş / siyaset
-    "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
-    "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
-    "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
-    # TFF profil / alt lig / gürültü
-    "oyuncu detayları tff", "türkiye futbol federasyonu resmi sitesi",
-    "hüdayi enes erkek", "esenler erokspor", "bandırmaspor", "1. lig", "2. lig", "3. lig",
-    "spor sporları", "yuvarlak masa.io",
-    # Spam / affiliate
-    "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık",
-    "mashable", "player profile", "market value", "preferred foot", "career stats",
 }
 
 BLOCKED_URL_PATTERNS = (
+    "/player/",
+    "/players/",
+    "/player-profile",
+    "/oyuncu-detay",
+    "/squad/",
+    "/stats/",
+    "/statistics/",
     "/games/",
     "/quizzes/",
     "/quiz/",
-    "/player-profile",
-    "/oyuncu-detay",
     "who-am-i",
     "/live/",
     "/live-scores",
@@ -83,11 +58,38 @@ BLOCKED_URL_PATTERNS = (
     "/highlights/",
     "/betting/",
     "/odds/",
-    "/players/", 
-    "/player/",
-    "/squad/", 
-    "/stats/",
 )
+
+BLOCKED_WORDS = {
+    # Oyuncu profili / istatistik kartları
+    "player profile", "market value", "date of birth", "preferred foot",
+    "contract expires", "appearances", "goals and assists", "career stats",
+    "oyuncu detayları tff", "türkiye futbol federasyonu resmi sitesi",
+    "hüdayi enes erkek", "esenler erokspor", "bandırmaspor", "1. lig", "2. lig", "3. lig",
+    "spor sporları", "yuvarlak masa.io",
+    # Canlı yayın / canlı takip / gol videosu
+    "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
+    "maç takibi", "dakika dakika", "gol izle", "gol videosu", "golleri izle",
+    "özet izle", "maç özeti", "video izle", "watch live", "live stream", "free stream",
+    "how to watch", "watch online", "highlights", "goal video", "watch goals",
+    "live blog", "live tracker", "match tracker", "score tracker",
+    # İddia / bahis / oran / kupon
+    "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "banko", "üst vs alt",
+    "alt/üst", "alt üst", "over/under", "betting", "odds", "bookmaker", "sportsbook",
+    "tipster", "accumulator", "acca", "parlay", "wager", "casino", "promo code",
+    # Quiz / oyun / test
+    "ben kimim", "who am i", "quiz", "testleri", "zeka oyunları", "beşte beş",
+    "bulmaca", "crossword", "trivia", "predictor", "fantasy",
+    # Branş dışı
+    "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
+    "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
+    "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
+    # Asayiş / siyaset / affiliate
+    "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
+    "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
+    "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
+    "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık", "mashable",
+}
 
 FOOTBALL_SIGNALS = {
     "football", "soccer", "futbol", "goal", "gol", "transfer", "uefa", "fifa",
@@ -99,6 +101,8 @@ FOOTBALL_SIGNALS = {
     "beşiktaş", "trabzonspor", "real madrid", "barcelona", "juventus", "inter",
     "arsenal", "liverpool", "manchester", "milan", "bayern", "maç", "teknik direktör",
 }
+
+_TRANSLATE_CACHE = {}
 
 
 def clean_html(text: str) -> str:
@@ -153,23 +157,82 @@ def polish_tr(text: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
+def looks_english(text: str) -> bool:
+    low = (text or "").lower()
+    if not low:
+        return False
+    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+        return False
+    eng_hits = re.findall(
+        r"\b(the|and|with|from|after|into|over|thrash|win|wins|draw|fc|united|city|to|for|in|on|of|at|as|by|his|her|their)\b",
+        low,
+    )
+    return len(eng_hits) >= 2
+
+
+def _google_gtx_tr(text: str, timeout: int = 12) -> str:
+    q = urllib.parse.quote(text[:900])
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q={q}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json,text/plain,*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if isinstance(data, list) and data and isinstance(data[0], list):
+        return "".join(part[0] for part in data[0] if part and part[0]).strip()
+    return ""
+
+
+def _mymemory_tr(text: str, timeout: int = 12) -> str:
+    q = urllib.parse.quote(text[:450])
+    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
+    req = urllib.request.Request(url, headers={"User-Agent": "SporGundemBot/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
+    if out and "MYMEMORY WARNING" not in out.upper():
+        return out
+    return ""
+
+
 def translate_to_tr(text: str) -> str:
     text = (text or "").strip()
     if not text:
         return text
-    q = urllib.parse.quote(text[:1000])
-    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    for _ in range(2):
+    if text in _TRANSLATE_CACHE:
+        return _TRANSLATE_CACHE[text]
+    if not looks_english(text):
+        res = polish_tr(text)
+        _TRANSLATE_CACHE[text] = res
+        return res
+
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-            if translated:
-                return polish_tr(translated)
+            translated = _google_gtx_tr(text, timeout=12 + attempt * 4)
+            if translated and translated.lower() != text.lower():
+                time.sleep(0.35)
+                res = polish_tr(translated)
+                _TRANSLATE_CACHE[text] = res
+                return res
         except Exception:
-            continue
-    return polish_tr(text)
+            time.sleep(0.8 * (attempt + 1))
+
+    try:
+        fallback = _mymemory_tr(text, timeout=12)
+        if fallback and fallback.lower() != text.lower():
+            res = polish_tr(fallback)
+            _TRANSLATE_CACHE[text] = res
+            return res
+    except Exception:
+        pass
+
+    res = polish_tr(text)
+    _TRANSLATE_CACHE[text] = res
+    return res
 
 
 def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
@@ -356,6 +419,24 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     return items
 
 
+def sanitize_existing(loaded: list) -> list[dict]:
+    cleaned = []
+    for x in loaded:
+        if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
+            continue
+        url = x.get("url", "")
+        source = x.get("source", "")
+        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}"
+        if is_blocked_item(blob, source, url):
+            continue
+        x["title"] = translate_to_tr(x.get("title", ""))
+        bullets = [translate_to_tr(b) for b in (x.get("bullets") or []) if b]
+        if bullets:
+            x["bullets"] = bullets
+        cleaned.append(x)
+    return cleaned
+
+
 def main() -> None:
     existing = []
     if os.path.exists(DATA_PATH):
@@ -363,15 +444,7 @@ def main() -> None:
             try:
                 loaded = json.load(f)
                 if isinstance(loaded, list):
-                    existing = [
-                        x for x in loaded
-                        if x.get("source") != "SporGündem / Test"
-                        and not is_blocked_item(
-                            f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}",
-                            x.get("source", ""),
-                            x.get("url", ""),
-                        )
-                    ]
+                    existing = sanitize_existing(loaded)
             except Exception:
                 existing = []
 
