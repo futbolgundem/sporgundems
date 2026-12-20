@@ -28,7 +28,7 @@ MAX_ITEMS = 90
 
 NON_FOOTBALL_WORDS = {
     "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
-    "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
+    "talkbasket", "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
     "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
 }
 
@@ -92,7 +92,10 @@ def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
         tag = el.tag.lower()
         if tag.endswith("thumbnail") or tag.endswith("content"):
             url = (el.attrib.get("url") or "").strip()
-            if url.startswith("http") and ("image" in el.attrib.get("type", "image") or any(ext in url.lower() for ext in [".jpg", ".jpeg", ".png", ".webp"])):
+            if url.startswith("http") and (
+                "image" in el.attrib.get("type", "image")
+                or any(ext in url.lower() for ext in [".jpg", ".jpeg", ".png", ".webp"])
+            ):
                 return url
         if tag.endswith("enclosure"):
             url = (el.attrib.get("url") or "").strip()
@@ -112,9 +115,17 @@ def fetch_og_image(article_url: str) -> str:
         req = urllib.request.Request(article_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=5) as resp:
             html = resp.read(65536).decode("utf-8", errors="ignore")
-        m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']', html, flags=re.IGNORECASE)
+        m = re.search(
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+            html,
+            flags=re.IGNORECASE,
+        )
         if not m:
-            m = re.search(r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']', html, flags=re.IGNORECASE)
+            m = re.search(
+                r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']',
+                html,
+                flags=re.IGNORECASE,
+            )
         return m.group(1).strip() if m else ""
     except Exception:
         return ""
@@ -270,7 +281,9 @@ def main() -> None:
                     existing = [
                         x for x in loaded
                         if x.get("source") != "SporGündem / Test"
-                        and not is_non_football(f"{x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}")
+                        and not is_non_football(
+                            f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}"
+                        )
                     ]
             except Exception:
                 existing = []
@@ -290,7 +303,7 @@ def main() -> None:
         except Exception as exc:
             print(f"Feed error ({source}): {exc}")
 
-    merged = (fresh + existing)
+    merged = fresh + existing
     merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
     merged = merged[:MAX_ITEMS]
 
