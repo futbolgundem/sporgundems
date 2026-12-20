@@ -26,10 +26,30 @@ RSS_FEEDS = [
 DATA_PATH = "data/news.json"
 MAX_ITEMS = 90
 
-NON_FOOTBALL_WORDS = {
+BLOCKED_WORDS = {
+    # Diğer branşlar
     "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
     "talkbasket", "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
     "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
+    # Kriminal / adliye / asayiş / siyaset
+    "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
+    "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
+    "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
+    # Sosyal medya / spam / affiliate
+    "youtube.com", "youtu.be", "tiktok.com", "instagram.com", "x.com", "twitter.com",
+    "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık",
+    "how to watch", "live stream", "free stream", "mashable",
+}
+
+FOOTBALL_SIGNALS = {
+    "football", "soccer", "futbol", "goal", "gol", "transfer", "uefa", "fifa",
+    "champions league", "europa league", "conference league", "premier league",
+    "la liga", "serie a", "bundesliga", "ligue 1", "süper lig", "super lig",
+    "arda güler", "arda guler", "kenan yıldız", "kenan yildiz", "hakan çalhanoğlu",
+    "ferdi kadıoğlu", "orkun kökçü", "zeki çelik", "can uzun", "enes ünal",
+    "kerem aktürkoğlu", "barış alper", "yunus akgün", "galatasaray", "fenerbahçe",
+    "beşiktaş", "trabzonspor", "real madrid", "barcelona", "juventus", "inter",
+    "arsenal", "liverpool", "manchester", "milan", "bayern", "maç", "teknik direktör",
 }
 
 
@@ -39,14 +59,21 @@ def clean_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def is_non_football(text: str) -> bool:
+def is_blocked_item(text: str, source: str = "") -> bool:
     low = (text or "").lower()
-    return any(w in low for w in NON_FOOTBALL_WORDS)
+    if "@" in low and ("beğeni" in low or "görüntüleme" in low or "dakika önce" in low):
+        return True
+    if any(w in low for w in BLOCKED_WORDS):
+        return True
+    # Google Alerts'ta futbol sinyali hiç yoksa dışla
+    if "Alerts" in source and not any(sig in low for sig in FOOTBALL_SIGNALS):
+        return True
+    return False
 
 
 def split_title_and_outlet(title: str) -> tuple[str, str]:
     cleaned = clean_html(title)
-    m = re.match(r"^(.*?)\s+[-–—]\s+([^–—-]{2,40})$", cleaned)
+    m = re.match(r"^(.*?)\s+(?:[-–—]|\|)\s+([^–—|\-]{2,40})$", cleaned)
     if m:
         candidate = m.group(2).strip()
         if "?" not in candidate and "!" not in candidate and len(candidate.split()) <= 4:
@@ -244,7 +271,7 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     root = ET.fromstring(xml_bytes)
     items = []
     for title_raw, link, desc_raw, pub_raw, rss_img in extract_entries(root):
-        if is_non_football(f"{title_raw} {desc_raw} {link}"):
+        if is_blocked_item(f"{title_raw} {desc_raw} {link}", source):
             continue
         pub = parse_date(pub_raw)
         core_title, outlet = split_title_and_outlet(title_raw)
@@ -281,8 +308,9 @@ def main() -> None:
                     existing = [
                         x for x in loaded
                         if x.get("source") != "SporGündem / Test"
-                        and not is_non_football(
-                            f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}"
+                        and not is_blocked_item(
+                            f"{x.get('url','')} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}",
+                            x.get("source", ""),
                         )
                     ]
             except Exception:
