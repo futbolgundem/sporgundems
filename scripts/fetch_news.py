@@ -35,6 +35,7 @@ BLOCKED_DOMAINS = {
     "instagram.com",
     "x.com",
     "twitter.com",
+    "footballparadise.com",
 }
 
 BLOCKED_WORDS = {
@@ -65,7 +66,7 @@ BLOCKED_WORDS = {
     "spor sporları", "yuvarlak masa.io",
     # Spam / affiliate
     "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık",
-    "mashable",
+    "mashable", "player profile", "market value", "preferred foot", "career stats",
 }
 
 BLOCKED_URL_PATTERNS = (
@@ -82,6 +83,10 @@ BLOCKED_URL_PATTERNS = (
     "/highlights/",
     "/betting/",
     "/odds/",
+    "/players/", 
+    "/player/",
+    "/squad/", 
+    "/stats/",
 )
 
 FOOTBALL_SIGNALS = {
@@ -152,16 +157,19 @@ def translate_to_tr(text: str) -> str:
     text = (text or "").strip()
     if not text:
         return text
-    try:
-        q = urllib.parse.quote(text[:1000])
-        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-        return polish_tr(translated or text)
-    except Exception:
-        return polish_tr(text)
+    q = urllib.parse.quote(text[:1000])
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
+            if translated:
+                return polish_tr(translated)
+        except Exception:
+            continue
+    return polish_tr(text)
 
 
 def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
