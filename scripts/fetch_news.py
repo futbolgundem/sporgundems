@@ -10,9 +10,13 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 
 RSS_FEEDS = [
+    ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
+    (
+        "Google News / Türkler",
+        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)&hl=en-US&gl=US&ceid=US:en",
+    ),
     ("BBC Sport / İngiltere", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports / İngiltere", "https://www.skysports.com/rss/11095"),
-    ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
 ]
 
 DATA_PATH = "data/news.json"
@@ -23,6 +27,21 @@ def clean_html(text: str) -> str:
     text = unescape(text or "")
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def polish_tr(text: str) -> str:
+    replacements = [
+        (r"\bManchester Utd\b", "Manchester United"),
+        (r"\bSpurs\b", "Tottenham"),
+        (r"\bLa Liga\b", "LaLiga"),
+        (r"\bChampions League\b", "Şampiyonlar Ligi"),
+        (r"\btransfer penceresi\b", "transfer dönemi"),
+        (r"\bTürkler\b", "Türk futbolcular"),
+    ]
+    out = text
+    for pattern, repl in replacements:
+        out = re.sub(pattern, repl, out, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", out).strip()
 
 
 def translate_to_tr(text: str) -> str:
@@ -36,12 +55,14 @@ def translate_to_tr(text: str) -> str:
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-        return translated or text
+        return polish_tr(translated or text)
     except Exception:
-        return text
+        return polish_tr(text)
 
 
-def classify_category(title: str, summary: str) -> str:
+def classify_category(title: str, summary: str, source: str) -> str:
+    if "Türkler" in source:
+        return "Dış Basında Türkler"
     blob = f"{title} {summary}".lower()
     if any(k in blob for k in [
         "arda guler", "arda güler", "kenan yildiz", "kenan yıldız",
@@ -51,21 +72,20 @@ def classify_category(title: str, summary: str) -> str:
         "yunus akgun", "yunus akgün", "can uzun", "atakan karazor",
         "eren dinkci", "eren dinkçi", "emirhan ilkhan", "enes unal", "enes ünal",
         "altay bayindir", "altay bayındır", "berke ozer", "berke özer",
-        "turkish", "türkiye"
     ]):
         return "Dış Basında Türkler"
-    if any(k in blob for k in ["galatasaray", "fenerbahce", "fenerbahçe", "besiktas", "beşiktaş", "trabzonspor", "super lig", "süper lig"]):
+    if any(k in blob for k in ["galatasaray", "fenerbahce", "fenerbahçe", "besiktas", "beşiktaş", "trabzonspor", "süper lig", "super lig"]):
         return "Kulüplerimiz Avrupa'da"
-    if any(k in blob for k in ["transfer", "contract", "loan", "bid", "deal", "signed", "move to", "fee", "january signings"]):
+    if any(k in blob for k in ["transfer", "sözleşme", "kiralık", "bonservis", "imza", "contract", "loan", "bid", "deal", "signed"]):
         return "Transfer Radarı"
     return "Avrupa Futbol Gündemi"
 
 
 def classify_tone(title: str, summary: str) -> str:
     blob = f"{title} {summary}".lower()
-    if any(k in blob for k in ["ban", "sack", "fired", "crisis", "injury", "defeat", "slammed", "critic", "concern", "charged", "relegation", "slips up"]):
+    if any(k in blob for k in ["ceza", "kovuldu", "kriz", "sakat", "yenilgi", "eleştiri", "ban", "sack", "crisis", "injury", "defeat", "slammed", "relegation"]):
         return "Eleştirel"
-    if any(k in blob for k in ["win", "wins", "extend", "deal", "praise", "boost", "record", "title", "qualified", "thriving"]):
+    if any(k in blob for k in ["galibiyet", "anlaşma", "övgü", "rekor", "şampiyon", "win", "wins", "extend", "deal", "praise", "record", "title", "thriving"]):
         return "Olumlu"
     return "Nötr"
 
@@ -86,24 +106,26 @@ def parse_date(raw: str) -> str:
     return datetime.now(tr_tz).strftime("%Y-%m-%d %H:%M")
 
 
-def build_bullets(summary: str, title: str) -> list[str]:
-    base = summary if summary and summary.lower() != title.lower() else title
-    parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if p.strip()]
+def build_bullets(summary: str, title_tr: str, source: str) -> list[str]:
+    base = summary if summary and summary.lower() != title_tr.lower() else ""
+    parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if len(p.strip()) > 20]
     bullets = []
     for p in parts:
         tr_p = translate_to_tr(p)
-        if tr_p and tr_p not in bullets:
+        if tr_p and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
             bullets.append(tr_p)
         if len(bullets) == 3:
             break
     if not bullets:
-        bullets = [translate_to_tr(title)]
+        bullets = [
+            f"{source} kaynağında öne çıkan başlık: {title_tr}.",
+            "Gelişmenin ayrıntıları ve kulüp/oyuncu cephesindeki yansımalar dış basında izleniyor.",
+        ]
     return bullets
 
 
 def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
     entries = []
-
     for node in root.findall(".//item")[:15]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
@@ -111,7 +133,6 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
         pub = (node.findtext("pubDate") or "").strip()
         if title and link:
             entries.append((title, link, desc, pub))
-
     if entries:
         return entries
 
@@ -134,7 +155,6 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
             link = urllib.parse.unquote(m.group(1)) if m else href
         if title and link:
             entries.append((title, link, summary, pub))
-
     return entries
 
 
@@ -148,8 +168,8 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     for title_raw, link, desc_raw, pub_raw in extract_entries(root):
         pub = parse_date(pub_raw)
         title_tr = translate_to_tr(title_raw)
-        bullets = build_bullets(desc_raw, title_raw)
-        cat = classify_category(f"{title_raw} {title_tr}", desc_raw)
+        bullets = build_bullets(desc_raw, title_tr, source)
+        cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
         tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
 
         items.append({
@@ -160,7 +180,7 @@ def fetch_feed(source: str, url: str) -> list[dict]:
             "tone": tone,
             "published_at": pub,
             "bullets": bullets,
-            "context": "Yabancı basın özetidir; ayrıntılar için kaynak bağlantısına bakın.",
+            "context": f"{source} üzerinden derlenen dış basın özetidir; tam metin için kaynağa gidin.",
             "url": link,
         })
     return items
@@ -173,7 +193,7 @@ def main() -> None:
             try:
                 loaded = json.load(f)
                 if isinstance(loaded, list):
-                    existing = loaded
+                    existing = [x for x in loaded if x.get("source") != "SporGündem / Test"]
             except Exception:
                 existing = []
 
