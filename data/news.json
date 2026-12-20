@@ -1,5 +1,20 @@
 [
   {
+    "id": "942add764497314e",
+    "title": "Oyun AÇIK! Mukiele, Sunderland vs Palace için birini geri çekiyor",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-20 18:19",
+    "image": "https://e1.365dm.com/26/12/1920x1080/skysports-sunderland-crystal-palace_7438395.jpg?20261220152213",
+    "bullets": [
+      "Nordi Mukiele, Crystal Palace ile Premier Lig karşılaşmasında Sunderland adına bir gol atıyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/watch/video/13626120/goal-n-mukiele-54-sunderland-1-2-crystal-palace"
+  },
+  {
     "id": "7cb0fa0f2c38b8c9",
     "title": "'Hayal kırıklığı ve utanç verici' - şimdi Bristol City için ne olacak?",
     "outlet": "BBC Sport / İngiltere",
@@ -74,22 +89,6 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/aberdeen-vs-celtic/report/558441"
-  },
-  {
-    "id": "f412ee7feb5c01c7",
-    "title": "Esenler Erokspor, Bandırmaspor'a 8 attı! Teknik direktör toplantıyı konuşmadan terk etti",
-    "outlet": "Google Alerts / Türkler",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Eleştirel",
-    "published_at": "2026-12-20 16:39",
-    "image": "",
-    "bullets": [
-      "dakikada Recep Niyaz'ın golüyle öne geçti.",
-      "Bandırmaspor, bir dakika sonra Tosin Kehinde'nin asistinde Enes ..."
-    ],
-    "context": "Google Alerts / Türkler üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.ensonhaber.com/1-ligde-farkli-skor-esenler-erokspor-bandirmaspora-8-atti-h1592658"
   },
   {
     "id": "c6ad6dd04e2da7c9",
@@ -493,6 +492,21 @@
     "url": "https://www.skysports.com/football/news/11095/13625933/roberto-de-zerbi-demands-answers-over-spurs-penalty-decision-we-will-wait-for-the-excuse"
   },
   {
+    "id": "f1a28a7a72c100a5",
+    "title": "Coventry, Bournemouth'un galibiyetsiz serisini uzatmak için geç puan kazandı",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Olumlu",
+    "published_at": "2026-12-19 23:00",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/89dd/live/e8172b20-fbde-11f1-857b-116d6e26972c.jpg",
+    "bullets": [
+      "Yedek Tatsuhiro Sakamoto'nun 89. dakikada attığı ekolayzır, Coventry City'nin Bournemouth'la deplasmanda 1-1 berabere kalmasını sağlarken, Marco Rose'un takımı tüm müsabakalarda altı maçtır galibiyet alamadı."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/videos/cmy8611vnp78o?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "d4d2c920b259e52e",
     "title": "Manchester City, Arsenal üzerindeki baskıyı sürdürmek için Hull'u yenerken Haaland iki gol attı",
     "outlet": "BBC Sport / İngiltere",
@@ -536,21 +550,6 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/videos/cmq5v990lle9o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "f1a28a7a72c100a5",
-    "title": "Coventry, Bournemouth'un galibiyetsiz serisini uzatmak için geç puan kazandı",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Olumlu",
-    "published_at": "2026-12-19 23:00",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/89dd/live/e8172b20-fbde-11f1-857b-116d6e26972c.jpg",
-    "bullets": [
-      "Yedek Tatsuhiro Sakamoto'nun 89. dakikada attığı ekolayzır, Coventry City'nin Bournemouth'la deplasmanda 1-1 berabere kalmasını sağlarken, Marco Rose'un takımı tüm müsabakalarda altı maçtır galibiyet alamadı."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/cmy8611vnp78o?at_medium=RSS&at_campaign=rss"
   },
   {
     "id": "cc9b9391f8d2dca2",
@@ -719,36 +718,6 @@
     ],
     "context": "OneFootball üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQ29mVnhra3BZUXZIb2xwbGZSV2Vwd0VReWZBWEtUcHlrb19SQ1pnNThuWFNmY2pTQ1hwRG5ac0txQ1lqSHJfanhWVmt2SEdBSTlucGxIYThORjA4RFVSbXZ0QkNvMXE2WG00X0ZRTjZVWDZNZExURDlTT0RxRk9RN0xyMHVRZTNYYXZSc1YxVV9SRllyczlwMVhIYWpCTjZxNUdlZ0oza1d5MUk?oc=5"
-  },
-  {
-    "id": "b0c3b42b05b59c20",
-    "title": "Arda Güler, Avrupa'nın Önemli Futbol İstatistiklerinde Lamine Yamal'ı Yendi",
-    "outlet": "yuvarlak masa.io",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-16 10:52",
-    "image": "",
-    "bullets": [
-      "Arda Güler, Büyük Avrupa Futbol İstatistikleri Roundtable.io'da Lamine Yamal'ı Yendi"
-    ],
-    "context": "yuvarlak masa.io üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOcGJXc1M2Z2UzNkJ5TGlLMml6N3VOLWd2SHNKQl8tYk5WcDdaUjhfdU9yTzZ4NEU5VVR0Q0pZakY5b0tROTV4R1FLQUFUdTNKdGNlcHJ0Q1ZSTktEc0wyMU9wMks3bkdvaGlCRzlkZW1VU3Y1LS1YUkZZVklBaGRDb2h6Z1UzcF9wZG1HcHc2LWppRkpBMWdhLW01LWdSWFhsXzhVa29TampFYUc5aFNNSVZBODNrR3Bxc0xER1V6Y0ZMR09XOU1maVpR?oc=5"
-  },
-  {
-    "id": "ff8f507bd7fbf43f",
-    "title": "Real Madrid'in yıldızı Arda Güler, Vinicius Jr.'ın Durumunu Daha da Karmaşık Hale Getiriyor",
-    "outlet": "yuvarlak masa.io",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-16 10:31",
-    "image": "",
-    "bullets": [
-      "Real Madrid'in yıldızı Arda Güler, Vinicius Jr.'ın Durumunu Daha Karmaşık Hale Getiriyor roundtable.io"
-    ],
-    "context": "yuvarlak masa.io üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQM1dYMUVSbUlGZVZmREtWd2JPM2EwS3F6MHJYX2xzRXpWRkZFZTU4YldVbmNSYW9IM2xkY0JYYzRwb1ZPOXQxeDFVOXB3Z0l5OFNrbGo4OUxuU3BJN0FVMENjWW42elFDUXNrSFg3Q1A2a3kzNzRYb0daQkRjbGZucjhyamdHY2N0TTRBMWZsbEhyM3BwZUtka1g0X3FyUnNISTZtUlZqMkhtMkhuMzg1ZGVTRzlvbkhYdXRxZjlZRmZxYzhyY3ZpTElXaFlmaEt4?oc=5"
   },
   {
     "id": "2edb952a0c718923",
@@ -935,22 +904,6 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/nottingham-forest-vs-everton/live/559602"
-  },
-  {
-    "id": "15e76d773ab5e3c0",
-    "title": "Kenan Yıldız, TuttoJuve.com Yılın Oyuncusu ödülünü üst üste ikinci sezonda kazandı",
-    "outlet": "Futbol imparatorunu anlayın",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Türkler",
-    "tone": "Olumlu",
-    "published_at": "2026-11-06 11:00",
-    "image": "",
-    "bullets": [
-      "Futbol imparatorunu anlayın haberinde öne çıkan başlık: Kenan Yıldız, TuttoJuve.com Yılın Oyuncusu ödülünü üst üste ikinci sezonda kazandı.",
-      "Dış Basında Türkler başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "Futbol imparatorunu anlayın üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9jeE1Sd1kxUEoxUEI4aW01UW1NOEJkdklCekQ3OVFZRXgwQTRBaDRKaGF5dWNSMGFuMjFLRlJ2UUt3TGhxbTZWNnFZZHc1Wmc?oc=5"
   },
   {
     "id": "91275a822817844e",
