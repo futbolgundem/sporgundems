@@ -464,4 +464,13 @@ def main() -> None:
 
     merged = fresh + existing
     merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
-    merged = merged
+  merged = merged[:MAX_ITEMS]
+
+    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=2)
+    print(f"Added {len(fresh)} new items. Total: {len(merged)}. Translate fails: {_TRANSLATE_FAILS}")
+
+
+if __name__ == "__main__":
+    main()
