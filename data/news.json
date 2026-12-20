@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Arda Güler ve Avrupa basınında Türk futbolcuların haftalık görünümü",
+    "category": "Dış Basında Türkler",
+    "source": "SporGündem / Test",
+    "tone": "Nötr",
+    "published_at": "2026-12-20 16:30",
+    "bullets": [
+      "İlk yayın testi için örnek kayıt eklendi.",
+      "Otomasyon bağlandığında yabancı basın akışı buraya düşecek.",
+      "Kategori sekmeleri ve arama kutusu bu dosya üzerinden çalışır."
+    ],
+    "context": "Vitrinin yayında olduğunu doğrulamak için ilk adım. Sonraki adımda gerçek RSS çekimi aktif edilecek.",
+    "url": "https://github.com"
+  }
+]
