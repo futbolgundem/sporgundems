@@ -13,11 +13,11 @@ RSS_FEEDS = [
     ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
         "Google News / Türkler",
-        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)+football+-basketball+-basketbol+-NBA+-EuroLeague&hl=en-US&gl=US&ceid=US:en",
     ),
     (
         "Google News / Kulüpler Avrupa",
-        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-basketbol+-NBA+-EuroLeague&hl=en-US&gl=US&ceid=US:en",
     ),
     ("BBC Sport / İngiltere", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports / İngiltere", "https://www.skysports.com/rss/11095"),
@@ -26,6 +26,12 @@ RSS_FEEDS = [
 DATA_PATH = "data/news.json"
 MAX_ITEMS = 90
 
+NON_FOOTBALL_WORDS = {
+    "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
+    "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
+    "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
+}
+
 
 def clean_html(text: str) -> str:
     text = unescape(text or "")
@@ -33,11 +39,18 @@ def clean_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def is_non_football(text: str) -> bool:
+    low = (text or "").lower()
+    return any(w in low for w in NON_FOOTBALL_WORDS)
+
+
 def split_title_and_outlet(title: str) -> tuple[str, str]:
     cleaned = clean_html(title)
-    m = re.match(r"^(.*?)\s+[-–—]\s+([^–—-]{2,50})$", cleaned)
+    m = re.match(r"^(.*?)\s+[-–—]\s+([^–—-]{2,40})$", cleaned)
     if m:
-        return m.group(1).strip(), m.group(2).strip()
+        candidate = m.group(2).strip()
+        if "?" not in candidate and "!" not in candidate and len(candidate.split()) <= 4:
+            return m.group(1).strip(), candidate
     return cleaned, ""
 
 
@@ -72,6 +85,39 @@ def translate_to_tr(text: str) -> str:
         return polish_tr(translated or text)
     except Exception:
         return polish_tr(text)
+
+
+def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
+    for el in node.iter():
+        tag = el.tag.lower()
+        if tag.endswith("thumbnail") or tag.endswith("content"):
+            url = (el.attrib.get("url") or "").strip()
+            if url.startswith("http") and ("image" in el.attrib.get("type", "image") or any(ext in url.lower() for ext in [".jpg", ".jpeg", ".png", ".webp"])):
+                return url
+        if tag.endswith("enclosure"):
+            url = (el.attrib.get("url") or "").strip()
+            if url.startswith("http") and "image" in el.attrib.get("type", ""):
+                return url
+    if raw_html:
+        m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw_html, flags=re.IGNORECASE)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
+def fetch_og_image(article_url: str) -> str:
+    if not article_url or "news.google.com" in article_url:
+        return ""
+    try:
+        req = urllib.request.Request(article_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            html = resp.read(65536).decode("utf-8", errors="ignore")
+        m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']', html, flags=re.IGNORECASE)
+        if not m:
+            m = re.search(r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']', html, flags=re.IGNORECASE)
+        return m.group(1).strip() if m else ""
+    except Exception:
+        return ""
 
 
 def classify_category(title: str, summary: str, source: str) -> str:
@@ -141,25 +187,28 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
     return bullets
 
 
-def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
+def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
     entries = []
     for node in root.findall(".//item")[:15]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
-        desc = clean_html(node.findtext("description") or "")
+        raw_desc = node.findtext("description") or ""
+        desc = clean_html(raw_desc)
         pub = (node.findtext("pubDate") or "").strip()
+        img = extract_rss_image(node, raw_desc)
         if title and link:
-            entries.append((title, link, desc, pub))
+            entries.append((title, link, desc, pub, img))
     if entries:
         return entries
 
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     for node in root.findall(".//atom:entry", ns)[:15]:
         title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
-        summary = clean_html(
+        raw_summary = (
             node.findtext("atom:content", default="", namespaces=ns)
             or node.findtext("atom:summary", default="", namespaces=ns)
         )
+        summary = clean_html(raw_summary)
         pub = (
             node.findtext("atom:updated", default="", namespaces=ns)
             or node.findtext("atom:published", default="", namespaces=ns)
@@ -170,8 +219,9 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str]]:
             href = (link_el.attrib.get("href") or "").strip()
             m = re.search(r"[?&]url=([^&]+)", href)
             link = urllib.parse.unquote(m.group(1)) if m else href
+        img = extract_rss_image(node, raw_summary)
         if title and link:
-            entries.append((title, link, summary, pub))
+            entries.append((title, link, summary, pub, img))
     return entries
 
 
@@ -182,7 +232,9 @@ def fetch_feed(source: str, url: str) -> list[dict]:
 
     root = ET.fromstring(xml_bytes)
     items = []
-    for title_raw, link, desc_raw, pub_raw in extract_entries(root):
+    for title_raw, link, desc_raw, pub_raw, rss_img in extract_entries(root):
+        if is_non_football(f"{title_raw} {desc_raw} {link}"):
+            continue
         pub = parse_date(pub_raw)
         core_title, outlet = split_title_and_outlet(title_raw)
         title_tr = translate_to_tr(core_title)
@@ -190,6 +242,7 @@ def fetch_feed(source: str, url: str) -> list[dict]:
         cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
         bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
         tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
+        image = rss_img or fetch_og_image(link)
 
         items.append({
             "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
@@ -199,8 +252,9 @@ def fetch_feed(source: str, url: str) -> list[dict]:
             "source": source,
             "tone": tone,
             "published_at": pub,
+            "image": image,
             "bullets": bullets,
-            "context": f"{outlet_tr} üzerinden derlenen dış basın özeti; tam metin ve güncel ayrıntılar için kaynak bağlantısına geçin.",
+            "context": f"{outlet_tr} üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
             "url": link,
         })
     return items
@@ -213,7 +267,11 @@ def main() -> None:
             try:
                 loaded = json.load(f)
                 if isinstance(loaded, list):
-                    existing = [x for x in loaded if x.get("source") != "SporGündem / Test"]
+                    existing = [
+                        x for x in loaded
+                        if x.get("source") != "SporGündem / Test"
+                        and not is_non_football(f"{x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}")
+                    ]
             except Exception:
                 existing = []
 
