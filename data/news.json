@@ -304,21 +304,6 @@
     "url": "https://www.skysports.com/football/news/11095/13626292/marcus-rashford-debate-every-word-of-roy-keane-and-micah-richards-heated-exchange-about-the-man-utd-player"
   },
   {
-    "id": "5c088466f28db259",
-    "title": "Arsenal, Noel'de Man Utd'u dipte bırakmak için beş gol yarışında öne geçti",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Olumlu",
-    "published_at": "2026-12-20 23:03",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/edb4/live/794d3630-fca6-11f1-b462-6bbda1ac84cb.jpg",
-    "bullets": [
-      "Son şampiyon Arsenal, Manchester United'ı 3-2 yenerek Premier Lig'in zirvesindeki altı puanlık liderliğini yeniden sağladı ve Noel'de Mauricio Pochettino'nun dip noktasında kaldı."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss"
-  },
-  {
     "id": "f109a41c7b298f1c",
     "title": "Sunderland puan kazanmak için geç kaldığı için Palace iki gollü liderliği boşa harcadı",
     "outlet": "BBC Sport / İngiltere",
@@ -332,6 +317,21 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/videos/cr4gn88p23xno?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "5c088466f28db259",
+    "title": "Arsenal, Noel'de Man Utd'u dipte bırakmak için beş gol yarışında öne geçti",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Olumlu",
+    "published_at": "2026-12-20 23:03",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/edb4/live/794d3630-fca6-11f1-b462-6bbda1ac84cb.jpg",
+    "bullets": [
+      "Son şampiyon Arsenal, Manchester United'ı 3-2 yenerek Premier Lig'in zirvesindeki altı puanlık liderliğini yeniden sağladı ve Noel'de Mauricio Pochettino'nun dip noktasında kaldı."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss"
   },
   {
     "id": "cdf6d06021552b53",
@@ -535,21 +535,6 @@
     "url": "https://www.livescore.com/en/news/football/serie-a/calhanoglu-two-others-will-return-to-inter-milan-for-italian-super-cup-the-laziali/"
   },
   {
-    "id": "dc84615c594c3026",
-    "title": "Duran, Aberdeen'de kazanmak için Celtic'i canlandırıyor",
-    "outlet": "Sky Sports / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Sky Sports / İngiltere",
-    "tone": "Olumlu",
-    "published_at": "2026-12-20 16:50",
-    "image": "https://e1.365dm.com/26/12/1920x1080/skysports-celtic-aberdeen-camilo_7438159.jpg?20261220123829",
-    "bullets": [
-      "Formda Camilo Duran, Celtic'in Aberdeen'de 3-0 kazanarak İskoçya Premier şampiyonluğu yarışında Rangers üzerindeki baskıyı sürdürmesine yardımcı oldu."
-    ],
-    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.skysports.com/football/aberdeen-vs-celtic/report/558441"
-  },
-  {
     "id": "c6ad6dd04e2da7c9",
     "title": "Sunderland latest: Another blow! Le Bris explains Brobbey absence",
     "outlet": "Sky Sports / İngiltere",
@@ -688,5 +673,20 @@
     ],
     "context": "NTVSpor üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.ntvspor.net/futbol/galeri-galatasaray-evinde-89da-yikildi-435071"
+  },
+  {
+    "id": "fb22b5bd8c78fc30",
+    "title": "Man Utd, Fenerbahce'nin sol bek oyuncusu Archie Brown için 19 milyon sterlinlik serbest kalma maddesini uygulamaya hazır",
+    "outlet": "Dave.Sport",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler Avrupa",
+    "tone": "Nötr",
+    "published_at": "2026-12-18 12:50",
+    "image": "",
+    "bullets": [
+      "Man Utd, Fenerbahce'nin sol bek oyuncusu Archie Brown Dave için 19 milyon sterlinlik serbest kalma maddesini uygulamaya hazır.Sport"
+    ],
+    "context": "Dave.Sport üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdzRpYmhqUHVJSG5JT3VXN0I1eWdzQk5Rc0pIQ3ljUmczWDJzYlE0RGoyUjI2Wm1CbGVRRW5QaXBHTFE1YURLNTRSZ0RjQmVNMmRGdVZJZzZlc2twaU84TXBoT2tVeW1hMkxJaWFtSm1POVlncjF1WDMwYldyQlVWVHJ1cGthN2hxTXZDd21naUFuUTQ?oc=5"
   }
 ]
