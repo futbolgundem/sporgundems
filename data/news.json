@@ -109,7 +109,7 @@
     "id": "a437f6458912bc9d",
     "title": "Sosyal medyadaki eleştirmenleri engelliyorum",
     "outlet": "Kerkez",
-    "category": "Transfer Radarı",
+    "category": "Avrupa Futbol Gündemi",
     "source": "BBC Sport / İngiltere",
     "tone": "Olumlu",
     "published_at": "2026-12-21 15:01",
@@ -139,7 +139,7 @@
     "id": "0eaf0b0dfe875dec",
     "title": "Neden 'iyi adam' Cushing Arsenal için mükemmel bir taktiksel uyumdur?",
     "outlet": "Sky Sports / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
+    "category": "Kulüplerimiz Avrupa'da",
     "source": "Sky Sports / İngiltere",
     "tone": "Nötr",
     "published_at": "2026-12-21 15:00",
@@ -212,22 +212,6 @@
     ],
     "context": "Inter.it üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQzlUalVGeDVRODZTOElyQ0locXYyX3dteHFLVnlDSzFjNFY1S3phVFJkalhrRGNrQktvZmx5cVMwVU9tUUVnTHpHZllwVGtuLUthd3RibE15RUI4WENteUpiNHRQMDRlWjduWFd6MEh6OFc0LS1DajdGYjJpcEpwVEhXeG1jNUV6c2lERzB3?oc=5"
-  },
-  {
-    "id": "14824fcfb4e9d526",
-    "title": "Şampiyonlar Ligi'ne kim katılmaya hak kazandı?",
-    "outlet": "Manchester United",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Google News / Kulüpler Avrupa",
-    "tone": "Olumlu",
-    "published_at": "2026-12-21 12:42",
-    "image": "",
-    "bullets": [
-      "Manchester United haberinde öne çıkan başlık: Şampiyonlar Ligi'ne kim katılmaya hak kazandı?.",
-      "Avrupa Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "Manchester United üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLURGVnJFa0FELXFCaXEyUjNDWnlqSUoxczVpWWIxTDl0LWVFY2NtZC1GeDNvcXl6RnRyTVJYeWxZVklOZjhuYUQ1M1pqSnY1UUV3NngxcWpiOFZycmE3TEUtQVhFdWNla05zd0Rua012MTZZQ0lMRXV6emdVUkhXTlZiRGFnYkJlQVVaSzlqZmhPczdRbE1ib2xtMFJsVDg?oc=5"
   },
   {
     "id": "c25ae6f1b933b092",
@@ -913,5 +897,20 @@
     ],
     "context": "LigaInsider üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdEpPWHpQdWJ3N285U2syczRDMzJZRDgzanBPU2JvVXRVYlRDamc1TXhWSkJWYlpTVERjNDBpMHltSEJLM2JuYVlkLXhrV3NFZDE3Tzh6bnRVQldNemZDNGFnOE1keW5PMFY4OU5rUUtEMTgxdXVkOGJ6Y09tY1oycFFNR3JaZ3Yx?oc=5"
+  },
+  {
+    "id": "362fd5b87ef5919e",
+    "title": "Enes Ünal - Oyuncu Profili 26/27",
+    "outlet": "Transfermarkt",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Türkler (ES)",
+    "tone": "Nötr",
+    "published_at": "2026-12-15 11:00",
+    "image": "",
+    "bullets": [
+      "Oyuncu profili 26/27 Transfermarkt"
+    ],
+    "context": "Transfermarkt üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41c0tUMkN5NE1CeF9HOUNIYXp2ZVNhb09BRDBrTGZFTHREVnduQWtJUlRZNXF6cXE1LWNpM1F5bVpFZG5MdTBfRTZNbmxuZ3NXeERyX1ZlckR5V1pMZlJacXVQRDk4cmRpcF85SQ?oc=5"
   }
 ]
