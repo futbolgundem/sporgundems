@@ -464,7 +464,7 @@ def main() -> None:
 
     merged = fresh + existing
     merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
-  merged = merged[:MAX_ITEMS]
+    merged = merged[:MAX_ITEMS]
 
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
