@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install translator
+        run: pip install -q deep-translator
+
       - name: Fetch RSS feeds
         run: python -u scripts/fetch_news.py
 
