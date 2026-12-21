@@ -85,7 +85,6 @@ RSS_FEEDS = [
 ]
 
 DATA_PATH = "data/news.json"
-META_PATH = "data/meta.json"
 MAX_ITEMS = 60
 
 BLOCKED_DOMAINS = {
@@ -385,7 +384,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
 
 def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
     entries = []
-    for node in root.findall(".//item")[:10]:
+    for node in root.findall(".//item")[:25]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
         raw_desc = node.findtext("description") or ""
@@ -398,7 +397,7 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
         return entries
 
     ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for node in root.findall(".//atom:entry", ns)[:10]:
+    for node in root.findall(".//atom:entry", ns)[:25]:
         title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
         raw_summary = (
             node.findtext("atom:content", default="", namespaces=ns)
@@ -520,18 +519,6 @@ def main() -> None:
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
-
-    tr_now = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d %H:%M")
-    meta = {
-        "last_run": tr_now,
-        "added": len(fresh),
-        "total": len(merged),
-        "translate_ok": _TRANSLATE_OK,
-        "translate_fails": _TRANSLATE_FAILS,
-    }
-    with open(META_PATH, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
-
     print(
         f"Added {len(fresh)} new items. Total: {len(merged)}. "
         f"Translate OK: {_TRANSLATE_OK}, Fails: {_TRANSLATE_FAILS}"
