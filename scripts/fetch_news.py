@@ -49,11 +49,11 @@ PLAYER_QUERY_CORE = (
 )
 
 RSS_FEEDS = [
+    ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
         "Google News / Almanya (Bundesliga)",
         "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
     ),
-    ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
         "Google News / Türkler (EN)",
         f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+football+-basketball+-NBA+-quiz+-betting+-odds+-stream+-highlights&hl=en-US&gl=US&ceid=US:en",
@@ -113,7 +113,6 @@ FOOTBALL_SIGNALS = {
 }
 
 FOREIGN_WORDS_RE = re.compile(
-    FOREIGN_WORDS_RE = re.compile(
     r"\b("
     r"the|and|with|from|after|into|over|thrash|late|point|ahead|"
     r"el|la|los|las|del|con|por|para|tras|ante|contra|"
@@ -121,7 +120,6 @@ FOREIGN_WORDS_RE = re.compile(
     r"il|lo|gli|le|dei|degli|delle|per|nel|nella"
     r")\b",
     re.IGNORECASE,
-)
 )
 
 TURKISH_MARKERS_RE = re.compile(
@@ -167,7 +165,6 @@ def split_title_and_outlet(title: str) -> tuple[str, str]:
         candidate = m.group(2).strip()
         if "?" not in candidate and "!" not in candidate and len(candidate.split()) <= 4:
             return m.group(1).strip(), candidate
-    # Sonunda bitişik duran yayın adı varsa (ör. "... Karaman und Çelik LIGablatt")
     m2 = re.match(r"^(.*?)\s+(LIGablatt|Marca|AS|Mundo Deportivo|Sky Sports|BBC Sport|Goal|ESPN)$", cleaned)
     if m2:
         return m2.group(1).strip(), m2.group(2).strip()
@@ -198,12 +195,10 @@ def needs_translation(text: str) -> bool:
     t = (text or "").strip()
     if len(t) < 4:
         return False
-    # Yabancı kelime/kalıp yakalanırsa özel isimlerde Türkçe harf olsa bile çevir
     if FOREIGN_WORDS_RE.search(t):
         return True
     if TURKISH_MARKERS_RE.search(t):
         return False
-    # Kısa/sıkı metinlerde Türkçe karakter yoksa yabancı say
     if not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{4,}", t):
         return True
     return False
@@ -240,7 +235,6 @@ def _gtx_tr(text: str) -> str:
 
 
 def translate_strict(text: str) -> str | None:
-    """Türkçeye çeviremezse veya hâlâ yabancı kalırsa None döner."""
     global _TRANSLATE_OK, _TRANSLATE_FAILS
     text = (text or "").strip()
     if not text:
@@ -262,8 +256,6 @@ def translate_strict(text: str) -> str | None:
             if out and out.lower() != text.lower():
                 time.sleep(0.15)
                 res = polish_tr(out)
-                if FOREIGN_WORDS_RE.search(res):
-                    continue
                 _TRANSLATE_CACHE[text] = res
                 _TRANSLATE_OK += 1
                 return res
@@ -322,7 +314,7 @@ def _normalize_ascii(s: str) -> str:
 def classify_category(title: str, summary: str, source: str) -> str:
     if "Kulüpler" in source:
         return "Kulüplerimiz Avrupa'da"
-    if "Türkler" in source or "İspanya" in source:
+    if "Türkler" in source or "İspanya" in source or "Almanya" in source:
         return "Dış Basında Türkler"
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
