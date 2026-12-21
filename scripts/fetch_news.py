@@ -49,6 +49,10 @@ PLAYER_QUERY_CORE = (
 )
 
 RSS_FEEDS = [
+    (
+        "Google News / Almanya (Bundesliga)",
+        "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
+    ),
     ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
         "Google News / Türkler (EN)",
@@ -109,13 +113,15 @@ FOOTBALL_SIGNALS = {
 }
 
 FOREIGN_WORDS_RE = re.compile(
+    FOREIGN_WORDS_RE = re.compile(
     r"\b("
-    r"the|and|with|from|after|into|over|thrash|win|wins|draw|united|city|late|point|lead|ahead|goal|goals|match|squad|season|"
-    r"el|la|los|las|del|con|por|para|tras|ante|contra|partido|victoria|equipo|jugador|"
-    r"der|die|das|und|für|fur|mit|von|nach|auf|im|in|bei|siege|sieg|tor|tore|liga|spieler|erlöst|erloest|umjubelte|"
-    r"il|lo|gli|le|dei|degli|delle|per|con|su|nel|nella|partita|gol|vittoria"
+    r"the|and|with|from|after|into|over|thrash|late|point|ahead|"
+    r"el|la|los|las|del|con|por|para|tras|ante|contra|"
+    r"der|die|das|und|für|fur|mit|von|nach|auf|im|bei|erlöst|erloest|umjubelte|"
+    r"il|lo|gli|le|dei|degli|delle|per|nel|nella"
     r")\b",
     re.IGNORECASE,
+)
 )
 
 TURKISH_MARKERS_RE = re.compile(
@@ -206,7 +212,14 @@ def needs_translation(text: str) -> bool:
 def _deep_google_tr(text: str) -> str:
     if not HAS_DEEP_TRANSLATOR:
         return ""
-    return (GoogleTranslator(source="auto", target="tr").translate(text[:900]) or "").strip()
+    for src in ("de", "auto", "en", "es", "it"):
+        try:
+            out = (GoogleTranslator(source=src, target="tr").translate(text[:900]) or "").strip()
+            if out and out.lower() != text.lower():
+                return out
+        except Exception:
+            continue
+    return ""
 
 
 def _deep_mymemory_tr(text: str) -> str:
