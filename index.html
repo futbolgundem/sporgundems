@@ -53,11 +53,6 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 12px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;
     }
-    .status-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .last-run {
-      background: var(--chip); color: var(--ink); padding: 4px 9px;
-      border-radius: 999px; font-weight: 600; letter-spacing: 0.01em; text-transform: none;
-    }
     .search {
       padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px;
       background: var(--surface); font-size: 13px; min-width: 240px;
@@ -171,10 +166,7 @@
 
   <div class="wrap">
     <div class="subhead">
-      <div class="status-group">
-        <span id="status">Dış basında futbol · Yükleniyor...</span>
-        <span class="last-run" id="last-run">Son bot taraması: —</span>
-      </div>
+      <span id="status">Dış basında futbol · Yükleniyor...</span>
       <input class="search" id="search" type="search" placeholder="Oyuncu, kulüp veya kaynak ara..." />
     </div>
 
@@ -219,7 +211,6 @@
     const heroEl = document.getElementById("hero");
     const gridEl = document.getElementById("grid");
     const statusEl = document.getElementById("status");
-    const lastRunEl = document.getElementById("last-run");
     const searchEl = document.getElementById("search");
     const backdropEl = document.getElementById("backdrop");
 
@@ -394,17 +385,6 @@
       });
     }
 
-    async function loadMeta() {
-      try {
-        const res = await fetch("data/meta.json?t=" + Date.now());
-        if (!res.ok) return;
-        const m = await res.json();
-        if (m && m.last_run && lastRunEl) {
-          lastRunEl.textContent = `Son bot taraması: ${m.last_run}`;
-        }
-      } catch (e) {}
-    }
-
     async function load() {
       try {
         const res = await fetch("data/news.json?t=" + Date.now());
@@ -413,11 +393,10 @@
           .filter(x => x.source !== "SporGündem / Test")
           .sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
         const latest = items[0] ? items[0].published_at : "—";
-        statusEl.textContent = `Dış basında futbol · Son haber: ${latest}`;
+        statusEl.textContent = `Dış basında futbol · Son güncelleme: ${latest}`;
       } catch (e) {
         statusEl.textContent = "Veri okunamadı";
       }
-      await loadMeta();
       renderTabs();
       renderAll();
     }
