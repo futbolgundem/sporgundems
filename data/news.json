@@ -70,7 +70,7 @@
     "image": "https://image.cnnturk.com/i/cnnturk/75/1200x675/6b28b0ecf44174a43f34c328.jpg",
     "bullets": [
       "Arda Güler asistiyle Real Madrid'i uçurdu · Araç kiralamak isteyenler dikkat!",
-      "PLEASE SELECT TWO DISTINCT LANGUAGES"
+      "LÜTFEN İKİ FARKLI DİL SEÇİNİZ"
     ],
     "context": "CNN Türk üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.cnnturk.com/spor/futbol/enes-unal-son-dakika-goluyle-getafeyi-kurtardi-3509898"
@@ -289,21 +289,6 @@
     "url": "https://www.bbc.co.uk/sport/football/articles/cj200r4ev26po?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "c6cbf121f8e9d99a",
-    "title": "Forest, Everton'a karşı galibiyet kazanmak için gergin bitişe dayandı",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Olumlu",
-    "published_at": "2026-12-20 23:30",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/781c/live/e6dff350-fc91-11f1-b462-6bbda1ac84cb.jpg",
-    "bullets": [
-      "Liam Delap maç cetvelinde yer alırken, Nottingham Forest City Ground'da Everton karşısında hak ettiği 2-1 galibiyetini alarak Premier Lig'in düşme bölgesinin beş puan ötesine geçti."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/cqn7088ev33eo?at_medium=RSS&at_campaign=rss"
-  },
-  {
     "id": "9e4045eb4fcdc48a",
     "title": "Rashford tartışması: Keane ve Richards'ın hararetli konuşmasının HER kelimesi",
     "outlet": "Sky Sports / İngiltere",
@@ -317,21 +302,6 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/news/11095/13626292/marcus-rashford-debate-every-word-of-roy-keane-and-micah-richards-heated-exchange-about-the-man-utd-player"
-  },
-  {
-    "id": "f109a41c7b298f1c",
-    "title": "Sunderland puan kazanmak için geç kaldığı için Palace iki gollü liderliği boşa harcadı",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-20 23:03",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d967/live/91664720-fc92-11f1-857b-116d6e26972c.jpg",
-    "bullets": [
-      "Kevin Danso'nun dramatik geç ekolayzırı, Sunderland'in iki gol gerideyken Premier Lig'den düşme rakipleri Crystal Palace'a karşı Stadium of Light'ta önemli bir puan kazanmasına yardımcı oluyor."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/cr4gn88p23xno?at_medium=RSS&at_campaign=rss"
   },
   {
     "id": "5c088466f28db259",
@@ -461,7 +431,7 @@
   },
   {
     "id": "e6f68062fd3b3893",
-    "title": "PLEASE SELECT TWO DISTINCT LANGUAGES",
+    "title": "LÜTFEN İKİ FARKLI DİL SEÇİNİZ",
     "outlet": "Sky Sports / İngiltere",
     "category": "Avrupa Futbol Gündemi",
     "source": "Sky Sports / İngiltere",
@@ -536,7 +506,7 @@
   },
   {
     "id": "7c865ee764d85a98",
-    "title": "PLEASE SELECT TWO DISTINCT LANGUAGES",
+    "title": "LÜTFEN İKİ FARKLI DİL SEÇİNİZ",
     "outlet": "Sky Sports / İngiltere",
     "category": "Avrupa Futbol Gündemi",
     "source": "Sky Sports / İngiltere",
@@ -641,22 +611,6 @@
     "url": "https://www.superhaber.com/amp/fenerbahcede-kerem-akturkoglu-eski-takimina-transfer-oluyor-591813"
   },
   {
-    "id": "4db267d612dff733",
-    "title": "Galatasaray 1-1 Corendon Alanyaspor",
-    "outlet": "GALATASARAY.ORG",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-20 14:47",
-    "image": "https://hlkiurt3.rocketcdn.com/news/999027be528d40b8b4170c4c70dea8cd.jpeg",
-    "bullets": [
-      "Yunus Akgün , Barış Alper Yılmaz , Deniz Gül.",
-      "Alanyaspor XI: Victor, Hadergjonaj, Lima, Aliti, Duarte, Maestro, Makouta, Fernandes, Enes, Hagi, Elia."
-    ],
-    "context": "GALATASARAY.ORG üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.galatasaray.org/haber/futbol/galatasaray-1-1-corendon-alanyaspor/61675"
-  },
-  {
     "id": "fc798b0e52851459",
     "title": "91. dakikada Hibernian skoru 2-1 yaptı ve ardından Enes Alić sahneye çıktı.",
     "outlet": "SportSport",
@@ -682,8 +636,7 @@
     "published_at": "2026-12-20 14:06",
     "image": "",
     "bullets": [
-      "Asist Barış Alper Yılmaz'dan.",
-      "Janis Hagi'nin yerine Ivan Cedric..."
+      "Asist Barış Alper Yılmaz'dan."
     ],
     "context": "The New York Times üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.nytimes.com/athletic/football/game/plays/alanyaspor-vs-galatasaray/KvKGYtwG4aTvpk9B/"
@@ -774,7 +727,7 @@
     "published_at": "2026-12-15 11:00",
     "image": "",
     "bullets": [
-      "Oyuncu profili 26/27 Transfermarkt"
+      "Transfer pazarı haberinde öne çıkan başlık: Enes Ünal - Oyuncu Profili 26/27."
     ],
     "context": "Transfer pazarı üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41c0tUMkN5NE1CeF9HOUNIYXp2ZVNhb09BRDBrTGZFTHREVnduQWtJUlRZNXF6cXE1LWNpM1F5bVpFZG5MdTBfRTZNbmxuZ3NXeERyX1ZlckR5V1pMZlJacXVQRDk4cmRpcF85SQ?oc=5"
@@ -796,7 +749,7 @@
   },
   {
     "id": "49434645a65f5f04",
-    "title": "Ipswich menajeri O'Neil'i kovdu",
+    "title": "Ipswich, menajer O'Neil'i kovdu",
     "outlet": "Sky Sports / İngiltere",
     "category": "Avrupa Futbol Gündemi",
     "source": "Sky Sports / İngiltere",
@@ -866,7 +819,7 @@
     "image": "",
     "bullets": [
       "UEFA Şampiyonlar Ligi",
-      "Shakhtar Donetsk - Fenerbahce Reuters Connect"
+      "ŞAHTAR DONETSK - FENERBAHÇE Reuters Connect"
     ],
     "context": "Reuters Bağlantısı üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQazMtRkNjSFdrVWxvakptX1pabGhkbXZmVXdsUHdmZ2NGSjBxSnlsamJuS3RhMC0yQ216b2g0QUlKZUppTm5YUEFQYXA1dEhZN2UzdWYyZ0wwMGtFaHBJcnlEUWZuSGIzeS1nekYzbDFVcklzNmo1WjZZVWd5bHpBNmVIWG4tQ2RJQ3JiWUI1YmZaNS0zYUdDZ0RWclZxZmxOQ1hHMWVYc3d2NERFLWltU3pmbDFqWEk2ZG1zU0NsVW1QM19aQWNpY3BjT05EVzJyZ3ZpTE9UaWM3ajQ?oc=5"
@@ -916,5 +869,50 @@
     ],
     "context": "Bolavip ABD üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZFZWQ1VCdEFHUEJTZkxlYmtSQmhYelVrZmlzSE1nNGRXUU54RzR4UENGVjdnTHJlU1M1YWxPcWxjblhWaE8xMzN4V1k1dy1KTWtQR3JVOEtRU1ZEVkJoWlRncEIzLWp5azhiXzVvQlUxbDY2SmpLbGhxai1LS1p5OC1lN05sOWJGanFpaTFwRGNHbm5WOUpGU3BFYktfWDdn0gGmAUFVX3lxTE96MXoxVFBxTml2Tnp3TF84NjRmYWFUekx2am00UE9jOWhRZUFrVW1XT1VEaVVEQkV0b09LX3c4S25qWV8yRS11dWRTTE9WcEdHZ0p5N3FXRElyRklqR0JSc0hxLWJlMUwyYUx3c3ZkcDlIckM0eWF1VzJGTGdpRUlKdXladDE0SEpndmlmekZBcndqbnYzNVJRQnIwUy04UzBEM2MxM3c?oc=5"
+  },
+  {
+    "id": "ab12ebb17692d6f3",
+    "title": "Liverpool, Şampiyonlar Ligi'nde Fenerbahce'ye gidecek 22 kişilik kadroyu belirledi",
+    "outlet": "Liverpool FC",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler Avrupa",
+    "tone": "Olumlu",
+    "published_at": "2026-11-03 11:00",
+    "image": "",
+    "bullets": [
+      "Liverpool, Şampiyonlar Ligi'nde Fenerbahce'ye gidecek Liverpool FC'nin 22 kişilik kadrosunu belirledi"
+    ],
+    "context": "Liverpool FC üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTkxwRzljNVBGS1RfSEl2Zkk1bWFldXBWVEV6RHJSMUFFaDRDTldJdGw2Wm9xdjRUN0dqY3VNS25tWms1ajI3cS1xaUJjMjc5R19Dd2N2ZlFFV09fOG1LSUhTZWJRWDJzWUd1SHdTNVZ5dDlpTzJNYUtlOFhocUVZMndOcWpTSEJ6YnQ5OHBwWEUydVZLTjhwazBkR0xWSjdqaHc?oc=5"
+  },
+  {
+    "id": "917f7a1567740f3f",
+    "title": "Şampiyonlar Ligi | Fenerbahce-Liverpool maçı öncesinde bilinmesi gereken 15 istatistik",
+    "outlet": "Liverpool FC",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler Avrupa",
+    "tone": "Olumlu",
+    "published_at": "2026-11-03 11:00",
+    "image": "",
+    "bullets": [
+      "Şampiyonlar Ligi | Fenerbahce-Liverpool Liverpool FC karşılaşması öncesinde bilinmesi gereken 15 istatistik"
+    ],
+    "context": "Liverpool FC üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMHRGNU5ueFJWUWx0MFN3ZzU0bi0zZlBmcEJuQS1ORlRNOWpKd0ZKc2QxRk8tSFpxcGtrRDQxY2NZUl9jT25iZnVGZWhKOC03aFY1d0N1THRNckc5Vmg1TEhvOFpuVU00aDltbHhsd2xDa1paWEo2MXFDTGRVcTc3dEtMLXc?oc=5"
+  },
+  {
+    "id": "5080cdb16aeb976a",
+    "title": "Kenan Yıldız",
+    "outlet": "Virgilio",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Türkler (IT)",
+    "tone": "Nötr",
+    "published_at": "2026-10-26 14:56",
+    "image": "",
+    "bullets": [
+      "Kenan Yıldız Virgilio"
+    ],
+    "context": "Virgilio üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51RlZrU2pXVjFYdEJod1Q2Qm1tUFZ2eXM4R3NDUlBnNlh3U1VuX3BRT1Z5MlNOdWZmNGtHNFk4OVByTzhFTnVkSDhoaUhGZjZzczlEM0FNNmEzRWY3UnJrS2VhRzRJTGdPU202MQ?oc=5"
   }
 ]
