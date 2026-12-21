@@ -232,7 +232,7 @@ def _gtx_tr(text: str) -> str:
     q = urllib.parse.quote(text[:800])
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=8) as resp:
+    with urllib.request.urlopen(req, timeout=6) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     if isinstance(data, list) and data and isinstance(data[0], list):
         return "".join(part[0] for part in data[0] if part and part[0]).strip()
@@ -259,7 +259,7 @@ def translate_strict(text: str) -> str | None:
         try:
             out = fn(text)
             if out and out.lower() != text.lower():
-                time.sleep(0.15)
+                time.sleep(0.05)
                 res = polish_tr(out)
                 _TRANSLATE_CACHE[text] = res
                 _TRANSLATE_OK += 1
@@ -299,8 +299,8 @@ def fetch_og_image(article_url: str) -> str:
         return ""
     try:
         req = urllib.request.Request(article_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=3) as resp:
-            html = resp.read(32768).decode("utf-8", errors="ignore")
+        with urllib.request.urlopen(req, timeout=2) as resp:
+            html = resp.read(24576).decode("utf-8", errors="ignore")
         m = re.search(
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
             html,
@@ -371,7 +371,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
         tr_p = translate_strict(p)
         if tr_p and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
             bullets.append(tr_p)
-        if len(bullets) == 3:
+        if len(bullets) == 2:
             break
     if not bullets:
         kaynak = outlet or "dış basın"
@@ -384,7 +384,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
 
 def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
     entries = []
-    for node in root.findall(".//item")[:25]:
+    for node in root.findall(".//item")[:12]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
         raw_desc = node.findtext("description") or ""
@@ -397,7 +397,7 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
         return entries
 
     ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for node in root.findall(".//atom:entry", ns)[:25]:
+    for node in root.findall(".//atom:entry", ns)[:12]:
         title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
         raw_summary = (
             node.findtext("atom:content", default="", namespaces=ns)
@@ -420,9 +420,9 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
     return entries
 
 
-def fetch_feed(source: str, url: str) -> list[dict]:
+def fetch_feed(source: str, url: str, og_budget: list[int]) -> list[dict]:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SporGundemBot/1.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=12) as resp:
         xml_bytes = resp.read()
 
     root = ET.fromstring(xml_bytes)
@@ -440,7 +440,11 @@ def fetch_feed(source: str, url: str) -> list[dict]:
         cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
         bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
         tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
-        image = rss_img or fetch_og_image(link)
+
+        image = rss_img
+        if not image and og_budget[0] > 0:
+            og_budget[0] -= 1
+            image = fetch_og_image(link)
 
         items.append({
             "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
@@ -468,19 +472,23 @@ def sanitize_existing(loaded: list) -> list[dict]:
         blob = f"{url} {x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}"
         if is_blocked_item(blob, source, url):
             continue
-        title_tr = translate_strict(x.get("title", ""))
+        title_tr = x.get("title", "")
+        if needs_translation(title_tr):
+            tr = translate_strict(title_tr)
+            if tr:
+                title_tr = tr
         if not title_tr or is_hallucinated_club_transfer(title_tr, source):
             continue
         x["title"] = title_tr
         x["category"] = classify_category(title_tr, " ".join(x.get("bullets") or []), source)
         new_bullets = []
         for b in (x.get("bullets") or []):
-            tr_b = translate_strict(b)
-            if tr_b:
-                new_bullets.append(tr_b)
-        if not new_bullets:
-            new_bullets = [f"{x.get('outlet') or 'Dış basın'} haberinde öne çıkan başlık: {title_tr}."]
-        x["bullets"] = new_bullets
+            if needs_translation(b):
+                tr_b = translate_strict(b)
+                new_bullets.append(tr_b or b)
+            else:
+                new_bullets.append(b)
+        x["bullets"] = new_bullets or [f"{x.get('outlet') or 'Dış basın'} haberinde öne çıkan başlık: {title_tr}."]
         cleaned.append(x)
     return cleaned
 
@@ -500,10 +508,11 @@ def main() -> None:
     seen_ids = {item.get("id") for item in existing if item.get("id")}
     seen_urls = {item.get("url") for item in existing if item.get("url")}
 
+    og_budget = [15]
     fresh = []
     for source, url in RSS_FEEDS:
         try:
-            for entry in fetch_feed(source, url):
+            for entry in fetch_feed(source, url, og_budget):
                 if entry["id"] in seen_ids or entry["url"] in seen_urls:
                     continue
                 seen_ids.add(entry["id"])
