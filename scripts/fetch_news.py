@@ -472,5 +472,4 @@ def main() -> None:
     print(f"Added {len(fresh)} new items. Total: {len(merged)}. Translate fails: {_TRANSLATE_FAILS}")
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()
