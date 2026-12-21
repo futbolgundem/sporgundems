@@ -10,7 +10,12 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 
-# Avrupa'da oynayan Türk futbolcular (istediğin ismi buraya ekleyebilirsin)
+try:
+    from deep_translator import GoogleTranslator, MyMemoryTranslator
+    HAS_DEEP_TRANSLATOR = True
+except Exception:
+    HAS_DEEP_TRANSLATOR = False
+
 TURKISH_PLAYERS = [
     "Arda Güler", "Arda Guler",
     "Kenan Yıldız", "Kenan Yildiz",
@@ -103,6 +108,7 @@ FOOTBALL_SIGNALS = {
 }
 
 _TRANSLATE_CACHE = {}
+_TRANSLATE_OK = 0
 _TRANSLATE_FAILS = 0
 
 
@@ -158,92 +164,75 @@ def polish_tr(text: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
-def looks_foreign(text: str) -> bool:
-    low = (text or "").strip().lower()
-    if not low or len(low) < 4:
-        return False
-    # Zaten Türkçe karakter yoğunluğu yüksekse çevirmeye gerek yok
-    tr_chars = len(re.findall(r"[ğüşıöçĞÜŞİÖÇ]", text))
-    if tr_chars >= 2:
-        return False
-    return bool(re.search(r"[a-zA-Z]{3,}", low))
+def is_probably_turkish(text: str) -> bool:
+    if not text:
+        return True
+    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+        return True
+    low = text.lower()
+    tr_words = re.findall(
+        r"\b(ve|ile|için|bir|bu|de|da|olarak|sonra|önce|karşı|maç|maçı|gol|galibiyet|yenilgi|teknik|direktör|kulüp|haberinde)\b",
+        low,
+    )
+    return len(tr_words) >= 2
 
 
-def _google_gtx_tr(text: str, timeout: int = 8) -> str:
+def _deep_google_tr(text: str) -> str:
+    if not HAS_DEEP_TRANSLATOR:
+        return ""
+    return (GoogleTranslator(source="auto", target="tr").translate(text[:900]) or "").strip()
+
+
+def _deep_mymemory_tr(text: str) -> str:
+    if not HAS_DEEP_TRANSLATOR:
+        return ""
+    return (MyMemoryTranslator(source="en-GB", target="tr-TR").translate(text[:450]) or "").strip()
+
+
+def _gtx_tr(text: str) -> str:
     q = urllib.parse.quote(text[:800])
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json,text/plain,*/*",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=8) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     if isinstance(data, list) and data and isinstance(data[0], list):
         return "".join(part[0] for part in data[0] if part and part[0]).strip()
     return ""
 
 
-def _mymemory_tr(text: str, timeout: int = 8) -> str:
-    q = urllib.parse.quote(text[:400])
-    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=autodetect|tr"
-    req = urllib.request.Request(url, headers={"User-Agent": "SporGundemBot/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
-    if out and "MYMEMORY WARNING" not in out.upper():
-        return out
-    return ""
-
-
-def _google_official_tr(text: str, timeout: int = 8) -> str:
-    api_key = (os.environ.get("GOOGLE_TRANSLATE_API_KEY") or "").strip()
-    if not api_key:
-        return ""
-    body = json.dumps({"q": text[:1000], "target": "tr", "format": "text"}).encode("utf-8")
-    url = f"https://translation.googleapis.com/language/translate/v2?key={urllib.parse.quote(api_key)}"
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    translations = ((data.get("data") or {}).get("translations") or [])
-    return (translations[0].get("translatedText") or "").strip() if translations else ""
-
-
-def translate_to_tr(text: str) -> str:
-    global _TRANSLATE_FAILS
+def translate_strict(text: str) -> str | None:
+    """Türkçeye çeviremezse None döner; böylece siteye yabancı metin sızmaz."""
+    global _TRANSLATE_OK, _TRANSLATE_FAILS
     text = (text or "").strip()
     if not text:
-        return text
+        return ""
     if text in _TRANSLATE_CACHE:
         return _TRANSLATE_CACHE[text]
-    if not looks_foreign(text):
+    if is_probably_turkish(text):
         res = polish_tr(text)
         _TRANSLATE_CACHE[text] = res
         return res
 
     for fn, label in (
-        (_google_official_tr, "Official"),
-        (_google_gtx_tr, "GTX"),
-        (_mymemory_tr, "MyMemory"),
+        (_deep_google_tr, "deep_google"),
+        (_gtx_tr, "gtx"),
+        (_deep_mymemory_tr, "deep_mymemory"),
     ):
         try:
-            translated = fn(text, timeout=8)
-            if translated and translated.lower() != text.lower():
-                if label == "GTX":
-                    time.sleep(0.15)
-                res = polish_tr(translated)
+            out = fn(text)
+            if out and out.lower() != text.lower():
+                time.sleep(0.15)
+                res = polish_tr(out)
                 _TRANSLATE_CACHE[text] = res
+                _TRANSLATE_OK += 1
                 return res
         except Exception as exc:
-            _TRANSLATE_FAILS += 1
-            if _TRANSLATE_FAILS <= 5:
+            if _TRANSLATE_FAILS < 5:
                 print(f"Translate {label} error: {exc}")
 
-    res = polish_tr(text)
-    _TRANSLATE_CACHE[text] = res
-    return res
+    _TRANSLATE_FAILS += 1
+    _TRANSLATE_CACHE[text] = None
+    return None
 
 
 def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
@@ -334,7 +323,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
     parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if len(p.strip()) > 20]
     bullets = []
     for p in parts:
-        tr_p = translate_to_tr(p)
+        tr_p = translate_strict(p)
         if tr_p and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
             bullets.append(tr_p)
         if len(bullets) == 3:
@@ -350,7 +339,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
 
 def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
     entries = []
-    for node in root.findall(".//item")[:12]:
+    for node in root.findall(".//item")[:10]:
         title = clean_html(node.findtext("title") or "")
         link = (node.findtext("link") or "").strip()
         raw_desc = node.findtext("description") or ""
@@ -363,7 +352,7 @@ def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
         return entries
 
     ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for node in root.findall(".//atom:entry", ns)[:12]:
+    for node in root.findall(".//atom:entry", ns)[:10]:
         title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
         raw_summary = (
             node.findtext("atom:content", default="", namespaces=ns)
@@ -396,10 +385,12 @@ def fetch_feed(source: str, url: str) -> list[dict]:
     for title_raw, link, desc_raw, pub_raw, rss_img in extract_entries(root):
         if is_blocked_item(f"{title_raw} {desc_raw} {link}", source, link):
             continue
-        pub = parse_date(pub_raw)
         core_title, outlet = split_title_and_outlet(title_raw)
-        title_tr = translate_to_tr(core_title)
-        outlet_tr = translate_to_tr(outlet) if outlet else source
+        title_tr = translate_strict(core_title)
+        if not title_tr:
+            # Çevrilemediyse yabancı başlığı siteye sokma
+            continue
+        outlet_tr = polish_tr(outlet) if outlet else source
         cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
         bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
         tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
@@ -412,7 +403,7 @@ def fetch_feed(source: str, url: str) -> list[dict]:
             "category": cat,
             "source": source,
             "tone": tone,
-            "published_at": pub,
+            "published_at": parse_date(pub_raw),
             "image": image,
             "bullets": bullets,
             "context": f"{outlet_tr} üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
@@ -422,31 +413,34 @@ def fetch_feed(source: str, url: str) -> list[dict]:
 
 
 def sanitize_existing(loaded: list) -> list[dict]:
+    """Eski yabancı kayıtları da Türkçeye çevirmeyi dener; çevrilemeyeni siler."""
     cleaned = []
-    translated_count = 0
     for x in loaded:
         if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
             continue
         url = x.get("url", "")
         source = x.get("source", "")
-        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}"
+        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}"
         if is_blocked_item(blob, source, url):
             continue
-        if translated_count < 30:
-            old_t = x.get("title", "")
-            new_t = translate_to_tr(old_t)
-            if new_t != old_t:
-                x["title"] = new_t
-                translated_count += 1
-            old_bullets = x.get("bullets") or []
-            new_bullets = [translate_to_tr(b) for b in old_bullets if b]
-            if new_bullets:
-                x["bullets"] = new_bullets
+        title_tr = translate_strict(x.get("title", ""))
+        if not title_tr:
+            continue
+        x["title"] = title_tr
+        new_bullets = []
+        for b in (x.get("bullets") or []):
+            tr_b = translate_strict(b)
+            if tr_b:
+                new_bullets.append(tr_b)
+        if not new_bullets:
+            new_bullets = [f"{x.get('outlet') or 'Dış basın'} haberinde öne çıkan başlık: {title_tr}."]
+        x["bullets"] = new_bullets
         cleaned.append(x)
     return cleaned
 
 
 def main() -> None:
+    print(f"deep_translator available: {HAS_DEEP_TRANSLATOR}")
     existing = []
     if os.path.exists(DATA_PATH):
         with open(DATA_PATH, "r", encoding="utf-8") as f:
@@ -479,7 +473,10 @@ def main() -> None:
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
-    print(f"Added {len(fresh)} new items. Total: {len(merged)}. Translate fails: {_TRANSLATE_FAILS}")
+    print(
+        f"Added {len(fresh)} new items. Total: {len(merged)}. "
+        f"Translate OK: {_TRANSLATE_OK}, Fails: {_TRANSLATE_FAILS}"
+    )
 
 
 if __name__ == "__main__":
