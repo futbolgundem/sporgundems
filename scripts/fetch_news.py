@@ -10,90 +10,96 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 
+# Avrupa'da oynayan Türk futbolcular (istediğin ismi buraya ekleyebilirsin)
+TURKISH_PLAYERS = [
+    "Arda Güler", "Arda Guler",
+    "Kenan Yıldız", "Kenan Yildiz",
+    "Hakan Çalhanoğlu", "Hakan Calhanoglu",
+    "Ferdi Kadıoğlu", "Ferdi Kadioglu",
+    "Orkun Kökçü", "Orkun Kokcu",
+    "Kerem Aktürkoğlu", "Kerem Akturkoglu",
+    "Barış Alper Yılmaz", "Baris Alper",
+    "Yunus Akgün", "Yunus Akgun",
+    "Can Uzun",
+    "Zeki Çelik", "Zeki Celik",
+    "Ozan Kabak",
+    "Merih Demiral",
+    "Enes Ünal", "Enes Unal",
+    "Altay Bayındır", "Altay Bayindir",
+    "Berke Özer", "Berke Ozer",
+    "Eren Dinkçi", "Eren Dinkci",
+    "Emirhan İlkhan", "Emirhan Ilkhan",
+    "Ahmetcan Kaplan",
+    "Salih Özcan", "Salih Ozcan",
+    "İrfan Can Kahveci", "Cengiz Ünder", "Cengiz Under",
+    "Rıdvan Yılmaz", "Ridvan Yilmaz",
+    "Doğan Alemdar", "Semih Kılıçsoy",
+]
+
+PLAYER_QUERY_CORE = (
+    '("Arda Guler" OR "Kenan Yildiz" OR "Hakan Calhanoglu" OR "Ferdi Kadioglu" '
+    'OR "Orkun Kokcu" OR "Kerem Akturkoglu" OR "Can Uzun" OR "Zeki Celik" '
+    'OR "Merih Demiral" OR "Enes Unal" OR "Altay Bayindir" OR "Eren Dinkci")'
+)
+
 RSS_FEEDS = [
     ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
-        "Google News / Türkler",
-        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Kenan+Yildiz%22+OR+%22Hakan+Calhanoglu%22+OR+%22Ferdi+Kadioglu%22+OR+%22Orkun+Kokcu%22+OR+%22Zeki+Celik%22+OR+%22Can+Uzun%22+OR+%22Enes+Unal%22)+football+-basketball+-basketbol+-NBA+-EuroLeague+-quiz+-game+-betting+-odds+-stream+-highlights&hl=en-US&gl=US&ceid=US:en",
+        "Google News / Türkler (EN)",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+football+-basketball+-NBA+-quiz+-betting+-odds+-stream+-highlights&hl=en-US&gl=US&ceid=US:en",
+    ),
+    (
+        "Google News / Türkler (ES)",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+futbol+-baloncesto+-apuestas+-cuotas&hl=es&gl=ES&ceid=ES:es",
+    ),
+    (
+        "Google News / Türkler (IT)",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+calcio+-basket+-quote+-scommesse&hl=it&gl=IT&ceid=IT:it",
+    ),
+    (
+        "Google News / Türkler (DE)",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
     ),
     (
         "Google News / Kulüpler Avrupa",
-        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-basketbol+-NBA+-EuroLeague+-betting+-odds+-stream&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-NBA+-betting+-odds+-stream&hl=en-US&gl=US&ceid=US:en",
     ),
+    ("RTVE / İspanya", "https://api2.rtve.es/rss/deportes_futbol.xml"),
     ("BBC Sport / İngiltere", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports / İngiltere", "https://www.skysports.com/rss/11095"),
 ]
 
 DATA_PATH = "data/news.json"
-MAX_ITEMS = 45
+MAX_ITEMS = 60
 
 BLOCKED_DOMAINS = {
-    "tff.org",
-    "footballparadise.com",
-    "talkbasket.net",
-    "youtube.com",
-    "youtu.be",
-    "tiktok.com",
-    "instagram.com",
-    "x.com",
-    "twitter.com",
+    "tff.org", "footballparadise.com", "talkbasket.net",
+    "youtube.com", "youtu.be", "tiktok.com", "instagram.com", "x.com", "twitter.com",
 }
 
 BLOCKED_URL_PATTERNS = (
-    "/player/",
-    "/players/",
-    "/player-profile",
-    "/oyuncu-detay",
-    "/squad/",
-    "/stats/",
-    "/statistics/",
-    "/games/",
-    "/quizzes/",
-    "/quiz/",
-    "who-am-i",
-    "/live/",
-    "/live-scores",
-    "/watch/",
-    "/video/",
-    "/highlights/",
-    "/betting/",
-    "/odds/",
+    "/player/", "/players/", "/player-profile", "/oyuncu-detay", "/squad/",
+    "/stats/", "/statistics/", "/games/", "/quizzes/", "/quiz/", "who-am-i",
+    "/live/", "/live-scores", "/watch/", "/video/", "/highlights/", "/betting/", "/odds/",
 )
 
 BLOCKED_WORDS = {
     "player profile", "market value", "date of birth", "preferred foot",
     "contract expires", "appearances", "goals and assists", "career stats",
-    "oyuncu detayları tff", "türkiye futbol federasyonu resmi sitesi",
-    "hüdayi enes erkek", "esenler erokspor", "bandırmaspor", "1. lig", "2. lig", "3. lig",
-    "spor sporları", "yuvarlak masa.io",
     "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
-    "maç takibi", "dakika dakika", "gol izle", "gol videosu", "golleri izle",
-    "özet izle", "maç özeti", "video izle", "watch live", "live stream", "free stream",
-    "how to watch", "watch online", "highlights", "goal video", "watch goals",
-    "live blog", "live tracker", "match tracker", "score tracker",
-    "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "banko", "üst vs alt",
-    "alt/üst", "alt üst", "over/under", "betting", "odds", "bookmaker", "sportsbook",
-    "tipster", "accumulator", "acca", "parlay", "wager", "casino", "promo code",
-    "ben kimim", "who am i", "quiz", "testleri", "zeka oyunları", "beşte beş",
-    "bulmaca", "crossword", "trivia", "predictor", "fantasy",
-    "basketball", "basketbol", "nba", "euroleague", "eurocup", "fiba", "bsl",
-    "reggie perry", "volleyball", "voleybol", "handball", "hentbol",
-    "tennis", "tenis", "formula 1", "motogp", "ufc", "boxing", "boks", "esports",
-    "kaza", "motokurye", "tahliye", "duruşma", "mahkeme", "savcı", "tutuklandı",
-    "cinayet", "yaralandı", "ölü", "kırmızı ışık", "trafik", "deprem", "yangın",
-    "seçim", "meclis", "bakan", "erdoğan", "imamoğlu", "özel",
-    "beğeni", "görüntüleme", "abone", "affiliate", "komisyon", "ortaklık", "mashable",
+    "watch live", "live stream", "free stream", "how to watch", "highlights",
+    "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "betting", "odds", "casino",
+    "quiz", "testleri", "crossword", "fantasy",
+    "basketball", "basketbol", "nba", "euroleague", "tennis", "formula 1", "ufc", "boxing",
+    "kaza", "tahliye", "duruşma", "mahkeme", "deprem", "yangın", "seçim", "meclis",
 }
 
 FOOTBALL_SIGNALS = {
-    "football", "soccer", "futbol", "goal", "gol", "transfer", "uefa", "fifa",
-    "champions league", "europa league", "conference league", "premier league",
-    "la liga", "serie a", "bundesliga", "ligue 1", "süper lig", "super lig",
-    "arda güler", "arda guler", "kenan yıldız", "kenan yildiz", "hakan çalhanoğlu",
-    "ferdi kadıoğlu", "orkun kökçü", "zeki çelik", "can uzun", "enes ünal",
-    "kerem aktürkoğlu", "barış alper", "yunus akgün", "galatasaray", "fenerbahçe",
-    "beşiktaş", "trabzonspor", "real madrid", "barcelona", "juventus", "inter",
-    "arsenal", "liverpool", "manchester", "milan", "bayern", "maç", "teknik direktör",
+    "football", "soccer", "futbol", "fussball", "calcio", "goal", "gol", "transfer",
+    "uefa", "fifa", "champions league", "europa league", "conference league",
+    "premier league", "la liga", "serie a", "bundesliga", "ligue 1", "süper lig",
+    "real madrid", "barcelona", "juventus", "inter", "arsenal", "liverpool", "manchester",
+    "milan", "bayern", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "maç",
 }
 
 _TRANSLATE_CACHE = {}
@@ -112,8 +118,6 @@ def is_blocked_item(text: str, source: str = "", url: str = "") -> bool:
     if any(dom in low_url for dom in BLOCKED_DOMAINS):
         return True
     if any(pat in low_url for pat in BLOCKED_URL_PATTERNS):
-        return True
-    if "@" in low and ("beğeni" in low or "görüntüleme" in low or "dakika önce" in low):
         return True
     if any(w in low for w in BLOCKED_WORDS):
         return True
@@ -142,8 +146,11 @@ def polish_tr(text: str) -> str:
         (r"\bChampions League\b", "Şampiyonlar Ligi"),
         (r"\bEuropa League\b", "Avrupa Ligi"),
         (r"\bConference League\b", "Konferans Ligi"),
-        (r"\btransfer penceresi\b", "transfer dönemi"),
-        (r"\bTürkler\b", "Türk futbolcular"),
+        (r"\bArda Guler\b", "Arda Güler"),
+        (r"\bKenan Yildiz\b", "Kenan Yıldız"),
+        (r"\bHakan Calhanoglu\b", "Hakan Çalhanoğlu"),
+        (r"\bFerdi Kadioglu\b", "Ferdi Kadıoğlu"),
+        (r"\bOrkun Kokcu\b", "Orkun Kökçü"),
     ]
     out = text
     for pattern, repl in replacements:
@@ -151,22 +158,20 @@ def polish_tr(text: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
-def looks_english(text: str) -> bool:
-    low = (text or "").lower()
-    if not low:
+def looks_foreign(text: str) -> bool:
+    low = (text or "").strip().lower()
+    if not low or len(low) < 4:
         return False
-    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+    # Zaten Türkçe karakter yoğunluğu yüksekse çevirmeye gerek yok
+    tr_chars = len(re.findall(r"[ğüşıöçĞÜŞİÖÇ]", text))
+    if tr_chars >= 2:
         return False
-    hits = re.findall(
-        r"\b(the|and|with|from|after|into|over|thrash|win|wins|draw|fc|united|city|to|for|in|on|of|at|as|by|his|her|their|late|point|lead|ahead)\b",
-        low,
-    )
-    return len(hits) >= 2
+    return bool(re.search(r"[a-zA-Z]{3,}", low))
 
 
 def _google_gtx_tr(text: str, timeout: int = 8) -> str:
     q = urllib.parse.quote(text[:800])
-    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q={q}"
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
     req = urllib.request.Request(
         url,
         headers={
@@ -183,7 +188,7 @@ def _google_gtx_tr(text: str, timeout: int = 8) -> str:
 
 def _mymemory_tr(text: str, timeout: int = 8) -> str:
     q = urllib.parse.quote(text[:400])
-    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
+    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=autodetect|tr"
     req = urllib.request.Request(url, headers={"User-Agent": "SporGundemBot/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
@@ -193,6 +198,19 @@ def _mymemory_tr(text: str, timeout: int = 8) -> str:
     return ""
 
 
+def _google_official_tr(text: str, timeout: int = 8) -> str:
+    api_key = (os.environ.get("GOOGLE_TRANSLATE_API_KEY") or "").strip()
+    if not api_key:
+        return ""
+    body = json.dumps({"q": text[:1000], "target": "tr", "format": "text"}).encode("utf-8")
+    url = f"https://translation.googleapis.com/language/translate/v2?key={urllib.parse.quote(api_key)}"
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    translations = ((data.get("data") or {}).get("translations") or [])
+    return (translations[0].get("translatedText") or "").strip() if translations else ""
+
+
 def translate_to_tr(text: str) -> str:
     global _TRANSLATE_FAILS
     text = (text or "").strip()
@@ -200,33 +218,28 @@ def translate_to_tr(text: str) -> str:
         return text
     if text in _TRANSLATE_CACHE:
         return _TRANSLATE_CACHE[text]
-    if not looks_english(text):
+    if not looks_foreign(text):
         res = polish_tr(text)
         _TRANSLATE_CACHE[text] = res
         return res
 
-    try:
-        translated = _google_gtx_tr(text, timeout=8)
-        if translated and translated.lower() != text.lower():
-            time.sleep(0.2)
-            res = polish_tr(translated)
-            _TRANSLATE_CACHE[text] = res
-            return res
-    except Exception as exc:
-        _TRANSLATE_FAILS += 1
-        if _TRANSLATE_FAILS <= 5:
-            print(f"Translate GTX error: {exc}")
-
-    try:
-        fallback = _mymemory_tr(text, timeout=8)
-        if fallback and fallback.lower() != text.lower():
-            res = polish_tr(fallback)
-            _TRANSLATE_CACHE[text] = res
-            return res
-    except Exception as exc:
-        _TRANSLATE_FAILS += 1
-        if _TRANSLATE_FAILS <= 5:
-            print(f"Translate MyMemory error: {exc}")
+    for fn, label in (
+        (_google_official_tr, "Official"),
+        (_google_gtx_tr, "GTX"),
+        (_mymemory_tr, "MyMemory"),
+    ):
+        try:
+            translated = fn(text, timeout=8)
+            if translated and translated.lower() != text.lower():
+                if label == "GTX":
+                    time.sleep(0.15)
+                res = polish_tr(translated)
+                _TRANSLATE_CACHE[text] = res
+                return res
+        except Exception as exc:
+            _TRANSLATE_FAILS += 1
+            if _TRANSLATE_FAILS <= 5:
+                print(f"Translate {label} error: {exc}")
 
     res = polish_tr(text)
     _TRANSLATE_CACHE[text] = res
@@ -271,34 +284,31 @@ def fetch_og_image(article_url: str) -> str:
         return ""
 
 
+def _normalize_ascii(s: str) -> str:
+    table = str.maketrans("ğüşıöçĞÜŞİÖÇ", "gusiocGUSIOC")
+    return (s or "").translate(table).lower()
+
+
 def classify_category(title: str, summary: str, source: str) -> str:
     if "Kulüpler" in source:
         return "Kulüplerimiz Avrupa'da"
-    if "Türkler" in source:
+    if "Türkler" in source or "İspanya" in source:
         return "Dış Basında Türkler"
-    blob = f"{title} {summary}".lower()
-    if any(k in blob for k in [
-        "arda guler", "arda güler", "kenan yildiz", "kenan yıldız",
-        "calhanoglu", "çalhanoğlu", "kadioglu", "kadıoğlu", "kokcu", "kökçü",
-        "zeki celik", "zeki çelik", "ozan kabak", "merih demiral",
-        "kerem akturkoglu", "kerem aktürkoğlu", "baris alper", "barış alper",
-        "yunus akgun", "yunus akgün", "can uzun", "atakan karazor",
-        "eren dinkci", "eren dinkçi", "emirhan ilkhan", "enes unal", "enes ünal",
-        "altay bayindir", "altay bayındır", "berke ozer", "berke özer",
-    ]):
+    blob = _normalize_ascii(f"{title} {summary}")
+    if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
         return "Dış Basında Türkler"
-    if any(k in blob for k in ["galatasaray", "fenerbahce", "fenerbahçe", "besiktas", "beşiktaş", "trabzonspor", "süper lig", "super lig"]):
+    if any(k in blob for k in ["galatasaray", "fenerbahce", "besiktas", "trabzonspor", "super lig"]):
         return "Kulüplerimiz Avrupa'da"
-    if any(k in blob for k in ["transfer", "sözleşme", "kiralık", "bonservis", "imza", "contract", "loan", "bid", "deal", "signed"]):
+    if any(k in blob for k in ["transfer", "sozlesme", "kiralik", "bonservis", "contract", "loan", "deal"]):
         return "Transfer Radarı"
     return "Avrupa Futbol Gündemi"
 
 
 def classify_tone(title: str, summary: str) -> str:
     blob = f"{title} {summary}".lower()
-    if any(k in blob for k in ["ceza", "kovuldu", "kriz", "sakat", "yenilgi", "eleştiri", "ban", "sack", "crisis", "injury", "defeat", "slammed", "relegation"]):
+    if any(k in blob for k in ["ceza", "kovuldu", "kriz", "sakat", "yenilgi", "ban", "sack", "crisis", "injury", "defeat"]):
         return "Eleştirel"
-    if any(k in blob for k in ["galibiyet", "anlaşma", "övgü", "rekor", "şampiyon", "win", "wins", "extend", "deal", "praise", "record", "title", "thriving"]):
+    if any(k in blob for k in ["galibiyet", "anlaşma", "övgü", "rekor", "şampiyon", "win", "wins", "deal", "praise", "record"]):
         return "Olumlu"
     return "Nötr"
 
@@ -422,7 +432,7 @@ def sanitize_existing(loaded: list) -> list[dict]:
         blob = f"{url} {x.get('title','')} {x.get('outlet','')} {x.get('context','')} {' '.join(x.get('bullets') or [])}"
         if is_blocked_item(blob, source, url):
             continue
-        if translated_count < 20:
+        if translated_count < 30:
             old_t = x.get("title", "")
             new_t = translate_to_tr(old_t)
             if new_t != old_t:
@@ -472,4 +482,5 @@ def main() -> None:
     print(f"Added {len(fresh)} new items. Total: {len(merged)}. Translate fails: {_TRANSLATE_FAILS}")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()
