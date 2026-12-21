@@ -39,6 +39,7 @@ TURKISH_PLAYERS = [
     "İrfan Can Kahveci", "Cengiz Ünder", "Cengiz Under",
     "Rıdvan Yılmaz", "Ridvan Yilmaz",
     "Doğan Alemdar", "Semih Kılıçsoy",
+    "Kenan Karaman",
 ]
 
 PLAYER_QUERY_CORE = (
@@ -107,6 +108,25 @@ FOOTBALL_SIGNALS = {
     "milan", "bayern", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "maç",
 }
 
+FOREIGN_WORDS_RE = re.compile(
+    r"\b("
+    r"the|and|with|from|after|into|over|thrash|win|wins|draw|united|city|late|point|lead|ahead|goal|goals|match|squad|season|"
+    r"el|la|los|las|del|con|por|para|tras|ante|contra|partido|victoria|equipo|jugador|"
+    r"der|die|das|und|für|fur|mit|von|nach|auf|im|in|bei|siege|sieg|tor|tore|liga|spieler|erlöst|erloest|umjubelte|"
+    r"il|lo|gli|le|dei|degli|delle|per|con|su|nel|nella|partita|gol|vittoria"
+    r")\b",
+    re.IGNORECASE,
+)
+
+TURKISH_MARKERS_RE = re.compile(
+    r"\b("
+    r"ve|ile|için|bir|bu|da|de|olarak|sonra|önce|karşı|maç|maçı|gol|galibiyet|yenilgi|"
+    r"teknik|direktör|kulüp|haberinde|transfer|sözleşme|kadro|sezon|şampiyonlar|ligi|"
+    r"penaltı|asist|puan|kupa|açıkladı|duyurdu|iddia|hazırlık|milli|takım"
+    r")\b",
+    re.IGNORECASE,
+)
+
 _TRANSLATE_CACHE = {}
 _TRANSLATE_OK = 0
 _TRANSLATE_FAILS = 0
@@ -141,6 +161,10 @@ def split_title_and_outlet(title: str) -> tuple[str, str]:
         candidate = m.group(2).strip()
         if "?" not in candidate and "!" not in candidate and len(candidate.split()) <= 4:
             return m.group(1).strip(), candidate
+    # Sonunda bitişik duran yayın adı varsa (ör. "... Karaman und Çelik LIGablatt")
+    m2 = re.match(r"^(.*?)\s+(LIGablatt|Marca|AS|Mundo Deportivo|Sky Sports|BBC Sport|Goal|ESPN)$", cleaned)
+    if m2:
+        return m2.group(1).strip(), m2.group(2).strip()
     return cleaned, ""
 
 
@@ -164,17 +188,19 @@ def polish_tr(text: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
-def is_probably_turkish(text: str) -> bool:
-    if not text:
+def needs_translation(text: str) -> bool:
+    t = (text or "").strip()
+    if len(t) < 4:
+        return False
+    # Yabancı kelime/kalıp yakalanırsa özel isimlerde Türkçe harf olsa bile çevir
+    if FOREIGN_WORDS_RE.search(t):
         return True
-    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+    if TURKISH_MARKERS_RE.search(t):
+        return False
+    # Kısa/sıkı metinlerde Türkçe karakter yoksa yabancı say
+    if not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{4,}", t):
         return True
-    low = text.lower()
-    tr_words = re.findall(
-        r"\b(ve|ile|için|bir|bu|de|da|olarak|sonra|önce|karşı|maç|maçı|gol|galibiyet|yenilgi|teknik|direktör|kulüp|haberinde)\b",
-        low,
-    )
-    return len(tr_words) >= 2
+    return False
 
 
 def _deep_google_tr(text: str) -> str:
@@ -186,7 +212,7 @@ def _deep_google_tr(text: str) -> str:
 def _deep_mymemory_tr(text: str) -> str:
     if not HAS_DEEP_TRANSLATOR:
         return ""
-    return (MyMemoryTranslator(source="en-GB", target="tr-TR").translate(text[:450]) or "").strip()
+    return (MyMemoryTranslator(source="autodetect", target="tr-TR").translate(text[:450]) or "").strip()
 
 
 def _gtx_tr(text: str) -> str:
@@ -201,14 +227,14 @@ def _gtx_tr(text: str) -> str:
 
 
 def translate_strict(text: str) -> str | None:
-    """Türkçeye çeviremezse None döner; böylece siteye yabancı metin sızmaz."""
+    """Türkçeye çeviremezse veya hâlâ yabancı kalırsa None döner."""
     global _TRANSLATE_OK, _TRANSLATE_FAILS
     text = (text or "").strip()
     if not text:
         return ""
     if text in _TRANSLATE_CACHE:
         return _TRANSLATE_CACHE[text]
-    if is_probably_turkish(text):
+    if not needs_translation(text):
         res = polish_tr(text)
         _TRANSLATE_CACHE[text] = res
         return res
@@ -223,6 +249,8 @@ def translate_strict(text: str) -> str | None:
             if out and out.lower() != text.lower():
                 time.sleep(0.15)
                 res = polish_tr(out)
+                if FOREIGN_WORDS_RE.search(res):
+                    continue
                 _TRANSLATE_CACHE[text] = res
                 _TRANSLATE_OK += 1
                 return res
@@ -388,7 +416,6 @@ def fetch_feed(source: str, url: str) -> list[dict]:
         core_title, outlet = split_title_and_outlet(title_raw)
         title_tr = translate_strict(core_title)
         if not title_tr:
-            # Çevrilemediyse yabancı başlığı siteye sokma
             continue
         outlet_tr = polish_tr(outlet) if outlet else source
         cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
@@ -413,7 +440,6 @@ def fetch_feed(source: str, url: str) -> list[dict]:
 
 
 def sanitize_existing(loaded: list) -> list[dict]:
-    """Eski yabancı kayıtları da Türkçeye çevirmeyi dener; çevrilemeyeni siler."""
     cleaned = []
     for x in loaded:
         if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
