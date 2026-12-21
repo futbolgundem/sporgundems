@@ -42,6 +42,11 @@ TURKISH_PLAYERS = [
     "Kenan Karaman",
 ]
 
+TURKISH_CLUBS = [
+    "galatasaray", "fenerbahce", "fenerbahçe", "besiktas", "beşiktaş",
+    "trabzonspor", "basaksehir", "başakşehir", "samsunspor", "super lig", "süper lig",
+]
+
 PLAYER_QUERY_CORE = (
     '("Arda Guler" OR "Kenan Yildiz" OR "Hakan Calhanoglu" OR "Ferdi Kadioglu" '
     'OR "Orkun Kokcu" OR "Kerem Akturkoglu" OR "Can Uzun" OR "Zeki Celik" '
@@ -312,18 +317,25 @@ def _normalize_ascii(s: str) -> str:
 
 
 def classify_category(title: str, summary: str, source: str) -> str:
-    if "Kulüpler" in source:
-        return "Kulüplerimiz Avrupa'da"
-    if "Türkler" in source or "İspanya" in source or "Almanya" in source:
-        return "Dış Basında Türkler"
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
         return "Dış Basında Türkler"
-    if any(k in blob for k in ["galatasaray", "fenerbahce", "besiktas", "trabzonspor", "super lig"]):
+    if any(_normalize_ascii(c) in blob for c in TURKISH_CLUBS):
         return "Kulüplerimiz Avrupa'da"
+    if "Kulüpler" in source:
+        return "Avrupa Futbol Gündemi"
     if any(k in blob for k in ["transfer", "sozlesme", "kiralik", "bonservis", "contract", "loan", "deal"]):
         return "Transfer Radarı"
     return "Avrupa Futbol Gündemi"
+
+
+def is_hallucinated_club_transfer(title: str, source: str) -> bool:
+    low = (title or "").lower()
+    is_foreign_outlet = any(k in (source or "").lower() for k in ["bbc", "sky", "rtve", "marca", "espn"])
+    if is_foreign_outlet and any(c in low for c in ["trabzonspor", "galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas"]):
+        if any(k in low for k in ["satmayı kabul", "transfer", "anlaştı", "imza"]):
+            return True
+    return False
 
 
 def classify_tone(title: str, summary: str) -> str:
@@ -422,6 +434,8 @@ def fetch_feed(source: str, url: str) -> list[dict]:
         title_tr = translate_strict(core_title)
         if not title_tr:
             continue
+        if is_hallucinated_club_transfer(title_tr, source):
+            continue
         outlet_tr = polish_tr(outlet) if outlet else source
         cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
         bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
@@ -455,9 +469,10 @@ def sanitize_existing(loaded: list) -> list[dict]:
         if is_blocked_item(blob, source, url):
             continue
         title_tr = translate_strict(x.get("title", ""))
-        if not title_tr:
+        if not title_tr or is_hallucinated_club_transfer(title_tr, source):
             continue
         x["title"] = title_tr
+        x["category"] = classify_category(title_tr, " ".join(x.get("bullets") or []), source)
         new_bullets = []
         for b in (x.get("bullets") or []):
             tr_b = translate_strict(b)
