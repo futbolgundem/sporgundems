@@ -1,5 +1,80 @@
 [
   {
+    "id": "b235d09da7b9b5e1",
+    "title": "Sunderland Amad'ın geri dönmesini istiyor",
+    "outlet": "Wednesday's gossip",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-23 00:18",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/29ff/live/6893cb20-fe49-11f1-b462-6bbda1ac84cb.png",
+    "bullets": [
+      "Sunderland Amad Diallo'yu yeniden imzalamak istiyor, Victor Osimhen Manchester United'a katılmakla ilgileniyor, Johan Manzambi Avrupa'daki kulüplerin ilgisini çekiyor ve daha fazlası."
+    ],
+    "context": "Wednesday's gossip üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cmkgg9l83w00o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "69c4f2560186fb07",
+    "title": "Ipswich, İngiltere'ye Barry'yi asistan olarak atamaya yakın",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 23:19",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/28fe/live/cb029730-fe41-11f1-8688-0350b5f56099.jpg",
+    "bullets": [
+      "Ipswich Town, İngiltere'nin teknik direktör yardımcısı Anthony Barry'yi baş antrenör olarak atamaya yaklaşıyor."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cm0qqzp8yjvdo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "57a343d66d321d06",
+    "title": "Man Utd, İngiltere'nin forveti Toney'i transfer etmeyi düşünüyor",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Transfer Radarı",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Olumlu",
+    "published_at": "2026-12-22 22:46",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/df5d/live/d65ac890-fe3d-11f1-956f-bf3173795f07.jpg",
+    "bullets": [
+      "İngiliz forvet Ivan Toney, Manchester United'ın Ocak transfer döneminde kadrosunu nasıl güçlendireceğine karar verirken baktığı forvetlerden biri."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cmx2240r5p43o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "acb8e5d30989241a",
+    "title": "Galatasaray, Rafael Leão'dan memnun değil ve onu izliyor",
+    "outlet": "Tu Futbolero",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler Avrupa",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 22:40",
+    "image": "",
+    "bullets": [
+      "Galatasaray, Rafael Leão'dan memnun değil ve onu izliyor Tu Futbolero"
+    ],
+    "context": "Tu Futbolero üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVWVNWXVSSXJlOGNfaHZwR2g2UUk5U1RTSkYwMWU2SGhZWHUxMjdXSDZ2MTRWancxSUs1SjhzWDlodGhwWHhRNnIxTGxjV29CZEkzbkFiN0ljQjlTSl9YZ0NXOFdhRXd6Z1IwVG83cjRhU3FxbWhMYXZwWDB4NXFta3Vka2Y1cjZoLWM1WlRrWUUySmRLVUEyMHpoalNDQV91ZG1MbA?oc=5"
+  },
+  {
+    "id": "18deb3d5cc73646c",
+    "title": "Ruiz sadece dört ay sonra Brighton'dan ayrılıyor",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 21:54",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/03f6/live/b7da8b20-fe39-11f1-956f-bf3173795f07.jpg",
+    "bullets": [
+      "Arturo Ruiz, Kadınlar Süper Ligi sezonunun arifesinde katıldıktan sadece dört ay sonra Brighton teknik direktörlüğü görevinden ayrıldı."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cw8ddj7810j0o?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "64c4491e414e3ab3",
     "title": "Richarlison, Tottenham müzakereleri sırasında Trabzonspor'un hamlesini sözlü olarak kabul etti",
     "outlet": "Tu Futbolero",
@@ -46,6 +121,21 @@
     "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss"
   },
   {
+    "id": "ef1d3e2f4e32db9b",
+    "title": "Mahkeme Rubiales'in Dünya Kupası öpücüğü nedeniyle mahkumiyetini onadı",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 19:41",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9862/live/d5d136f0-fe21-11f1-b462-6bbda1ac84cb.jpg",
+    "bullets": [
+      "İspanya Yüksek Mahkemesi, milli takım kaptanı Jenni Hermoso'ya cinsel saldırıda bulunmaktan suçlu bulunan eski futbol federasyonu başkanı Luis Rubiales'in mahkumiyetini onadı."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "5191b0af1d820cce",
     "title": "Kerr, ayrıldıktan sadece altı ay sonra Chelsea'ye yeniden katılacak",
     "outlet": "BBC Sport / İngiltere",
@@ -75,6 +165,21 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/news/11095/13626862/sam-kerr-chelseas-joint-record-womens-goalscorer-rejoins-on-three-and-a-half-year-deal"
+  },
+  {
+    "id": "ffdafde5d05217df",
+    "title": "Arsenal'in Şubat ayında Sky'da canlı yayınlanan maçlar arasında Man Utd ve Liverpool ile karşılaşmaları",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 19:15",
+    "image": "https://e1.365dm.com/26/10/1920x1080/skysports-premier-league-badges_7380864.jpg?20261019161220",
+    "bullets": [
+      "Arsenal'in Liverpool ve Manchester United'a karşı oynadığı ağır sıklet maçları, Şubat ayında Sky Sports'ta canlı olarak gösterilecek Premier Lig maçları arasında yer alıyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/news/11095/13626432/premier-league-fixtures-on-sky-sports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games"
   },
   {
     "id": "e038f614dbc91501",
@@ -230,6 +335,22 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/live-blog/11095/12476234/transfer-centre-live-football-transfer-news-updates-and-rumours"
+  },
+  {
+    "id": "c20138a6bc20c233",
+    "title": "Manchester City'nin temyiz duruşması sonuçlandı - şimdi olan bu",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 13:39",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fe6b/live/0b76a950-f889-11f1-9640-53a78e398cb4.jpg",
+    "bullets": [
+      "Görünüşe göre kesin bir son noktası olmayan hikaye",
+      "ama Manchester City'ye ne olacağını nihayet ne zaman öğreneceğiz?"
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cjr4gy66nn0eo?at_medium=RSS&at_campaign=rss"
   },
   {
     "id": "271992c837491d8d",
@@ -800,125 +921,5 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/news/11095/13625649/raphinha-kylian-mbappe-and-jude-bellingham-in-the-goals-as-lazio-score-six-and-leverkusen-go-top-euro-debrief"
-  },
-  {
-    "id": "e1dfe49dc869531a",
-    "title": "Pocognoli - mütevazı başlangıçlardan İskoçya'daki işe",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-21 12:20",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/623a/live/f3f3d170-fd1c-11f1-adc9-23e6e114da34.jpg",
-    "bullets": [
-      "Tom English, İskoçya başantrenörü Sebastien Pocognoli'nin yaptığı işe son derece inanan bir adam gibi göründüğünü yazıyor."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "0164fc37d4454c3e",
-    "title": "Merson: Chelsea, Arsenal'in en yakın rakibi olabilir",
-    "outlet": "Sky Sports / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Sky Sports / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-21 11:00",
-    "image": "https://e1.365dm.com/26/12/1920x1080/skysports-merse-says-chelsea_7433152.jpg?20261214163443",
-    "bullets": [
-      "Paul Merson, Chelsea'nin bir sonraki Premier Lig maçlarında iyi bir galibiyet alarak Arsenal'in en yakın rakibi haline gelebileceğini ancak aynı şekilde kendilerini ilk dört mücadelesinin dışında da bulabileceğini düşünüyor."
-    ],
-    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.skysports.com/football/news/11095/13623817/chelseas-could-become-arsenals-closest-premier-league-title-challengers-says-paul-merson"
-  },
-  {
-    "id": "d4258835f9944d0a",
-    "title": "Osimhen, Feyenoord karşılaşması için Ocak ayı sonunda geri dönmeyi hedefliyor",
-    "outlet": "Tu Futbolero",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Google News / Kulüpler Avrupa",
-    "tone": "Nötr",
-    "published_at": "2026-12-21 09:56",
-    "image": "",
-    "bullets": [
-      "Osimhen, Feyenoord maçı Tu Futbolero için Ocak ayının sonunda geri dönmeyi hedefliyor"
-    ],
-    "context": "Tu Futbolero üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVUJsNEdjb1lSVXZKbDNkTzRxVU92NWYtcmQyVUNRb1d0cXV0Sy0yNXRQUEtQaDdYVDVDT25Bb0NORUZwY3Q1c2NBTV9CTHVrSFp0SERFX1BQRnQxbWo5TVZ1MEtPSnc1OFZSYjBPN3ZhdWNzYXR4YzM0NDdSRmRkTHFmTlBBcXE1RFFWQjlCVzFtTlF0M3lySmxfWC1YMEU?oc=5"
-  },
-  {
-    "id": "28658a74895e36a3",
-    "title": "Lejyonerler: Ünal Getafe'yi kurtardı - Karaman ve Çelik'in zaferleri kutlandı",
-    "outlet": "LIGABlatt",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Google News / Türkler (DE)",
-    "tone": "Nötr",
-    "published_at": "2026-12-21 09:51",
-    "image": "",
-    "bullets": [
-      "Lejyonerler: Ünal Getafe'yi kurtardı – Karaman ve Çelik LIGABlatt'ın zaferleri kutlandı"
-    ],
-    "context": "LIGABlatt üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMk1DN1FqcjBMSWJhMkJzajFXT1RxdjRERW9JajNaSzl3Q2tVc3VXWk1aZm1GMVF5d3ZtREdNdlZBOUV5Q3RCSUVGLTBMTGpUd29ONHl5VzFjVUhWODBJMkFGdFdvU0hkRTZBQkJUOHBnTE9xSjZBZVBlSjZ1SGVOM3dXS1hrblFUbFpZc0VFSGVQMWRweldlMmJkdTR0em9tNTNOYURUVlFkZjdyTkI5Zl94Y0RGa0k1VUxqVmNxSmVCRmE1bzJjSUhsdEZhUQ?oc=5"
-  },
-  {
-    "id": "f3261b2f92e9d338",
-    "title": "Dela, Getafe hakemliğine patlama yaptı: \"Biz Levante'yiz ve onlar bize hiçbir şey vermezler\"",
-    "outlet": "Superdeporte",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Google News / Türkler (ES)",
-    "tone": "Nötr",
-    "published_at": "2026-12-20 22:55",
-    "image": "",
-    "bullets": [
-      "Dela, Getafe hakemliğine patladı: \"Biz Levante'yiz ve onlar bize hiçbir şey vermezler\" Superdeporte"
-    ],
-    "context": "Superdeporte üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZXNtbFFtbnhZemFweWNveVBtM2pfb3hJZUlvSUE4cHBYbFBMbjVETXRoVWdMWjhfQ3lTUFpJbmNPeTNvVjJVMmFqMlI2REJHNUhORE9EU2JLb3dzOWp6NUIyanowOWhTcTREUGdCU3Q5QzVFUHRqTXh6UTBCVlZNYlp6b2YzN1pPczlHWGFKQjZqTy10bDBHXzQ2cVJCaU5GbHNTS9IBqgFBVV95cUxQZk1LaHdtR0swN0Q2Sk9sTThWakVmZFdCNnIwaUJQN0JNMWEwSm1OSDROSGZEZTFieWNnZHRQaUpWMVUwbjdZRF9uLXBFNzNlZlR3Z0s0MnlaRmZqdllVRy1qenlzMHJTb19jM0pGcFpaWEE5UFlCMzlka1VDRl9LRGctYUFmWE9PQUxrTEJWcTJSdGJIQjZELW81UjU4N1JUM1Z1YTI5Y0NvQQ?oc=5"
-  },
-  {
-    "id": "2502d8c6868ea9f9",
-    "title": "Inter'in orta saha oyuncuları Hakan Çalhanoğlu ve Piotr Zienlinski, Süper Kupa finali öncesinde antrenmanlara devam ediyor",
-    "outlet": "Yahoo Sports",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Türkler (EN)",
-    "tone": "Nötr",
-    "published_at": "2026-12-19 18:02",
-    "image": "",
-    "bullets": [
-      "Inter'in orta saha oyuncuları Hakan Çalhanoğlu ve Piotr Zienlinski, Süper Kupa finali öncesinde antrenmanlara devam ediyor Yahoo Sports"
-    ],
-    "context": "Yahoo Sports üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUVhrRmdSZHFJTzMzcE1MRXZIQTZxM0g0M3RlNVlfaE5nQTVGWGYtREY5aW5hNHNfcHlhTjFSQmh5YW1ISW1qQ0xpYThPTGs0YXEydXhzRFdUZnN0OW1LbXd2TWFIeHhma3pvZXNMQURzcFplc2R1NFp5MVlXVW1hVVZDZHRNM2ozQV9XZGxmejNremhURVB4Y2tuOA?oc=5"
-  },
-  {
-    "id": "63bd24de891aee00",
-    "title": "Inter iş başında: Nerazzurri antrenmanda",
-    "outlet": "Inter.it",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Google News / Türkler (IT)",
-    "tone": "Nötr",
-    "published_at": "2026-12-19 18:01",
-    "image": "",
-    "bullets": [
-      "Inter iş başında: Nerazzurri antrenmanda Inter.it"
-    ],
-    "context": "Inter.it üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB1QXM0aFQ0X3JiR0N1aXhpckEwbWw3MzRWZDJ4V3NvSTI4bW9fY3pNbWNWcHVMTGZNWlZWVTRnWm5MWENqTFlab1IxOU52aklBRm10b0Z2WHpISzRhbUY3WWRQUU9iWkxXb2Q5cg?oc=5"
-  },
-  {
-    "id": "362fd5b87ef5919e",
-    "title": "Enes Ünal - Oyuncu Profili 26/27",
-    "outlet": "Transfermarkt",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Türkler (ES)",
-    "tone": "Nötr",
-    "published_at": "2026-12-15 11:00",
-    "image": "",
-    "bullets": [
-      "Oyuncu profili 26/27 Transfermarkt"
-    ],
-    "context": "Transfermarkt üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41c0tUMkN5NE1CeF9HOUNIYXp2ZVNhb09BRDBrTGZFTHREVnduQWtJUlRZNXF6cXE1LWNpM1F5bVpFZG5MdTBfRTZNbmxuZ3NXeERyX1ZlckR5V1pMZlJacXVQRDk4cmRpcF85SQ?oc=5"
   }
 ]
