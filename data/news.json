@@ -1,5 +1,51 @@
 [
   {
+    "id": "64c4491e414e3ab3",
+    "title": "Richarlison, Tottenham müzakereleri sırasında Trabzonspor'un hamlesini sözlü olarak kabul etti",
+    "outlet": "Tu Futbolero",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler Avrupa",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 20:26",
+    "image": "",
+    "bullets": [
+      "Richarlison, Tottenham'un Tu Futbolero ile görüşmesi sırasında Trabzonspor'un hamlesini sözlü olarak kabul etti"
+    ],
+    "context": "Tu Futbolero üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSjJackFSWjBhZ2oxVTRoalRDVXpYU0dKX05MYm00dExMdFRHMk8wMmUwT2JVS1l6UHdjc1JxdkNuaWt2LV80cDVDbHZ2aHV1ZzdMWlYtemdKTHhDaHNkZEpEekVsOVBZaGRITF9EZWkycHFBdTJtY0I1OERVM1NxQUFDV3JMZVd2RjBESnNQSGl6MXpnZmk4TG1TZzUtckxE?oc=5"
+  },
+  {
+    "id": "690f2038a0ff4b25",
+    "title": "Tottenham latest: No new striker? De Zerbi sends clear Solanke message",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 20:00",
+    "image": "https://e2.365dm.com/26/08/1920x1080/skysports-tottenham-club-blog_7326708.jpg?20260820165557",
+    "bullets": [
+      "Sky Sports / İngiltere haberinde öne çıkan başlık: Tottenham latest: No new striker? De Zerbi sends clear Solanke message.",
+      "Avrupa Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/live-blog/11095/13025489/tottenham-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts"
+  },
+  {
+    "id": "7b1def862e29212b",
+    "title": "Maradona'nın tıbbi ekibinin altı üyesi, Maradona'nın ölümüne katkıda bulunmaktan suçlu bulundu",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 19:48",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/22ed/live/eb7958d0-fe16-11f1-946f-6352b676968a.jpg",
+    "bullets": [
+      "Maradona, kan pıhtısını gidermek için yapılan beyin ameliyatından sonra evinde iyileşirken öldü."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "5191b0af1d820cce",
     "title": "Kerr, ayrıldıktan sadece altı ay sonra Chelsea'ye yeniden katılacak",
     "outlet": "BBC Sport / İngiltere",
@@ -46,21 +92,6 @@
     "url": "https://www.bbc.co.uk/sport/football/articles/cmx22lxg55ldo?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "7b1def862e29212b",
-    "title": "Maradona'nın tıbbi ekibinin altı üyesi, Maradona'nın ölümüne katkıda bulunmaktan suçlu bulundu",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-22 19:22",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/22ed/live/eb7958d0-fe16-11f1-946f-6352b676968a.jpg",
-    "bullets": [
-      "Mahkeme, Maradona'nın sağlık ekibinin altı üyesini Maradona'nın 2020'deki ölümünden cezai olarak sorumlu buldu."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss"
-  },
-  {
     "id": "ffdafde5d05217df",
     "title": "Arsenal'in Şubat ayında Sky'da canlı yayınlanan maçlar arasında Man Utd ve Liverpool ile karşılaşmaları",
     "outlet": "Sky Sports / İngiltere",
@@ -70,7 +101,7 @@
     "published_at": "2026-12-22 19:15",
     "image": "https://e1.365dm.com/26/10/1920x1080/skysports-premier-league-badges_7380864.jpg?20261019161220",
     "bullets": [
-      "Arsenal'in Liverpool ve Manchester United'a karşı oynadığı ağır sıklet maçları, Şubat ayında Sky Sports'ta canlı olarak gösterilecek Premier Lig maçları arasında yer alıyor."
+      "Arsenal'in Liverpool ve Manchester United'a karşı oynadığı ağır sıklet maçları, Şubat ayında Sky Sports'ta canlı olarak yayınlanacak Premier Lig maçları arasında yer alıyor."
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/news/11095/13626432/premier-league-fixtures-on-sky-sports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games"
@@ -79,7 +110,7 @@
     "id": "e038f614dbc91501",
     "title": "Man Utd, Ocak ayındaki forvet arayışları yoğunlaşırken Toney'i tercih etmeyi düşünüyor",
     "outlet": "Sky Sports / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
+    "category": "Transfer Radarı",
     "source": "Sky Sports / İngiltere",
     "tone": "Nötr",
     "published_at": "2026-12-22 19:00",
@@ -213,6 +244,22 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/news/11095/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league"
+  },
+  {
+    "id": "edbd5c51cb504c16",
+    "title": "Transfer Centre LIVE! Send us your January transfer window questions",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Olumlu",
+    "published_at": "2026-12-22 14:30",
+    "image": "https://e2.365dm.com/26/08/1920x1080/skysports-premier-league-transfer_7336559.jpg?20260831131039",
+    "bullets": [
+      "Sky Sports / İngiltere haberinde öne çıkan başlık: Transfer Centre LIVE! Send us your January transfer window questions.",
+      "Transfer Radarı başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/live-blog/11095/12476234/transfer-centre-live-football-transfer-news-updates-and-rumours"
   },
   {
     "id": "c20138a6bc20c233",
@@ -874,50 +921,5 @@
     ],
     "context": "LIGABlatt üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMk1DN1FqcjBMSWJhMkJzajFXT1RxdjRERW9JajNaSzl3Q2tVc3VXWk1aZm1GMVF5d3ZtREdNdlZBOUV5Q3RCSUVGLTBMTGpUd29ONHl5VzFjVUhWODBJMkFGdFdvU0hkRTZBQkJUOHBnTE9xSjZBZVBlSjZ1SGVOM3dXS1hrblFUbFpZc0VFSGVQMWRweldlMmJkdTR0em9tNTNOYURUVlFkZjdyTkI5Zl94Y0RGa0k1VUxqVmNxSmVCRmE1bzJjSUhsdEZhUQ?oc=5"
-  },
-  {
-    "id": "947f02abfdc70b7d",
-    "title": "'Tüm kızları temsil ettiğimi hissettim' - kadın Premier Lig görevlisi olarak hayat",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-21 09:49",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ca25/live/804d6270-fa0d-11f1-9bd3-41cc38a77406.jpg",
-    "bullets": [
-      "Natalie Aspinall aile hayatını, futbolda karşılaştığı zorlukları ve bırakmayı umduğu mirası anlatıyor."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c6kgrr711g04o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "eb02851f74c54e34",
-    "title": "Penaltıyı Atan Enes Ünal Maç Biter Bitmez Getafe Yönetimine Transfer Mesajı Gönderdi",
-    "outlet": "Google Alerts / Türkler",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-21 09:28",
-    "image": "https://img-s2.onedio.com/id-6b28c5751e856e2a4f30bdf7/rev-0/raw/s-9b13da03c14ecf58be1d9f8e0ed40da4cec6c378.jpg",
-    "bullets": [
-      "Google Alerts / Türkler haberinde öne çıkan başlık: Penaltıyı Atan Enes Ünal Maç Biter Bitmez Getafe Yönetimine Transfer Mesajı Gönderdi."
-    ],
-    "context": "Google Alerts / Türkler üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://onedio.com/haber/penaltiyi-atan-enes-unal-mac-biter-bitmez-getafe-yonetimine-transfer-mesaji-gonderdi-1404122"
-  },
-  {
-    "id": "a8cec3f362a2b4b1",
-    "title": "Mbappe iki gol attı, Arda Güler parladı ve Real Madrid Deportivo'yu 3-0 mağlup etti",
-    "outlet": "Türkiye Today",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Olumlu",
-    "published_at": "2026-12-21 09:25",
-    "image": "https://img.turkiyetoday.com/images/2026/12/21/mbappe-scores-twice-arda-guler-shines-as-real-madrid-beat-deportivo-3-0-3234941_20261221091733.jpg",
-    "bullets": [
-      "Jude Bellingham devre arasında Madrid'in farkını ikiye katlamaya yaklaştı ancak Roman, Güler'in kornerinden sonra refleks kurtarış yaptı."
-    ],
-    "context": "Türkiye Today üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.turkiyetoday.com/sports/mbappe-scores-twice-arda-guler-shines-as-real-madrid-beat-deportivo-3-0-3234941"
   }
 ]
