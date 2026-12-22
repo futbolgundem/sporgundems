@@ -1,5 +1,21 @@
 [
   {
+    "id": "ad8863d1114e9803",
+    "title": "Man Utd'u küme düşmekten kurtarabilecek taktiksel değişiklik",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 14:34",
+    "image": "https://e2.365dm.com/26/12/1920x1080/skysports-bruno-fernandes-man-utd_7438661.jpg?20261220174841",
+    "bullets": [
+      "Hafta sonu Manchester United'ın Arsenal'deki performansında belirgin farklılıklar vardı.",
+      "İlk yarı korkunç derecede istikrarsız ve açıktı"
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/news/11095/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league"
+  },
+  {
     "id": "c20138a6bc20c233",
     "title": "Manchester City'nin temyiz duruşması sonuçlandı - şimdi olan bu",
     "outlet": "BBC Sport / İngiltere",
@@ -9,8 +25,7 @@
     "published_at": "2026-12-22 13:39",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fe6b/live/0b76a950-f889-11f1-9640-53a78e398cb4.jpg",
     "bullets": [
-      "Görünüşe göre kesin bir son noktası olmayan hikaye",
-      "ama Manchester City'ye ne olacağını nihayet ne zaman öğreneceğiz?"
+      "Görünüşe göre kesin bir son noktası olmayan hikaye"
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/articles/cjr4gy66nn0eo?at_medium=RSS&at_campaign=rss"
@@ -59,6 +74,22 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/articles/c64gnnegex0lo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "ca0eff69b0acc7fd",
+    "title": "Manchester City'de son durum: Atletico, Ait-Nouri'yle ilgileniyor",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 12:30",
+    "image": "https://e1.365dm.com/26/08/1920x1080/skysports-man-city-club-blog_7326702.jpg?20260820165453",
+    "bullets": [
+      "Sky Sports / İngiltere haberinde öne çıkan başlık: Manchester City'de son durum: Atletico, Ait-Nouri'yle ilgileniyor.",
+      "Avrupa Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/live-blog/11095/13025499/man-city-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts"
   },
   {
     "id": "35fe116c2ec18f1b",
@@ -319,7 +350,7 @@
     "published_at": "2026-12-22 01:00",
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-alysson-aston-villa_7439583.jpg?20261221204516",
     "bullets": [
-      "Alysson iki gol attıktan sonra kırmızı kartı tartışmalı bir şekilde bozuldu ve 10 kişilik Aston Villa, Joao Gomes'in tartışmalı bir şekilde oyundan atılmasının ardından Chelsea'de 2-0 kazandı."
+      "10 kişilik Aston Villa, Joao Gomes'in tartışmalı bir şekilde oyundan atılmasının ardından Chelsea'de 2-0 kazanırken, Alysson iki gol attıktan sonra kırmızı kartı tartışmalı bir şekilde bozuldu."
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/chelsea-vs-aston-villa/report/559598"
@@ -890,36 +921,5 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/articles/cx8dvz2yeprdo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "973d0b5c23969f4f",
-    "title": "Bayern, Ngumoha anlaşmasından emin",
-    "outlet": "Monday's gossip",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Olumlu",
-    "published_at": "2026-12-21 01:48",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a770/live/18cd3a70-fcb1-11f1-be28-a1b0fc90eb15.png",
-    "bullets": [
-      "Bayern Münih, Rio Ngumoha'yı Liverpool'dan ayrılmaya ikna edebileceklerine inanıyor, Juventus, Nick Wolte ile kalıcı bir anlaşma istiyor, Atletico Madrid, Amad Diallo'yu izliyor ve daha fazlası."
-    ],
-    "context": "Monday's gossip üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cm366new5y0jo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "5f596cb901f438b5",
-    "title": "Chelsea'de son durum: Carra, Chavarria'nın Premier Lig'de bek olamayacak kadar küçük olduğunu söyledi",
-    "outlet": "Sky Sports / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Sky Sports / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-18 00:11",
-    "image": "https://e2.365dm.com/26/10/1920x1080/skysports-chelsea-transfer_7378358.jpg?20261016150829",
-    "bullets": [
-      "Sky Sports / İngiltere haberinde öne çıkan başlık: Chelsea'de son durum: Carra, Chavarria'nın Premier Lig'de bek olamayacak kadar küçük olduğunu söyledi.",
-      "Avrupa Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.skysports.com/football/live-blog/11095/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts"
   }
 ]
