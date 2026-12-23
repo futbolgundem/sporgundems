@@ -141,8 +141,9 @@ FOOTBALL_SIGNALS = {
 
 FOREIGN_WORDS_RE = re.compile(
     r"\b("
-    r"the|and|with|from|after|into|over|thrash|late|point|ahead|live|report|update|"
-    r"el|la|los|las|del|con|por|para|tras|ante|contra|"
+    r"the|and|with|from|after|into|over|thrash|late|point|ahead|live|report|update|paper|talk|"
+    r"el|la|los|las|del|con|por|para|tras|ante|contra|de|en|un|una|unos|unas|y|su|sus|al|"
+    r"o|os|as|do|da|dos|das|no|na|nos|nas|com|em|um|uma|para|por|ao|aos|pelo|pela|será|sera|legislacao|legislação|"
     r"der|die|das|und|für|fur|mit|von|nach|auf|im|bei|erlöst|erloest|umjubelte|"
     r"il|lo|gli|le|dei|degli|delle|per|nel|nella|"
     r"le|les|des|du|au|aux|pour|avec|dans|sur|apres|après"
@@ -225,6 +226,8 @@ def needs_translation(text: str) -> bool:
         return False
     if FOREIGN_WORDS_RE.search(t):
         return True
+    if re.search(r"[ãõçáéíóúàèìòùâêîôû]", t, flags=re.IGNORECASE) and not TURKISH_MARKERS_RE.search(t):
+        return True
     if TURKISH_MARKERS_RE.search(t):
         return False
     if not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{4,}", t):
@@ -235,7 +238,7 @@ def needs_translation(text: str) -> bool:
 def _deep_google_tr(text: str) -> str:
     if not HAS_DEEP_TRANSLATOR:
         return ""
-    for src in ("auto", "en", "es", "it", "de", "fr", "pt"):
+    for src in ("auto", "pt", "es", "en", "it", "de", "fr"):
         try:
             out = (GoogleTranslator(source=src, target="tr").translate(text[:900]) or "").strip()
             if out and out.lower() != text.lower():
@@ -243,12 +246,6 @@ def _deep_google_tr(text: str) -> str:
         except Exception:
             continue
     return ""
-
-
-def _deep_mymemory_tr(text: str) -> str:
-    if not HAS_DEEP_TRANSLATOR:
-        return ""
-    return (MyMemoryTranslator(source="autodetect", target="tr-TR").translate(text[:450]) or "").strip()
 
 
 def _gtx_tr(text: str) -> str:
@@ -260,6 +257,12 @@ def _gtx_tr(text: str) -> str:
     if isinstance(data, list) and data and isinstance(data[0], list):
         return "".join(part[0] for part in data[0] if part and part[0]).strip()
     return ""
+
+
+def _deep_mymemory_tr(text: str) -> str:
+    if not HAS_DEEP_TRANSLATOR:
+        return ""
+    return (MyMemoryTranslator(source="autodetect", target="tr-TR").translate(text[:450]) or "").strip()
 
 
 def translate_strict(text: str) -> str | None:
@@ -275,14 +278,14 @@ def translate_strict(text: str) -> str | None:
         return res
 
     for fn, label in (
-        (_deep_google_tr, "deep_google"),
         (_gtx_tr, "gtx"),
+        (_deep_google_tr, "deep_google"),
         (_deep_mymemory_tr, "deep_mymemory"),
     ):
         try:
             out = fn(text)
             if out and out.lower() != text.lower():
-                time.sleep(0.05)
+                time.sleep(0.08)
                 res = polish_tr(out)
                 _TRANSLATE_CACHE[text] = res
                 _TRANSLATE_OK += 1
@@ -499,8 +502,9 @@ def sanitize_existing(loaded: list) -> list[dict]:
         title_tr = x.get("title", "")
         if needs_translation(title_tr):
             tr = translate_strict(title_tr)
-            if tr and not needs_translation(tr):
-                title_tr = tr
+            if not tr or needs_translation(tr):
+                continue
+            title_tr = tr
         if not title_tr or is_hallucinated_club_transfer(title_tr, source):
             continue
         x["title"] = title_tr
