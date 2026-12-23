@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SporGündem — Dış Basında Futbol</title>
+  <title>SporGündem — Dünya Futbol Gündemi</title>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -166,7 +166,7 @@
 
   <div class="wrap">
     <div class="subhead">
-      <span id="status">Dış basında futbol · Yükleniyor...</span>
+      <span id="status">Dünya futbol gündemi · Yükleniyor...</span>
       <input class="search" id="search" type="search" placeholder="Oyuncu, kulüp veya kaynak ara..." />
     </div>
 
@@ -199,7 +199,7 @@
       "Tümü",
       "Dış Basında Türkler",
       "Kulüplerimiz Avrupa'da",
-      "Avrupa Futbol Gündemi",
+      "Dünya Futbol Gündemi",
       "Transfer Radarı",
     ];
     let activeCat = "Tümü";
@@ -229,9 +229,9 @@
         "Dış Basında Türkler": ["#7f1d1d", "#111827", "#fca5a5"],
         "Kulüplerimiz Avrupa'da": ["#064e3b", "#0f172a", "#6ee7b7"],
         "Transfer Radarı": ["#1e3a8a", "#0f172a", "#fde68a"],
-        "Avrupa Futbol Gündemi": ["#1f2937", "#090d16", "#d1d5db"],
+        "Dünya Futbol Gündemi": ["#1f2937", "#090d16", "#d1d5db"],
       };
-      const [c1, c2, accent] = palettes[category] || palettes["Avrupa Futbol Gündemi"];
+      const [c1, c2, accent] = palettes[category] || palettes["Dünya Futbol Gündemi"];
       const label = esc(category || "FUTBOL").slice(0, 26);
       const sub = esc(outlet || "DIŞ BASIN").slice(0, 28);
       const svg =
@@ -393,7 +393,7 @@
           .filter(x => x.source !== "SporGündem / Test")
           .sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
         const latest = items[0] ? items[0].published_at : "—";
-        statusEl.textContent = `Dış basında futbol · Son güncelleme: ${latest}`;
+        statusEl.textContent = `Dünya futbol gündemi · Son güncelleme: ${latest}`;
       } catch (e) {
         statusEl.textContent = "Veri okunamadı";
       }
