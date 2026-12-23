@@ -90,6 +90,21 @@
     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVWVNWXVSSXJlOGNfaHZwR2g2UUk5U1RTSkYwMWU2SGhZWHUxMjdXSDZ2MTRWancxSUs1SjhzWDlodGhwWHhRNnIxTGxjV29CZEkzbkFiN0ljQjlTSl9YZ0NXOFdhRXd6Z1IwVG83cjRhU3FxbWhMYXZwWDB4NXFta3Vka2Y1cjZoLWM1WlRrWUUySmRLVUEyMHpoalNDQV91ZG1MbA?oc=5"
   },
   {
+    "id": "1eae6105a4ea5bb6",
+    "title": "Saat 21.00'de İtalya Süper Kupası Inter-Lazio: Mücadelenin tam rehberi",
+    "outlet": "Inter.it",
+    "category": "Avrupa Futbol Gündemi",
+    "source": "Google News / Türkler (IT)",
+    "tone": "Nötr",
+    "published_at": "2026-12-22 21:55",
+    "image": "",
+    "bullets": [
+      "Saat 21.00'de İtalya Süper Kupası Inter-Lazio: Inter.it mücadelesinin tam rehberi"
+    ],
+    "context": "Inter.it üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQzlUalVGeDVRODZTOElyQ0locXYyX3dteHFLVnlDSzFjNFY1S3phVFJkalhrRGNrQktvZmx5cVMwVU9tUUVnTHpHZllwVGtuLUthd3RibE15RUI4WENteUpiNHRQMDRlWjduWFd6MEh6OFc0LS1DajdGYjJpcEpwVEhXeG1jNUV6c2lERzB3?oc=5"
+  },
+  {
     "id": "18deb3d5cc73646c",
     "title": "Ruiz sadece dört ay sonra Brighton'dan ayrılıyor",
     "outlet": "BBC Sport / İngiltere",
@@ -151,21 +166,6 @@
     "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "ef1d3e2f4e32db9b",
-    "title": "Mahkeme Rubiales'in Dünya Kupası öpücüğü nedeniyle mahkumiyetini onadı",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-22 19:41",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9862/live/d5d136f0-fe21-11f1-b462-6bbda1ac84cb.jpg",
-    "bullets": [
-      "İspanya Yüksek Mahkemesi, milli takım kaptanı Jenni Hermoso'ya cinsel saldırıda bulunmaktan suçlu bulunan eski futbol federasyonu başkanı Luis Rubiales'in mahkumiyetini onadı."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss"
-  },
-  {
     "id": "5191b0af1d820cce",
     "title": "Kerr, ayrıldıktan sadece altı ay sonra Chelsea'ye yeniden katılacak",
     "outlet": "BBC Sport / İngiltere",
@@ -195,21 +195,6 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/news/11095/13626862/sam-kerr-chelseas-joint-record-womens-goalscorer-rejoins-on-three-and-a-half-year-deal"
-  },
-  {
-    "id": "ffdafde5d05217df",
-    "title": "Arsenal'in Şubat ayında Sky'da canlı yayınlanan maçlar arasında Man Utd ve Liverpool ile karşılaşmaları",
-    "outlet": "Sky Sports / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "Sky Sports / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-22 19:15",
-    "image": "https://e1.365dm.com/26/10/1920x1080/skysports-premier-league-badges_7380864.jpg?20261019161220",
-    "bullets": [
-      "Arsenal'in Liverpool ve Manchester United'a karşı oynadığı ağır sıklet maçları, Şubat ayında Sky Sports'ta canlı olarak gösterilecek Premier Lig maçları arasında yer alıyor."
-    ],
-    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.skysports.com/football/news/11095/13626432/premier-league-fixtures-on-sky-sports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games"
   },
   {
     "id": "e038f614dbc91501",
@@ -920,5 +905,20 @@
     ],
     "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.skysports.com/football/live-blog/11095/13615719/premier-league-qa-sky-sports-news-kaveh-solhekol-answers-your-questions-on-man-utd-liverpool-arsenal-and-more"
+  },
+  {
+    "id": "3ed8855ee87c25f6",
+    "title": "Arda Güler, doğum günü çocuğu Kylian Mbappé'ye asist yaptı",
+    "outlet": "LIGABlatt",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Türkler (DE)",
+    "tone": "Nötr",
+    "published_at": "2026-12-21 01:40",
+    "image": "",
+    "bullets": [
+      "Arda Güler, LIGABlatt'a gol asistiyle doğum günü çocuğu Kylian Mbappé'yi hediye etti"
+    ],
+    "context": "LIGABlatt üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcFVBdVljN1lRM0J5b2hRQUR0aFF6UDFGMXlQNWR1eE1rdWFyLThpREtmME56VFRHeUhSUzhuZlJqd3VpcWQ2WVhyZUVMSWhaYXRZODFRZDRmczM0Z0VHLXFXaE82a2ExU3hUdFllZVBEdmJpdXdBZllxc2pfYmU3QkZJQWVpd1U3QkdraU1raV9fY1RycC1ITVVGVmJLdHNwUk1kWHVhZVRRZWMtWGNwdlh1ZjAtX1h5?oc=5"
   }
 ]
