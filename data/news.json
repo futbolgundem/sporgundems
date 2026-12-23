@@ -368,22 +368,6 @@
     "url": "https://www.skysports.com/football/live-blog/11095/12476234/transfer-centre-live-football-transfer-news-updates-and-rumours"
   },
   {
-    "id": "c20138a6bc20c233",
-    "title": "Manchester City'nin temyiz duruşması sonuçlandı - şimdi olan bu",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Avrupa Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-22 13:39",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fe6b/live/0b76a950-f889-11f1-9640-53a78e398cb4.jpg",
-    "bullets": [
-      "Görünüşe göre kesin bir son noktası olmayan hikaye",
-      "ama Manchester City'ye ne olacağını nihayet ne zaman öğreneceğiz?"
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cjr4gy66nn0eo?at_medium=RSS&at_campaign=rss"
-  },
-  {
     "id": "271992c837491d8d",
     "title": "Man Utd'un hedefi Watkins'in Premier Lig'e dönüşüyle ​​'ilgisi yok'",
     "outlet": "BBC Sport / İngiltere",
@@ -920,5 +904,20 @@
     ],
     "context": "LIGABlatt üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcFVBdVljN1lRM0J5b2hRQUR0aFF6UDFGMXlQNWR1eE1rdWFyLThpREtmME56VFRHeUhSUzhuZlJqd3VpcWQ2WVhyZUVMSWhaYXRZODFRZDRmczM0Z0VHLXFXaE82a2ExU3hUdFllZVBEdmJpdXdBZllxc2pfYmU3QkZJQWVpd1U3QkdraU1raV9fY1RycC1ITVVGVmJLdHNwUk1kWHVhZVRRZWMtWGNwdlh1ZjAtX1h5?oc=5"
+  },
+  {
+    "id": "3697c84a8ca62d9c",
+    "title": "Can Uzun fraglich: Eintracht Frankfurt arbeitet am Weihnachts-Gefühl",
+    "outlet": "hessenschau.de",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Türkler (DE)",
+    "tone": "Nötr",
+    "published_at": "2026-11-27 11:00",
+    "image": "",
+    "bullets": [
+      "Can Uzun fraglich: Eintracht Frankfurt arbeitet am Weihnachts-Gefühl hessenschau.de"
+    ],
+    "context": "hessenschau.de üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxObmhyMTQxZU1nLWFTT3c3QzlYaTBxcUZyWmpjZUtUandRR1lxTktZOFdYeFpZRzZuS0x4bW4wRTg0NEVvMHlfT0M1X2hiX1hiTVMxaURSYUlaMTJ3RHVncXU4M0xKWTY2cXBQVzdLbmR4VnNrZGU0aUQ0TTNrTFpCMGllYk9lVXExTGlWcUY4MWtYMFN5bE9XN1dBb2g0bENEZ1FtckYtWjk3dUJ2b1c3TE5uQUJlcTdfSHdzYmp1TE10alJmc21zakpPVEUxYl9vcjZQeHpKektyZi1mdXhHUS1jdjBTUXNwVmRZS1ptaWZvNnFXemE5Y0N3?oc=5"
   }
 ]
