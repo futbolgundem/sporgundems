@@ -251,4 +251,313 @@ def _deep_mymemory_tr(text: str) -> str:
     return (MyMemoryTranslator(source="autodetect", target="tr-TR").translate(text[:450]) or "").strip()
 
 
-def _gtx_tr(text: str) ->
+def _gtx_tr(text: str) -> str:
+    q = urllib.parse.quote(text[:800])
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=6) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if isinstance(data, list) and data and isinstance(data[0], list):
+        return "".join(part[0] for part in data[0] if part and part[0]).strip()
+    return ""
+
+
+def translate_strict(text: str) -> str | None:
+    global _TRANSLATE_OK, _TRANSLATE_FAILS
+    text = (text or "").strip()
+    if not text:
+        return ""
+    if text in _TRANSLATE_CACHE:
+        return _TRANSLATE_CACHE[text]
+    if not needs_translation(text):
+        res = polish_tr(text)
+        _TRANSLATE_CACHE[text] = res
+        return res
+
+    for fn, label in (
+        (_deep_google_tr, "deep_google"),
+        (_gtx_tr, "gtx"),
+        (_deep_mymemory_tr, "deep_mymemory"),
+    ):
+        try:
+            out = fn(text)
+            if out and out.lower() != text.lower():
+                time.sleep(0.05)
+                res = polish_tr(out)
+                _TRANSLATE_CACHE[text] = res
+                _TRANSLATE_OK += 1
+                return res
+        except Exception as exc:
+            if _TRANSLATE_FAILS < 5:
+                print(f"Translate {label} error: {exc}")
+
+    _TRANSLATE_FAILS += 1
+    _TRANSLATE_CACHE[text] = None
+    return None
+
+
+def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
+    for el in node.iter():
+        tag = el.tag.lower()
+        if tag.endswith("thumbnail") or tag.endswith("content"):
+            url = (el.attrib.get("url") or "").strip()
+            if url.startswith("http") and (
+                "image" in el.attrib.get("type", "image")
+                or any(ext in url.lower() for ext in [".jpg", ".jpeg", ".png", ".webp"])
+            ):
+                return url
+        if tag.endswith("enclosure"):
+            url = (el.attrib.get("url") or "").strip()
+            if url.startswith("http") and "image" in el.attrib.get("type", ""):
+                return url
+    if raw_html:
+        m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw_html, flags=re.IGNORECASE)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
+def fetch_og_image(article_url: str) -> str:
+    if not article_url or "news.google.com" in article_url:
+        return ""
+    try:
+        req = urllib.request.Request(article_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=2) as resp:
+            html = resp.read(24576).decode("utf-8", errors="ignore")
+        m = re.search(
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+            html,
+            flags=re.IGNORECASE,
+        )
+        return m.group(1).strip() if m else ""
+    except Exception:
+        return ""
+
+
+def _normalize_ascii(s: str) -> str:
+    table = str.maketrans("ğüşıöçĞÜŞİÖÇ", "gusiocGUSIOC")
+    return (s or "").translate(table).lower()
+
+
+def classify_category(title: str, summary: str, source: str) -> str:
+    blob = _normalize_ascii(f"{title} {summary}")
+    if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
+        return "Dış Basında Türkler"
+    if any(_normalize_ascii(c) in blob for c in TURKISH_CLUBS):
+        return "Kulüplerimiz Avrupa'da"
+    if any(k in blob for k in [
+        "transfer", "sozlesme", "kiralik", "bonservis", "contract", "loan",
+        "deal", "fichajes", "mercado", "transfert", "transferencia",
+    ]):
+        return "Transfer Radarı"
+    return "Dünya Futbol Gündemi"
+
+
+def is_hallucinated_club_transfer(title: str, source: str) -> bool:
+    low = (title or "").lower()
+    is_foreign_outlet = any(k in (source or "").lower() for k in ["bbc", "sky", "rtve", "marca", "espn", "gazzetta"])
+    if is_foreign_outlet and any(c in low for c in ["trabzonspor", "galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas"]):
+        if any(k in low for k in ["satmayı kabul", "transfer", "anlaştı", "imza"]):
+            return True
+    return False
+
+
+def classify_tone(title: str, summary: str) -> str:
+    blob = f"{title} {summary}".lower()
+    if any(k in blob for k in ["ceza", "kovuldu", "kriz", "sakat", "yenilgi", "ban", "sack", "crisis", "injury", "defeat"]):
+        return "Eleştirel"
+    if any(k in blob for k in ["galibiyet", "anlaşma", "övgü", "rekor", "şampiyon", "win", "wins", "deal", "praise", "record"]):
+        return "Olumlu"
+    return "Nötr"
+
+
+def parse_date(raw: str) -> str:
+    tr_tz = timezone(timedelta(hours=3))
+    if raw:
+        try:
+            dt = parsedate_to_datetime(raw)
+            return dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            return dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+    return datetime.now(tr_tz).strftime("%Y-%m-%d %H:%M")
+
+
+def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> list[str]:
+    base = summary if summary and summary.lower() != title_tr.lower() else ""
+    parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if len(p.strip()) > 20]
+    bullets = []
+    for p in parts:
+        tr_p = translate_strict(p)
+        if tr_p and not needs_translation(tr_p) and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
+            bullets.append(tr_p)
+        if len(bullets) == 2:
+            break
+    if not bullets:
+        kaynak = outlet or "dış basın"
+        bullets = [
+            f"{kaynak} haberinde öne çıkan başlık: {title_tr}.",
+            f"{category} başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor.",
+        ]
+    return bullets
+
+
+def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
+    entries = []
+    for node in root.findall(".//item")[:8]:
+        title = clean_html(node.findtext("title") or "")
+        link = (node.findtext("link") or "").strip()
+        raw_desc = node.findtext("description") or ""
+        desc = clean_html(raw_desc)
+        pub = (node.findtext("pubDate") or "").strip()
+        img = extract_rss_image(node, raw_desc)
+        if title and link:
+            entries.append((title, link, desc, pub, img))
+    if entries:
+        return entries
+
+    ns = {"atom": "http://www.w3.org/2005/Atom"}
+    for node in root.findall(".//atom:entry", ns)[:8]:
+        title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
+        raw_summary = (
+            node.findtext("atom:content", default="", namespaces=ns)
+            or node.findtext("atom:summary", default="", namespaces=ns)
+        )
+        summary = clean_html(raw_summary)
+        pub = (
+            node.findtext("atom:updated", default="", namespaces=ns)
+            or node.findtext("atom:published", default="", namespaces=ns)
+        ).strip()
+        link = ""
+        link_el = node.find("atom:link[@href]", ns)
+        if link_el is not None:
+            href = (link_el.attrib.get("href") or "").strip()
+            m = re.search(r"[?&]url=([^&]+)", href)
+            link = urllib.parse.unquote(m.group(1)) if m else href
+        img = extract_rss_image(node, raw_summary)
+        if title and link:
+            entries.append((title, link, summary, pub, img))
+    return entries
+
+
+def fetch_feed(source: str, url: str, og_budget: list[int]) -> list[dict]:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SporGundemBot/1.0"})
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        xml_bytes = resp.read()
+
+    root = ET.fromstring(xml_bytes)
+    items = []
+    for title_raw, link, desc_raw, pub_raw, rss_img in extract_entries(root):
+        if is_blocked_item(f"{title_raw} {desc_raw} {link}", source, link):
+            continue
+        core_title, outlet = split_title_and_outlet(title_raw)
+        title_tr = translate_strict(core_title)
+        if not title_tr or needs_translation(title_tr):
+            continue
+        if is_hallucinated_club_transfer(title_tr, source):
+            continue
+        outlet_tr = polish_tr(outlet) if outlet else source
+        cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
+        bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
+        tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
+
+        image = rss_img
+        if not image and og_budget[0] > 0:
+            og_budget[0] -= 1
+            image = fetch_og_image(link)
+
+        items.append({
+            "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
+            "title": title_tr,
+            "outlet": outlet_tr,
+            "category": cat,
+            "source": source,
+            "tone": tone,
+            "published_at": parse_date(pub_raw),
+            "image": image,
+            "bullets": bullets,
+            "context": f"{outlet_tr} üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+            "url": link,
+        })
+    return items
+
+
+def sanitize_existing(loaded: list) -> list[dict]:
+    cleaned = []
+    for x in loaded:
+        if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
+            continue
+        url = x.get("url", "")
+        source = x.get("source", "")
+        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}"
+        if is_blocked_item(blob, source, url):
+            continue
+        title_tr = x.get("title", "")
+        if needs_translation(title_tr):
+            tr = translate_strict(title_tr)
+            if tr and not needs_translation(tr):
+                title_tr = tr
+        if not title_tr or is_hallucinated_club_transfer(title_tr, source):
+            continue
+        x["title"] = title_tr
+        x["category"] = classify_category(title_tr, " ".join(x.get("bullets") or []), source)
+        new_bullets = []
+        for b in (x.get("bullets") or []):
+            if needs_translation(b):
+                tr_b = translate_strict(b)
+                if tr_b and not needs_translation(tr_b):
+                    new_bullets.append(tr_b)
+            else:
+                new_bullets.append(b)
+        x["bullets"] = new_bullets or [f"{x.get('outlet') or 'Dış basın'} haberinde öne çıkan başlık: {title_tr}."]
+        cleaned.append(x)
+    return cleaned
+
+
+def main() -> None:
+    print(f"deep_translator available: {HAS_DEEP_TRANSLATOR}")
+    existing = []
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            try:
+                loaded = json.load(f)
+                if isinstance(loaded, list):
+                    existing = sanitize_existing(loaded)
+            except Exception:
+                existing = []
+
+    seen_ids = {item.get("id") for item in existing if item.get("id")}
+    seen_urls = {item.get("url") for item in existing if item.get("url")}
+
+    og_budget = [15]
+    fresh = []
+    for source, url in RSS_FEEDS:
+        try:
+            for entry in fetch_feed(source, url, og_budget):
+                if entry["id"] in seen_ids or entry["url"] in seen_urls:
+                    continue
+                seen_ids.add(entry["id"])
+                seen_urls.add(entry["url"])
+                fresh.append(entry)
+        except Exception as exc:
+            print(f"Feed error ({source}): {exc}")
+
+    merged = fresh + existing
+    merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    merged = merged[:MAX_ITEMS]
+
+    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=2)
+    print(
+        f"Added {len(fresh)} new items. Total: {len(merged)}. "
+        f"Translate OK: {_TRANSLATE_OK}, Fails: {_TRANSLATE_FAILS}"
+    )
+
+
+if __name__ == "__main__":
+    main()
