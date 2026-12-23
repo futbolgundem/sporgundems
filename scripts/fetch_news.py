@@ -39,7 +39,7 @@ TURKISH_PLAYERS = [
     "İrfan Can Kahveci", "Cengiz Ünder", "Cengiz Under",
     "Rıdvan Yılmaz", "Ridvan Yilmaz",
     "Doğan Alemdar", "Semih Kılıçsoy",
-    "Kenan Karaman",
+    "Kenan Karaman", "Yusuf Yazıcı", "İsmail Yüksek", "Abdülkerim Bardakcı",
 ]
 
 TURKISH_CLUBS = [
@@ -50,15 +50,12 @@ TURKISH_CLUBS = [
 PLAYER_QUERY_CORE = (
     '("Arda Guler" OR "Kenan Yildiz" OR "Hakan Calhanoglu" OR "Ferdi Kadioglu" '
     'OR "Orkun Kokcu" OR "Kerem Akturkoglu" OR "Can Uzun" OR "Zeki Celik" '
-    'OR "Merih Demiral" OR "Enes Unal" OR "Altay Bayindir" OR "Eren Dinkci")'
+    'OR "Merih Demiral" OR "Enes Unal" OR "Altay Bayindir" OR "Eren Dinkci" '
+    'OR "Semih Kilicsoy" OR "Salih Ozcan")'
 )
 
 RSS_FEEDS = [
     ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
-    (
-        "Google News / Almanya (Bundesliga)",
-        "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
-    ),
     (
         "Google News / Türkler (EN)",
         f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+football+-basketball+-NBA+-quiz+-betting+-odds+-stream+-highlights&hl=en-US&gl=US&ceid=US:en",
@@ -78,6 +75,10 @@ RSS_FEEDS = [
     (
         "Google News / Kulüpler Avrupa",
         "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-NBA+-betting+-odds+-stream&hl=en-US&gl=US&ceid=US:en",
+    ),
+    (
+        "Google News / Almanya (Bundesliga)",
+        "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
     ),
     (
         "Google News / Fransa (Ligue 1)",
@@ -107,7 +108,7 @@ RSS_FEEDS = [
 ]
 
 DATA_PATH = "data/news.json"
-MAX_ITEMS = 60
+MAX_ITEMS = 80
 
 BLOCKED_DOMAINS = {
     "tff.org", "footballparadise.com", "talkbasket.net",
@@ -142,11 +143,11 @@ FOOTBALL_SIGNALS = {
 FOREIGN_WORDS_RE = re.compile(
     r"\b("
     r"the|and|with|from|after|into|over|thrash|late|point|ahead|live|report|update|paper|talk|"
-    r"el|la|los|las|del|con|por|para|tras|ante|contra|de|en|un|una|unos|unas|y|su|sus|al|"
-    r"o|os|as|do|da|dos|das|no|na|nos|nas|com|em|um|uma|para|por|ao|aos|pelo|pela|será|sera|legislacao|legislação|"
-    r"der|die|das|und|für|fur|mit|von|nach|auf|im|bei|erlöst|erloest|umjubelte|"
-    r"il|lo|gli|le|dei|degli|delle|per|nel|nella|"
-    r"le|les|des|du|au|aux|pour|avec|dans|sur|apres|après"
+    r"los|las|del|con|por|para|tras|ante|contra|unos|unas|"
+    r"dos|das|nos|nas|com|pelo|pela|será|sera|legislacao|legislação|"
+    r"der|die|das|und|für|fur|mit|von|nach|auf|erlöst|erloest|umjubelte|"
+    r"gli|degli|delle|nel|nella|"
+    r"les|des|du|au|aux|pour|avec|dans|apres|après"
     r")\b",
     re.IGNORECASE,
 )
@@ -230,7 +231,7 @@ def needs_translation(text: str) -> bool:
         return True
     if TURKISH_MARKERS_RE.search(t):
         return False
-    if not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{4,}", t):
+    if not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{5,}", t):
         return True
     return False
 
@@ -285,7 +286,7 @@ def translate_strict(text: str) -> str | None:
         try:
             out = fn(text)
             if out and out.lower() != text.lower():
-                time.sleep(0.08)
+                time.sleep(0.06)
                 res = polish_tr(out)
                 _TRANSLATE_CACHE[text] = res
                 _TRANSLATE_OK += 1
@@ -396,7 +397,7 @@ def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> li
     bullets = []
     for p in parts:
         tr_p = translate_strict(p)
-        if tr_p and not needs_translation(tr_p) and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
+        if tr_p and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
             bullets.append(tr_p)
         if len(bullets) == 2:
             break
@@ -458,9 +459,7 @@ def fetch_feed(source: str, url: str, og_budget: list[int]) -> list[dict]:
         if is_blocked_item(f"{title_raw} {desc_raw} {link}", source, link):
             continue
         core_title, outlet = split_title_and_outlet(title_raw)
-        title_tr = translate_strict(core_title)
-        if not title_tr or needs_translation(title_tr):
-            continue
+        title_tr = translate_strict(core_title) or polish_tr(core_title)
         if is_hallucinated_club_transfer(title_tr, source):
             continue
         outlet_tr = polish_tr(outlet) if outlet else source
@@ -502,9 +501,8 @@ def sanitize_existing(loaded: list) -> list[dict]:
         title_tr = x.get("title", "")
         if needs_translation(title_tr):
             tr = translate_strict(title_tr)
-            if not tr or needs_translation(tr):
-                continue
-            title_tr = tr
+            if tr:
+                title_tr = tr
         if not title_tr or is_hallucinated_club_transfer(title_tr, source):
             continue
         x["title"] = title_tr
@@ -513,8 +511,7 @@ def sanitize_existing(loaded: list) -> list[dict]:
         for b in (x.get("bullets") or []):
             if needs_translation(b):
                 tr_b = translate_strict(b)
-                if tr_b and not needs_translation(tr_b):
-                    new_bullets.append(tr_b)
+                new_bullets.append(tr_b or b)
             else:
                 new_bullets.append(b)
         x["bullets"] = new_bullets or [f"{x.get('outlet') or 'Dış basın'} haberinde öne çıkan başlık: {title_tr}."]
