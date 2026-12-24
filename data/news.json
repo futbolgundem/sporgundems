@@ -1,5 +1,52 @@
 [
   {
+    "id": "3a5512b2ae04a800",
+    "title": "Vanoli, kaybedilen toplar ve yedek kulübeleriyle ilgili pek bir his yok: Fiorentina ve Mastantuono neden veda edecek?",
+    "outlet": "La Gazzetta / İtalya",
+    "category": "Dünya Futbol Gündemi",
+    "source": "La Gazzetta / İtalya",
+    "tone": "Nötr",
+    "published_at": "2026-12-24 19:13",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/24/6b2d0e3c41c71.r_d.512-286-5543.jpeg",
+    "bullets": [
+      "Mor yaz kampanyasının en büyük hiti olması gerekiyordu ama",
+      "Venezia ile hat-trick yapmanın ötesinde"
+    ],
+    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Fiorentina/24-12-2026/mastantuono-fiorentina-addio-inevitabile-a-gennaio-ecco-cosa-e-andato-storto.shtml"
+  },
+  {
+    "id": "83370820e141c4f5",
+    "title": "Buoyant Boro, Moylan ve Morrison mükemmel - Parkin'in yarı dönem Şampiyonası raporu",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Olumlu",
+    "published_at": "2026-12-24 18:38",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/065c/live/2a22ab00-feca-11f1-83aa-1be806eb3ef7.png",
+    "bullets": [
+      "Final Puanı uzmanı Sam Parkin, bu kampanyada şu ana kadar Şampiyonada en iyi performans gösteren oyuncuları bir araya getiriyor."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cq39g92mypero?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "a05f0c14bd68c2d9",
+    "title": "Man Utd son durumu: Pochettino Ocak ayında 'savaşçılara' olan ihtiyacın altını çizdi",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-24 18:30",
+    "image": "https://e1.365dm.com/26/11/1920x1080/skysports-premier-league-manchester-united_7403807.jpg?20261111114625",
+    "bullets": [
+      "Sky Sports / İngiltere haberinde öne çıkan başlık: Man Utd son durumu: Pochettino Ocak ayında 'savaşçılara' olan ihtiyacın altını çizdi.",
+      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/live-blog/11095/13025492/man-utd-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts"
+  },
+  {
     "id": "e5cfe65f603193a2",
     "title": "Cenova, Noel için bir RSA'nın yaşlılarını ziyaret ediyor. Ve konukların arasında... eski bir rossoblù var!",
     "outlet": "La Gazzetta / İtalya",
@@ -446,21 +493,6 @@
     "url": "https://www.skysports.com/football/news/11095/13627258/ipswich-head-coach-anthony-barry-talks-break-down-as-tractor-boys-seek-gary-oneil-successor"
   },
   {
-    "id": "757ae7a30b51d742",
-    "title": "L'anno incredibile di Ringhio: dall'incubo di Zenica alla Lazio da sogno, così Gattuso si è rialzato",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 14:40",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/23/6b2c3c4209efa.jpeg",
-    "bullets": [
-      "Dünya Kupası'na katılamamanın getirdiği hayal kırıklığının ardından Rino, en zorlu mücadeleyi seçti: Bin zorluğun ortasında Lazio'yu yeniden inşa etti, Süper Kupa'yı kazandı ve Biancocelesti ortamına coşkuyu geri getirdi."
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/Lazio/24-12-2026/gattuso-anno-incredibile-zenicasogno-scudetto-cosi-si-e-rialzato.shtml"
-  },
-  {
     "id": "5c69a368a8a658d1",
     "title": "Mercado de Pases Argentina 2027: altas y bajas de LaLiga Profesional",
     "outlet": "La Verdad Junín",
@@ -626,22 +658,6 @@
     ],
     "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.gazzetta.it/Calciomercato/24-12-2026/monza-varela-inter-napoli-trattative.shtml"
-  },
-  {
-    "id": "054da4562897b280",
-    "title": "Arsenal'in orta saha ikilemi var mı?",
-    "outlet": "Sky Sports / İngiltere",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Sky Sports / İngiltere",
-    "tone": "Olumlu",
-    "published_at": "2026-12-24 12:00",
-    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-arsenal-midifeld_7440449.jpg?20261223105217",
-    "bullets": [
-      "Arsenal kazanma yollarına geri döndü ancak bir ikilem hâlâ devam ediyor.",
-      "Orta sahada Declan Rice ve Martin Odegaard'ın yanında oturabilecek en iyi oyuncu kim?"
-    ],
-    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.skysports.com/football/news/11095/13627017/arsenal-have-a-midfield-dilemma-so-who-should-play-alongside-declan-rice-and-martin-odegaard-in-the-middle"
   },
   {
     "id": "f0e50a0a094903c1",
@@ -1209,21 +1225,5 @@
     ],
     "context": "UOL üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQNGZxSXdrR2Z0YWV6ZWpBS01wQUZMN3UxUVR2YzFqcW5hVGtjdTB0c2pVOUJvdlNnNzFCSG9FU0xmdVFYWmw2bEFpbkhNOUxZQmlMUWViWkthMDI5VW5aX2JteWFGX1F4M25nc01MTEdhSHJWdjl6Ullxa21TUGFZT2VwdWIxRXliam02ekpWanl5VVFqeFdVdDZDb0RWVFU1a2xHenVjYkU0NDhodnBLS3BteWo1dWoxMVc3QVEwQWZDbE5VWTViRVpwWld5NElsclJqQVZVTHBWYm8?oc=5"
-  },
-  {
-    "id": "ce899230950ab5b9",
-    "title": "West Brom'un 'büyük kaçış' kahramanı Hoult 54 yaşında öldü",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 00:14",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9b37/live/7a276660-ff13-11f1-aebd-79a7a320d3e1.jpg",
-    "bullets": [
-      "West Bromwich Albion eski kaleci Russell Hoult'u doğruladı",
-      "'Büyük kaçış' sezonunda başrol oynayanlar"
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cwm22zzy3yj8o?at_medium=RSS&at_campaign=rss"
   }
 ]
