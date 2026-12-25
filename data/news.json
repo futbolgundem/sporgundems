@@ -1,5 +1,52 @@
 [
   {
+    "id": "1e514e481996d3f1",
+    "title": "Da Woltemade a Pulisic, fino a Rabiot e Lautaro: i 20 ingaggi di Serie A. Chi guadagna di più?",
+    "outlet": "La Gazzetta / İtalya",
+    "category": "Dünya Futbol Gündemi",
+    "source": "La Gazzetta / İtalya",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 00:37",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/files/fp/uploads/2026/12/14/6b1fd3438dcce.r_d.2334-899-0.jpeg",
+    "bullets": [
+      "Si parte da stipendi intorno ai 4 milioni e si arriva a toccare quota 9.",
+      "C'è chi va in scadenza e chi è blindato da contratti corposi"
+    ],
+    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/storie/25-12-2026/serie-a-i-giocatori-piu-pagati-lautaro-e-barella/peperoni-ditalia.shtml"
+  },
+  {
+    "id": "e54e85fbe25e37fc",
+    "title": "2027 için beş büyük nasıl bir araya geliyor: transfer pazarında teknik direktörler, takviyeler ve transferler",
+    "outlet": "Perfil",
+    "category": "Transfer Radarı",
+    "source": "Google News / Arjantin",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 00:00",
+    "image": "",
+    "bullets": [
+      "Perfil haberinde öne çıkan başlık: 2027 için beş büyük nasıl bir araya geliyor: transfer pazarında teknik direktörler, takviyeler ve transferler.",
+      "Transfer Radarı başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "Perfil üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOWV91bU14MVVzRVB4N0F3MEtsZjRtRjRqamd2MXdaUmsyN0FKQ3NoeFdwTml4YlZOYy0tNkxHODZDalVFd01rc3lBSjhuNnQ1TVF4NV9IVG1zLW85X29pRHRIRDVRTWRuaVozTVlfOGJMOFY4d2c4NDF4OExTdTA4bGpMbEpoZG1BMUNYUC14a2dUX2ZtNFpUcWl1NHRDbmNMb2pWN1cwbzNOZXN1bUFTTXRVem13VTZzQU9xRU5MM3ZMRmU1TTREc25yRmszLWZUeE5WYjNtWl91QdIB3wFBVV95cUxQM3ZSUzZhajdfRWdaSWtMdjFFbmdqYm9CR00tUkJNVHg2VXgxSmlGN0hkQWEtMy1uZkVWMFV1cGZyRU5pVVdHRE03N3lQLXNvMkhaYjFQdnpvWkVlUGFwWmdwMkNXcHd0aVgyU3F6a0gxeE11Z3RjVkdVclg2aVRtN25SVGtCT0pMYmZtMExKRmY3YXppV1lpa0ZrUGFSQlJQVlBqZ0ozZjFjaXlPZjk3dkk1R0w4YndoR3JNRzByb2hQUk01bVhqOVV6cHIyenp4ZWowdUVGaDQ3em42RjJR?oc=5"
+  },
+  {
+    "id": "04f1a187d343e20b",
+    "title": "Flamengo, Brezilya'nın en değerli kulübü ve hemen arkasında Palmeiras var; sıralamaya bakın",
+    "outlet": "Estadão",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Brezilya",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 00:00",
+    "image": "",
+    "bullets": [
+      "Flamengo, Brezilya'nın en değerli kulübü ve hemen arkasında Palmeiras var; Estadão sıralamasına bakın"
+    ],
+    "context": "Estadão üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQd2E5b3FzVWtHNnpBbDNxUWNXck82V0Yxak5FSEZ1SUdKeTRVZVNjaXlFNnNfdE1sMFdOdVlIRmVzUWNQYkhTSTNlS3RDTzh0VDlEVGc0ZzBHYlh4dlFEdkpPOEtGMFNqRzVjclNRNlRCSnRNcTd5MlJjUXRQVU5yVzBKcUFvVEhtVHdaSS1wQllLM04wU3hGMkpOdHZZTm8zSHFUeHlvQ1E4cnk1eFZ5ME1MMGxUN2c3TUJFZ18zMmxjaXlE?oc=5"
+  },
+  {
     "id": "24ec3e498885e3bd",
     "title": "UEFA, Gazze pankartı nedeniyle Galatasaray'a soruşturma başlattı",
     "outlet": "Tu Futbolero",
@@ -90,6 +137,21 @@
     ],
     "context": "Infobae üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNNktMQXVkeEVwVHVFLXBIaUpQZXNpSGl5bENBUnpCbHBoTzg2TUR6bDJLMFJ2eC1rczJKbldpWWZoaVBNSURvdjYwY3R2cXcxV3dxUUhQUUJYdzRzOENNZGVqcW9lUGFRVkdoLURwbGdhMzFORHBhYUNxSC1pSlcxWDRSSkY3V01yOWpVWThiSHdPQ0VwUWZhUTctc3AxZnE2djZRV2RJNFNsM2ZxT1phdkZ5ZHZ6OHZoSlhHSlhHZ2hudWh0Vkt2WkRTaDZDWnl3TWkxclIzMW91eVhHR3ZXNVU3RXVDTGl00gGDAkFVX3lxTE8ycHNPMjBSSTR5OEZ5dGlJN2NrLWw4RVdlRmZhOWhWbHdScFlCZXM2Q2NxSGFjbmRWOVZrdUZONnMxYTJFN2J1a1JLamlIWnJaNE5oWV9HU2lUWjBydXc4VktJaU1Bc2dLWXVoV3I5YkwzTHBnNGl0SG1JcGVFUzZicm1NQzBDLVVTYVladWlzZHpjTlNINzNScUxweTU0QUNyYkZBcFE2NTdaWkZ6Rm81U09sQXRaRDVPZ1JwUkJXR1ZYZFZRMUJqRVlvZ252VjJyMmQ2VVpGRUtuOFNMMzdqaUN2d1JNdDBhTk5NV2p2dUU2dmNzSTdMOGhVLXdPZDllOGc?oc=5"
+  },
+  {
+    "id": "abd3005c68ed6659",
+    "title": "Futebol no Natal e em tempo de guerra: 18-0 e um guarda-redes da bancada",
+    "outlet": "Público",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Portekiz",
+    "tone": "Eleştirel",
+    "published_at": "2026-12-25 22:00",
+    "image": "",
+    "bullets": [
+      "Futebol no Natal e em tempo de guerra: 18-0 e um guarda-redes da bancada Público"
+    ],
+    "context": "Público üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdjV6YUs2UDhfR3gwR2MzcXlqaFNpTmNqN21BX0YzLXI2cXJEMm9fcjktUXAyeUtTOFI3ckYwS3UzRFhjcHhtdkpoTnVLTVJUWVJoX1lkbWNVbVBuazN1QnFFelYyVTNQUHdMUV9DbldYZ005NWdSWkQ3MHJwNGFpLXo1bTFQMVFXNkFwRmZTSHVFZmJmVnVOUDZ1cGw2QTVHYnlsTXR4aUw2VjhpYXc?oc=5"
   },
   {
     "id": "7c12309c99475bf1",
@@ -964,6 +1026,21 @@
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSklURTR5Z2Y2dVgyelRjTXNidDI0VzktckdBOGxmT3k0MGtNbUpmWDVnRDVoc3VGSGpLcU5zTWFTMzZ1djFmYm5vVGh3TXl3Z005N255c25IY2xpd3N1V1EtZGwxMy1vckY5TkkzMUVfVFh0MVJwal90TDFjWWZOOUYxbTUzMjJpVk5CYWlrNF9UaFoxM09hbFBBTzEyY1N0WU10emdvd0FiaVY2RXFFWUZ3?oc=5"
   },
   {
+    "id": "1429f1e63b16ab48",
+    "title": "'Dört yıllık iniş ve çıkışlar' - Richarlison, Tottenham'tan 10 milyon sterlinlik anlaşmayla ayrıldı",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Olumlu",
+    "published_at": "2026-12-24 19:25",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b6da/live/4520d770-fd2a-11f1-92be-130b135e015a.jpg",
+    "bullets": [
+      "Brezilyalı forvet Richarlison, 1 Ocak'ta Tottenham'dan Trabzonspor'a 10 milyon sterline varan bir anlaşmayla katılacak."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cwd00g71kdk4o?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "9336b9f9ed8b337e",
     "title": "Count 2026: Liga MX'in en golcü oyuncuları",
     "outlet": "TUDN",
@@ -1148,83 +1225,5 @@
     ],
     "context": "El Intransigente üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNV81RXgzTEFzMXlKdUk0ajdFeWIxWWZEblFWVDEyOXlBNlpQY0FhY1ptdDRCTVV4VzB5dzVmLTRNbTRfYWpOaVZQTV8xQ1dWd2tUU3VnVE4wYjRxS2NWczRPNDN4Q3RCQXljME15SUVKRmVxdGRIYTJXa2VzclV3cVIzOWlhX2NBTXktaDJsZmtqcjBhYS0ySUYzVUhLQW9UNFU2UkhSRGxCNjdCMlJLS1RIVnc5SkZidGI0?oc=5"
-  },
-  {
-    "id": "2764b049901263cd",
-    "title": "Flamengo'nun Kleber Andrade'deki maçının biletleri 250 R$'a mal olacak ve takımın bir ana kadrosu olacak",
-    "outlet": "ge",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Brezilya",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 17:18",
-    "image": "",
-    "bullets": [
-      "ge haberinde öne çıkan başlık: Flamengo'nun Kleber Andrade'deki maçının biletleri 250 R$'a mal olacak ve takımın bir ana kadrosu olacak.",
-      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "ge üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOaF9QUHVneHdfaUhJUjFtLWdJT1lRaUlyaEpTTFdXQzdxdThqc2YwUk5DbmY0Z2R3WFZQanVyclVYM1MwWjNVRXBPVlZ6TlYxTWVqOUJtWl9vOFRGbWs1M2RaTGJxM1c0MGFpTzJwbG1Gb29WVXFoOXVVaGVuQ3FvVDRXYUg2N3h4al9uU1lGQmM4S0o0d1JsOEtDclRXR3gyMFhIVkVBbjBfLVBDRXY5LVVfUkV5VWFBNFZJN1g0QV9pak9FQlJSWlNFcFBsOUd2NXYyQmFGNmY2WDF4ZkdPWmVB0gHwAUFVX3lxTE54MDFhV0lxOGJORmhEQWpjYmVFM3ZPWXFOQmZ0RzNnM2J4c3hRMk9OVVZTYTBuUVc5LUFsSjhQbDAzckl2NFZfR1RsWDVwaURfWFVkV2FoRWR2ZlZxV0M5d19HQzhZejZyWGVycUtWMTl6SHBLMkQwUUtmeXp0bGpaODEzQWhCSVVzNkJSTFRRcm1ocXNmOEcwYXdLMm1oSzlGU3JpUlpIY0kteFRFaUVud240cVpwMVVuWWVIMFEySnZSTU9BX1MtbjBRTlRYX2dHd1BQRkQtQW5ac1p6WkdWWEtQYmhaNmZvcmZNVmtuNA?oc=5"
-  },
-  {
-    "id": "dec18b47a83e94cb",
-    "title": "\"Atın\": Zigoni, Trapattoni ve hayalet şişenin gizemi",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 17:11",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/uploads/2026/12/22/6b2a893038d8c.jpeg",
-    "bullets": [
-      "21 Kasım 1976'da Juventus-Hellas Verona maçında tribünden atılan küçük bir şişe Gianfranco Zigoni'ye çarptı ve onu sahayı terk etmek zorunda bıraktı.",
-      "Juventus yenilgiyi göze aldı ancak sonunda hepsi beraat etti."
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/24-12-2026/zigoni-juventus-verona-mistero-bottiglietta-fantasma.shtml"
-  },
-  {
-    "id": "9483bf9c548d8068",
-    "title": "Liga Portugal Betclic regista tempo útil recorde e segunda melhor média de golos em 41 anos",
-    "outlet": "SAPO",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Portekiz",
-    "tone": "Olumlu",
-    "published_at": "2026-12-24 17:06",
-    "image": "",
-    "bullets": [
-      "Liga Portugal Betclic regista tempo útil recorde e segunda melhor média de golos em 41 anos SAPO"
-    ],
-    "context": "SAPO üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVzM5R1lfTDJfR2xtYXhjTnJ5RmQ1bUZtSUM4SHNrUG1sM3F5V0pwQzJDcmFQbE93YjdOV2ZHTG1uVlVraHJLck9ubEwzZFJ6cVctZkFVQzhjdlhxcEtOWEpaSE16X3UyVVNBTzdDVk1WcDhvZ3VTRm1GcWw1N2NJSkN0aWRhSlExZWtsNVVGZC1XYzg3VTV6NmJEYTlUVjE2RW5UcGZnbDFtV2M2bVRRSDBUOHl4dFQ1WDhLSXhmODU2MVBieUUySmt5VGRHQXdxMUJpRzRB?oc=5"
-  },
-  {
-    "id": "b7be056aa5741427",
-    "title": "Tout proche de l'OL cet été, Youssouf Fofana revit à ...",
-    "outlet": "Lyon Foot",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Fransa (Ligue 1)",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 16:56",
-    "image": "",
-    "bullets": [
-      "Lyon Foot haberinde öne çıkan başlık: Tout proche de l'OL cet été, Youssouf Fofana revit à ....",
-      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "Lyon Foot üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yUF9aTW5GQzZNa2F4V1JwTXlGSjVUaTllaWFyclpOeUhyUWdEXzFzVlBlT0xzNEU2dUl6MVR0UDZRampXcWl3R3hBTTRsNnFHWHhDcVBNN1FZUDAxWk10bnhfU1hxOTlQMlNhR3FlazhTbHdRQmdORnhqT3o4amc?oc=5"
-  },
-  {
-    "id": "473f81e8b3931d09",
-    "title": "Sutton'ın tahminleri vs Everything Everything davulcusu Michael Spearman",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 16:56",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a63/live/d7dc3750-fd5f-11f1-b462-6bbda1ac84cb.png",
-    "bullets": [
-      "BBC Sport futbol uzmanı Chris Sutton, Everything Everything davulcusu Michael Spearman'ın yanı sıra BBC okuyucuları ve yapay zeka ile bu hafta sonu Premier Lig fikstürüne ilişkin tahminlerini ele alıyor."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss"
   }
 ]
