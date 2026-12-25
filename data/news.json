@@ -62,21 +62,6 @@
     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPclFqSjloN2E4MEEtQmN1UklaeGRBVlZ6Z1ZjWkR1VHI5c1NPZmtLNm9iMENzWTdHT1owNUtsRDQ0Um00WFFrcUMxRnRxOU5YWWVwalAxWTM5MnlJbXpZVDd6T29KQi1rbFgzTFVyMHh3cWt6aVBKMkFVOU43RnE2ZjUyc01hU3JXajlPeHppbDRzRGFDS2Qta1pmTVhwTF9mZTNwMQ?oc=5"
   },
   {
-    "id": "d23aaf0ce1c16159",
-    "title": "Ligue 1: USMA, MCA'ya karşı derbiyi kazandı! (Video)",
-    "outlet": "DZfoot",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Fransa (Ligue 1)",
-    "tone": "Nötr",
-    "published_at": "2026-12-25 23:18",
-    "image": "",
-    "bullets": [
-      "Ligue 1: USMA, MCA'ya karşı derbiyi kazandı!"
-    ],
-    "context": "DZfoot üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlCYWpHQ05xZ0FnRFVHNHZheHVCSUZZRUFPbWcyeEQ4cHFzeVNndF81VnY4ZEp1OVpySlVEVVkycFRkcnZtbkRFaG9uaERCUlZXNmJ2RWt5Y1hDY3czakhkaG1SYXdlcVAxNGZsaFV0YjFnWHFlOW5jOTB5NGxDLUlCQklTODFESHJJbGJ4Ykk4WHM3aUY2Si1kUGpHSUoxclRVSGZLal90bWxIMjU5Zg?oc=5"
-  },
-  {
     "id": "1df0b4bcea3deab1",
     "title": "Leao Galatasaray'dan ayrılabilir mi? Neredeyse imkansız. İşte nedeni (ve ne değişebilir)",
     "outlet": "La Gazzetta / İtalya",
@@ -1225,5 +1210,20 @@
     ],
     "context": "El Intransigente üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNV81RXgzTEFzMXlKdUk0ajdFeWIxWWZEblFWVDEyOXlBNlpQY0FhY1ptdDRCTVV4VzB5dzVmLTRNbTRfYWpOaVZQTV8xQ1dWd2tUU3VnVE4wYjRxS2NWczRPNDN4Q3RCQXljME15SUVKRmVxdGRIYTJXa2VzclV3cVIzOWlhX2NBTXktaDJsZmtqcjBhYS0ySUYzVUhLQW9UNFU2UkhSRGxCNjdCMlJLS1RIVnc5SkZidGI0?oc=5"
+  },
+  {
+    "id": "473f81e8b3931d09",
+    "title": "Sutton'ın tahminleri vs Everything Everything davulcusu Michael Spearman",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-24 16:56",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a63/live/d7dc3750-fd5f-11f1-b462-6bbda1ac84cb.png",
+    "bullets": [
+      "BBC Sport futbol uzmanı Chris Sutton, Everything Everything davulcusu Michael Spearman'ın yanı sıra BBC okuyucuları ve yapay zeka ile bu hafta sonu Premier Lig fikstürüne ilişkin tahminlerini ele alıyor."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss"
   }
 ]
