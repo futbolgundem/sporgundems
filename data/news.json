@@ -1,5 +1,65 @@
 [
   {
+    "id": "205be295a45100b0",
+    "title": "Inter, i numeri choc di dicembre: errori e gol subiti, tutti i problemi della difesa nerazzurra",
+    "outlet": "La Gazzetta / İtalya",
+    "category": "Dünya Futbol Gündemi",
+    "source": "La Gazzetta / İtalya",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 15:31",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/11/23/6b04144e6c060.jpeg",
+    "bullets": [
+      "Karmaşık bir ay, Chivu'nun geri kalmış departmanı hakkındaki şüpheleri yeniden alevlendirdi: tercümanlar değişiyor ama zorluklar devam ediyor"
+    ],
+    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Inter/26-12-2026/inter-numeri-choc-dicembre-problemi-difesa.shtml"
+  },
+  {
+    "id": "ac87bacf9558631a",
+    "title": "OL pazarı: Lyon, Adrian Niño'nun peşinde",
+    "outlet": "Lyon Foot",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Fransa (Ligue 1)",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 15:30",
+    "image": "",
+    "bullets": [
+      "OL Market : Lyon, Adrian'ın Çocuğu Lyon'un Ayağının İzinde"
+    ],
+    "context": "Lyon Foot üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRVJRZkNkN1lKcUxmc2p1WHBCUGtPeGxUdEU0NllvLWxPY21EN1BnT1cxaEdWMVQwWHlFZTR6cE5aanN4dXM3REhsOW5SXzZJYkRWYnBZcTRic2RqVFJXWk5USWIweGx1bGhiOHZlR29xU3o3Uk1mZTFWVnJEdWdRWmRmMlNxcTB6MC10aS02SjZ3ZkNVaTB1S1VoWQ?oc=5"
+  },
+  {
+    "id": "3fe66c44299cbd37",
+    "title": "Alexander-Arnold, Bayern hamlesiyle bağlantılı",
+    "outlet": "Saturday's gossip",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 15:17",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ec28/live/d5f69a00-0126-11f2-83aa-1be806eb3ef7.png",
+    "bullets": [
+      "Trent Alexander-Arnold, Bayern Münih'e transferle bağlantılı, Manchester United, Jarell Quansah'ı hedefliyor ve Tottenham, Inter'in forvet oyuncusu Marcus Thuram'ı imzalamak için yarışa katılıyor."
+    ],
+    "context": "Saturday's gossip üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cmgrrwdljenno?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "1a30c700cdc11713",
+    "title": "Lazio'nun Ocak ayı planı: İşte Gattuso'nun şutları, Zhegrova da orada",
+    "outlet": "La Gazzetta / İtalya",
+    "category": "Dünya Futbol Gündemi",
+    "source": "La Gazzetta / İtalya",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 15:08",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/24/6b2d12ec3779e.r_d.667-378-0.jpeg",
+    "bullets": [
+      "Lotito pazardaki engeli kaldırmaya hazırlanıyor: Büyük isimler kilitlendi, dört olası transfer ve sportif direktör Fabiani tarafından çeşitli fırsatlar inceleniyor"
+    ],
+    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.gazzetta.it/Calcio/Calciomercato/Lazio/26-12-2026/lazio-zhegrova-obiettivo-per-il-mercato-di-gennaio.shtml"
+  },
+  {
     "id": "27c85ed0a72e1925",
     "title": "Le Mans / Lyon",
     "outlet": "CANAL+",
@@ -49,7 +109,7 @@
     "id": "0e04b373126a1484",
     "title": "Hatta Flamengo, Goiás'tan orta saha oyuncusu Lucas Rodrigues'in işe alınması için 6 milyon euroluk (36,3 milyon R$) bir teklifin sinyalini bile verdi. Gazeteci Venê Casagrande'nin verdiği bilgiye göre taşınma,",
     "outlet": "Instagram",
-    "category": "Dünya Futbol Gündemi",
+    "category": "Transfer Radarı",
     "source": "Google News / Brezilya",
     "tone": "Nötr",
     "published_at": "2026-12-26 14:40",
@@ -1165,66 +1225,5 @@
     ],
     "context": "ladepeche.fr üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQMFl5Y0dPX1FlaGtJYWk1QmVqNFo4WTgzNGc2eHBFTTVNTGdEVW91ZGpPS1ZkOWsyRUhPUVBTYU1SUG9fM2E2bndaOHVqVDJWTlpUM1JxOHNfektWNUYzWDl0cnFkSkNJTm16ZTdXRkJXYnBNbXVFdndsdmp5QWxNOW9UYnBneHVRYVF1UWpLUy1OS1JRN3E5NFkwcGxEWXJRa2lnUzlwcmRiZGhZaGM1S1VGZnk3eTYtQkNPZTlIclJjUVdHR084LUV1YURnMm5mUjc3aGktVHg5TEtfQ2d5SUZsQnJfMjl4U3ZUSU10QjNFWW8xd0ZRTDZGQ3Bjb3Y1XzJsWUo5X3B5Z2xuckxxOG53?oc=5"
-  },
-  {
-    "id": "ea97c46fcfdff5b6",
-    "title": "Inter'in Spence hakkında 35 milyon şüphesi var: Bütün hataları onun yüzünden çünkü hâlâ ikna edici değil",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-25 12:24",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/11/05/6aec6cef1287b.r_d.1237-609-2852.jpeg",
-    "bullets": [
-      "L'esterno, arrivato per 35 milioni bonus compresi dal Tottenham, fin qui ha giocato 15 gare e siglato il primo gol in Supercoppa.",
-      "Ancak performansı hala yeterli değil"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/Inter/25-12-2026/inter-dubbi-su-spence-gol-errori-rendimento.shtml"
-  },
-  {
-    "id": "edad71b3287a79d0",
-    "title": "Fantezi şampiyonası, şu ana kadar en çok kullanılan dış saha oyuncuları: işte her zaman oynayanlar",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Olumlu",
-    "published_at": "2026-12-25 12:18",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/11/21/6b01622f30afa.r_d.1496-1149-1760.jpeg",
-    "bullets": [
-      "Serie A'nın ilk 11 karşılaşmasında kaleciler hariç 90 dakika boyunca 3 işkolik görev aldı."
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/calcio/fantanews/25-12-2026/giocatori-piu-utilizzati-in-serie-a-e-al-fantacalcio-ecco-chi-ha-giocato-piu-minuti.shtml"
-  },
-  {
-    "id": "8764dcdda51317b4",
-    "title": "Fantezi şampiyonluk istatistikleri: Serie A'da on altı gün sonra flop 11",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Olumlu",
-    "published_at": "2026-12-25 12:17",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/10/25/6addec0f1f99d.r_d.1391-905-0.jpeg",
-    "bullets": [
-      "Da De Gea a Stulic: in un virtuale 4-3-3, ecco i giocatori andati a voto in almeno nove occasioni che hanno collezionato la fantamedia più bassa fin qui"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/calcio/fantanews/25-12-2026/flop-11-fantacalcio-i-peggiori-giocatori-per-fantamedia-dopo-sedici-giornate-di-serie-a.shtml"
-  },
-  {
-    "id": "0ce4f4fac3d0d5d8",
-    "title": "Fantezi şampiyonluk istatistikleri: Serie A'nın on altı gününün ardından ilk 11",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Olumlu",
-    "published_at": "2026-12-25 12:17",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/11/6b1bae96011f2.jpeg",
-    "bullets": [
-      "Mandas'tan Malen'e: sanal bir 3-4-3'te, en az dokuz maça sahip olan ve şu ana kadar en yüksek fantezi ortalamasını toplayan oyuncular burada"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/calcio/fantanews/25-12-2026/top-11-fantacalcio-i-migliori-giocatori-per-fantamedia-dopo-sedici-giornate-di-serie-a.shtml"
   }
 ]
