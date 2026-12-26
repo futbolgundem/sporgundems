@@ -1,5 +1,35 @@
 [
   {
+    "id": "065d1562f5691340",
+    "title": "Manchester United ve Barcelona dünyanın en iyi oyuncuları",
+    "outlet": "Sunday's gossip",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 23:21",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/962b/live/175bb7a0-0168-11f2-a655-b7e2774b9899.png",
+    "bullets": [
+      "Manchester United ve Barcelona, ​​Crystal Palace'tan Jean-Philippe Mateta ile ilgileniyor, Barselona'nın sol beki Alejandro Balde, Liverpool'a, Almanya ve Hırvatistan'daki Newcastle'ın göz golcülerine ve daha fazlasına katılmak istiyor."
+    ],
+    "context": "Sunday's gossip üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c5m22errnkdxo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "0d4241e2871e6b8d",
+    "title": "Leyenda de Tigre, Meksika futbolunun seviyesini eleştiriyor; \"Ulusal seviye çok düştü\"",
+    "outlet": "El Universal",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Meksika",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 22:57",
+    "image": "",
+    "bullets": [
+      "Leyenda de Tigre, Meksika futbolunun seviyesini eleştiriyor; \"Ulusal seviye çok düştü\" El Universal"
+    ],
+    "context": "El Universal üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNLXIzcXdzcHNBdXVyem9OLXNHWEpTVUxKdTM4bkVPWWpGejQ5ZjNUZmZpa290NHAzOWdZQm5WcmNScFcxTU5MWVoyYlgyVXBwMXJSTlY0LXdsODZjZVhHeENfTFRkbFNTYTc5YWk3TGlSejlpalFCd3UxOWlJVXk4ZzE2TE5FdDlnN2lnb09ONnlDTWlwcS12LVVjNHZpYWFua3Y2TG11TUxrcXBGTzIwazA5bXhOLVdqTlJ2MmRMc1lDanpVRjJtbGdBZlpkQdIB4gFBVV95cUxNNFV2NGJLeVpLVEhyR0kzWlcyeFJTc0ZtdmNyRkpNTzRGOUlRazBVdjl4WUo1cDdTMmNiUDZnTThkWTQ1cnZ3WU51dnNfYjhCak85VUZiek81OWFGMnpCRDlqTUdSYjBJcXRROWcyZlI1TlpQTkNOeUhTV1JsSHowdUVzazkxVlJfQm9tMDQtc1NKRjV6aWxLMHdGZWI0bl9zRUZFRGROVWJ6S1B5X0ZsMVczMFRuMDg4VjY4cVEtTUpvdmdvc29NOXQxWi03ZVJGa2x5MnNGQjE4WVV1WFQtdHRn?oc=5"
+  },
+  {
     "id": "68ed39f8461a2c52",
     "title": "Ligue 1: Erwan Colas'ın Jean-Pierre Papin hakkındaki çılgın anekdotu",
     "outlet": "Foot Mercato",
@@ -199,6 +229,21 @@
     ],
     "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.gazzetta.it/Calcio/Serie-A/Lecce/26-12-2026/lecce-ritratto-del-nuovo-allenatore-antonio-calabro.shtml"
+  },
+  {
+    "id": "33f338c2b0dd20be",
+    "title": "Barco OM'da mı? Rüyada Marsilya",
+    "outlet": "Alsa'Sports",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Fransa (Ligue 1)",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 20:46",
+    "image": "",
+    "bullets": [
+      "Marsilya rüyalarda Alsa'Sports"
+    ],
+    "context": "Alsa'Sports üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5qUmljdGVrNlZjM0ZWc21VVUczQU8tTkxpZUQ3Yy1LTFQxbjNXeU14R2hUYXR0ckZUblFlVWQ1ZWJxWXRZWjV0TlRKWXNaa3JFWC0xUnRjRXdENkN3UE5PQVZ0anc0bUM0LUZPYzh3UFIyVE5qdUtXRTBXMA?oc=5"
   },
   {
     "id": "8a4451a77a3cc717",
@@ -1192,50 +1237,5 @@
     ],
     "context": "Onedio üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://onedio.com/haber/merih-demiral-fenerbahce-sorusuna-yanit-verirken-cocukluk-hayalini-anlatti-1405669"
-  },
-  {
-    "id": "d6e7bc9f0afa5e5d",
-    "title": "Merih Demiral 'dan Fenerbahçe sözleri! 'Bana çok kızarlar'",
-    "outlet": "Milliyet",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Eleştirel",
-    "published_at": "2026-12-26 09:17",
-    "image": "https://image.milimaj.com/i/milliyet/75/0x0/6b2eab9633134a77b704dfbb.jpg",
-    "bullets": [
-      "Suudi Arabistan Pro Lig'de Al Ahli adına oynayan Merih Demiral , Süper Lig'e dönüş ve Fenerbahçe hakkında konuştu."
-    ],
-    "context": "Milliyet üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.milliyet.com.tr/skorer/merih-demiraldan-fenerbahce-sozleri-bana-cok-kizarlar-7812127"
-  },
-  {
-    "id": "d1147337d85ae9f9",
-    "title": "Merih Demiral 'dan HT Spor'a özel açıklamalar! Fenerbahçe, Milli Takım, Al Ahli...",
-    "outlet": "Habertürk",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 09:13",
-    "image": "https://im.haberturk.com/l/2026/12/25/ver1798220876/3937893/jpg/1200x628",
-    "bullets": [
-      "Suudi Arabistan ekibi Al Ahli'de forma giyen milli futbolcu Merih Demiral , HT Spor'a verdiği özel röportajda dikkat çeken açıklamalarda bulundu."
-    ],
-    "context": "Habertürk üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.haberturk.com/spor/merih-demiral-dan-ht-spor-a-ozel-aciklamalar-fenerbahce-milli-takim-al-ahli-3937893"
-  },
-  {
-    "id": "56e54fc7f761aff7",
-    "title": "Merih Demiral , Fenerbahçe'ye kiralanmasının Al-Ahli taraftarını neden üzeceğini açıkladı",
-    "outlet": "Google Alerts / Türkler",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 09:06",
-    "image": "https://assets.goal.com/images/v3/getty-2309957400/crop/MM5DINZVGY5DENRXGU5G433XMU5DAORSGQ4A====/GettyImages-2309957400.jpg",
-    "bullets": [
-      "Eski Juventus savunmacısı Merih Demiral , Fenerbahçe'ye kiralanması hâlinde Al-Ahli taraftarının \"çok kızacağını\" söyledi ve kulübün stadında top ..."
-    ],
-    "context": "Google Alerts / Türkler üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.goal.com/tr/haber/cok-kizarlardi-eski-juventus-savunmacisi-merih-demiral-fenerbahce-ye-kiralanmasinin-al-ahli-taraftarini-neden-uzecegini-acikladi/bltf879059f35bd61ad"
   }
 ]
