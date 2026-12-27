@@ -1,5 +1,51 @@
 [
   {
+    "id": "0fd3096bec6b263f",
+    "title": "Bir 'büyük hata' daha: Maresca bile Donnarumma'nın dinlenmeye ihtiyacı olabileceğini söylüyor",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 02:41",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c483/live/55225190-0184-11f2-857b-116d6e26972c.jpg",
+    "bullets": [
+      "Manchester City patronu Enzo Maresca, kaleci Gianluigi Donnarumma'nın Newcastle'a karşı bir hata daha yaptıktan sonra dinlenmeye ihtiyacı olabileceğini kabul etti."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/articles/cv366e94dpn1o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "03ba973d5f548a0c",
+    "title": "Mateo Gamarra, Liga MX'te oynama fırsatı için minnettar",
+    "outlet": "FOX Deportes",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Meksika",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 02:19",
+    "image": "",
+    "bullets": [
+      "Mateo Gamarra, Liga MX FOX Deportes'ta oynama fırsatı için minnettar"
+    ],
+    "context": "FOX Deportes üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOd05jRk1TVlV1LWNDQjZ6NVBpcnQ1NTRsU2ZhRnplSWE4a1R1TFF2UFJfWnRHU0UzVVJWRFE3SkpnV04ybEhJeGVPME9RcFNsM1ZGSDU4SGRldFVTbVhVcFJyUGVrXzNFV2dfaVJnTVVONm9LcTB0MHNDTmpKVzlCYlB2MDNQMTZNc3ZsSEhzcy1waHd4ODB1S252NnpBQ0g0azYySnR2ei03a2s?oc=5"
+  },
+  {
+    "id": "ca0eff69b0acc7fd",
+    "title": "Manchester City'nin son durumu: Redknapp: Donnarumma daha fazla saygıyı hak ediyor",
+    "outlet": "Sky Sports / İngiltere",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Sky Sports / İngiltere",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 01:42",
+    "image": "https://e1.365dm.com/26/08/1920x1080/skysports-man-city-club-blog_7326702.jpg?20260820165453",
+    "bullets": [
+      "Sky Sports / İngiltere haberinde öne çıkan başlık: Manchester City'nin son durumu: Redknapp: Donnarumma daha fazla saygıyı hak ediyor.",
+      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "Sky Sports / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.skysports.com/football/live-blog/11095/13025499/man-city-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts"
+  },
+  {
     "id": "56ac480e664d2cd2",
     "title": "Manchester City Newcastle'ı yenerken Doku Donnarumma'nın kızarmasını önledi",
     "outlet": "BBC Sport / İngiltere",
@@ -28,6 +74,21 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/videos/cxr5g111v2dlo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "7617f0847f71fd20",
+    "title": "Moyes'in üzerindeki baskı artarken Everton'da Sunderland kazandı",
+    "outlet": "BBC Sport / İngiltere",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport / İngiltere",
+    "tone": "Eleştirel",
+    "published_at": "2026-12-27 01:37",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/152a/live/db65d420-014d-11f2-83aa-1be806eb3ef7.jpg",
+    "bullets": [
+      "Sunderland, Everton'ı deplasmanda 2-0 yenerek küme düşme hattının dört puan uzağında yer alırken, David Moyes'in takımı Premier Lig'de art arda üçüncü yenilgisini aldı."
+    ],
+    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bbc.co.uk/sport/football/videos/c5j9m447w2vpo?at_medium=RSS&at_campaign=rss"
   },
   {
     "id": "eaeb8762437e686d",
@@ -75,21 +136,6 @@
     "url": "https://www.bbc.co.uk/sport/football/videos/c8p3vlllnx72o?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "7617f0847f71fd20",
-    "title": "Moyes'in üzerindeki baskı artarken Everton'da Sunderland kazandı",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Eleştirel",
-    "published_at": "2026-12-27 01:37",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/152a/live/db65d420-014d-11f2-83aa-1be806eb3ef7.jpg",
-    "bullets": [
-      "Sunderland, Everton'ı deplasmanda 2-0 yenerek küme düşme hattının dört puan uzağında yer alırken, David Moyes'in takımı Premier Lig'de art arda üçüncü yenilgisini aldı."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/c5j9m447w2vpo?at_medium=RSS&at_campaign=rss"
-  },
-  {
     "id": "37e3e8a153f0eedb",
     "title": "Ipswich, Brentford'a karşı golsüz berabere kaldığı dört maçlık mağlubiyet serisine son verdi",
     "outlet": "BBC Sport / İngiltere",
@@ -103,6 +149,21 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/videos/c68x077789pro?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "d0c0a0df55a917cc",
+    "title": "Casas de apostas no futebol: a mão de ferro em Inglaterra e o braço-de-ferro em Portugal",
+    "outlet": "Público",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Portekiz",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 01:30",
+    "image": "",
+    "bullets": [
+      "Casas de apostas no futebol: a mão de ferro em Inglaterra e o braço-de-ferro em Portugal Público"
+    ],
+    "context": "Público üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZ2hCV2Mzb3M5cG1ieGZGXzc3LTJlaXlYSUhkS0M0UFREbVJZU3VmQk16dHluRHdQajJpOThtUmtNMFA3M3dTS0l5Zy16NWYxalJ6YlNvbFBtRzRmR1E3UlBNejkxTGdacndmM2d5MGo3Tl9Pai1VT3dqUENaYzkyYmJxS1g2LXd2bTVLUjc2TFVfWVk1bjhvUmJfak00NG1GMERkZFZzNTFpUWY2Q0wxbjFfUGtRM1Q0aU10M3g4dnM?oc=5"
   },
   {
     "id": "39ec4e990df6b279",
@@ -120,6 +181,21 @@
     "url": "https://www.skysports.com/football/news/11095/13627751/gianluigi-donnarumma-man-city-goalkeeper-could-be-taken-out-of-team-for-a-break-after-newcastle-error-says-enzo-maresca"
   },
   {
+    "id": "1f24d2621143c96a",
+    "title": "Resumo de sábado: veja as atualizações do mercado da bola",
+    "outlet": "Band",
+    "category": "Transfer Radarı",
+    "source": "Google News / Brezilya",
+    "tone": "Eleştirel",
+    "published_at": "2026-12-27 01:18",
+    "image": "",
+    "bullets": [
+      "Resumo de sábado: veja as atualizações do mercado da bola Band"
+    ],
+    "context": "Band üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbVBDQ085LXRwNXZhX2c1TTA4eWlPT2tBWUhDZHlsODczOXp0NXRIS1F5MnFQS0djSGw3ZnMwU2JkcGVxTzNyekJqai02RWc5YU9JQU1aQnNCanEtM2M2YzR1UGs0ZFdwVmJna3R4NXJMM2pJeFUyQ2EyMld0a0d0NnBxZVM3XzJQakt4OFowaFR0bXQzLURYVDlhaXFvQkRJenpGclk0bVpMaDRuV253bmp0YlZwTHE3?oc=5"
+  },
+  {
     "id": "b8153d6003aa658f",
     "title": "Mercado de Pases Argentina 2027: altas y bajas de LaLiga Profesional",
     "outlet": "mdphoy.com",
@@ -133,6 +209,21 @@
     ],
     "context": "mdphoy.com üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEt2eVBHQXBzYzd4cnRuWExfbjdYX1RiakRxc1BLWkF3MV9VTUR1SGMtOVVOS1F5SXpxY3lMYUNzdWFlNU1vM1pkU05QXzNrWmNjNTZ6YlBWNC1ZRFJUT1B1WkFUanYybWptNE9rbHdOd0RNdVVLZjJQTk1FUzJKWmJROFZ3akxBNDVFRm1VVzBXa2NBMmJ2NU1QTGpFb1Fp?oc=5"
+  },
+  {
+    "id": "50e04933a2929378",
+    "title": "Profesyonel Futbol Ligi'nde teknik direktörler için yoğun transfer pazarı - Sayfa|12",
+    "outlet": "Google News / Arjantin",
+    "category": "Transfer Radarı",
+    "source": "Google News / Arjantin",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 01:02",
+    "image": "",
+    "bullets": [
+      "Profesyonel Futbol Ligi'nde teknik direktörler için yoğun transfer piyasası Sayfa|12"
+    ],
+    "context": "Google News / Arjantin üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSHdCS3ljd1hscTRNVUc4Rkc3bTJkMXc5akh2M1pibVhsWHBiRXJ5RWhvd3NhNXlNSk5UMDdzNkltUmFLXzVBZVU0ak1SWEpkMVAzOGljNjU2VkU0cmJOMnU0Sm9oaHlRZ3NROE1SclVJV09sTkhwbFo0YVJlVGplODZBY3R6VTNwY2hzZ3hxZlF3LVVLVFlST1R3OGJPYVhiT0dmdFJZVThkMDdMSGVlODhNTXdabFhtZllTQjkzZlJ1YXYtNFE?oc=5"
   },
   {
     "id": "1bd66ae8128b6c9e",
@@ -1138,96 +1229,5 @@
     ],
     "context": "Saturday's gossip üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/articles/cmgrrwdljenno?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "1a30c700cdc11713",
-    "title": "Lazio'nun Ocak ayı planı: İşte Gattuso'nun şutları, Zhegrova da orada",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Transfer Radarı",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 15:08",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/24/6b2d12ec3779e.r_d.667-378-0.jpeg",
-    "bullets": [
-      "Lotito pazardaki engeli kaldırmaya hazırlanıyor: Büyük isimler kilitlendi, dört olası transfer ve sportif direktör Fabiani tarafından çeşitli fırsatlar inceleniyor"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Calciomercato/Lazio/26-12-2026/lazio-zhegrova-obiettivo-per-il-mercato-di-gennaio.shtml"
-  },
-  {
-    "id": "27c85ed0a72e1925",
-    "title": "Le Mans / Lyon",
-    "outlet": "CANAL+",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Fransa (Ligue 1)",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 14:52",
-    "image": "",
-    "bullets": [
-      "Le Mans / Lyon KANAL+"
-    ],
-    "context": "CANAL+ üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaWZ2SFNGNlBWNzc5dXRPbTVwX3RqVVd2cXN4YVdvTVpiYm5oY3RWc3JGTTJxYmZZcDUyLXJYMHlaSHgtRlBrZVJPTFAzQUtTWTBKbVBzX3VsMy1LYnZYR0tRdkxZcC10SXNXdUYyaXdIRWhXaG5ITF81eGp5Z1VQQg?oc=5"
-  },
-  {
-    "id": "e30e533022bcc2c0",
-    "title": "Modena-Palermo, Galloppa ve Inzaghi birincilik için oynuyor: tahmin",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 14:50",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/uploads/2026/12/24/6b2d595506f6d.jpeg",
-    "bullets": [
-      "Braglia'da on dokuzuncu günün büyük maçı, birinci ve ikinci takımlar karşı karşıya geliyor: Rosanero'nun iki puanlık üstünlüğü var"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/scommesse/comparazione-quote/26-12-2026/pronostico-modena-palermo-quote-sfida-19a-giornata-serie-b-83541.shtml?refresh_ce"
-  },
-  {
-    "id": "0e04b373126a1484",
-    "title": "Hatta Flamengo, Goiás'tan orta saha oyuncusu Lucas Rodrigues'in işe alınması için 6 milyon euroluk (36,3 milyon R$) bir teklifin sinyalini bile verdi. Gazeteci Venê Casagrande'nin verdiği bilgiye göre taşınma,",
-    "outlet": "Instagram",
-    "category": "Transfer Radarı",
-    "source": "Google News / Brezilya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 14:40",
-    "image": "",
-    "bullets": [
-      "Hatta Flamengo, Goiás'lı orta saha oyuncusu Lucas Rodrigues'in transferi için 6 milyon euroluk (36,3 milyon R$) bir teklifin sinyalini bile verdi.",
-      "Gazeteci Venê Casagrande'nin verdiği bilgiye göre hareket, Instagram sırasında yaşandı."
-    ],
-    "context": "Instagram üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9zQzlyeWpFQVdTTlhEeFVoQThScEVlOTliUFNLUF9XZHI0UkNfRWpSRGRfbUVORmk3b3NGYVVEbW54Vk9yTm8zMjBqdVliMWlaRXc?oc=5"
-  },
-  {
-    "id": "2e608f6f2e9dbe53",
-    "title": "Petkovic, Flamengo yönetmenlerine olan kırgınlığını dile getirerek şöyle diyor: 'Birileri korkuyor' - LANCE!",
-    "outlet": "Google News / Brezilya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Brezilya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 14:00",
-    "image": "",
-    "bullets": [
-      "Petkovic, Flamengo yönetmenlerine kırgınlığını dile getirerek şöyle diyor: 'Birileri korkuyor' LANCE!"
-    ],
-    "context": "Google News / Brezilya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOV0l5eGNjYjRPSnRXdm92ZF9TMFY5b0ZvMm5rNkR2VVh5Q21KclNUbDlNNjJWc1djZXRfNmZWWWlXOVlySy1MZ3JlQzEzNXowSHFjZ1ZTWDF2WHRoRGFxbGZOTnlyYWFfVUZRbTlxSHh4NkwwUUt0cHZlX3VOSnZsbnhrQzl2UFBDT3NvOU5JME9LcHc3bHJkSGk3T2ozX2tHZ2MxNFE5ZW5iV1RCdnhVMm5DdjlxVUtuSllkU1RB?oc=5"
-  },
-  {
-    "id": "112975297a18a309",
-    "title": "Tra carattere e crescita sul campo: Tiago Gabriel è un profilo da Milan?",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 13:56",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/24/6b2cf7ada1abd.r_d.459-212-10000.jpeg",
-    "bullets": [
-      "Lecce'li Portekizli oyuncu şu anda Gila'nın yerini alacak en sıcak isim ve taraftarlar onun büyük atılım için hazır olup olmadığını merak ediyor"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Calciomercato/Milan/26-12-2026/tiago-gabriel-per-il-dopo-gila-il-portoghese-e-un-profilo-da-milan.shtml"
   }
 ]
