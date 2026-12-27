@@ -355,4 +355,4 @@ def _normalize_ascii(s: str) -> str:
 def classify_category(title: str, summary: str, source: str) -> str:
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
-        return "D
+        return "Dünya Futbol Gündemi"
