@@ -356,3 +356,44 @@ def classify_category(title: str, summary: str, source: str) -> str:
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
         return "Dünya Futbol Gündemi"
+
+
+def _norm_key_text(text: str) -> str:
+    t = re.sub(r"\s*[-–|]\s*[^-–|]{2,40}$", "", (text or "").strip()).lower()
+    t = re.sub(r"[^a-z0-9çğıöşü\s]", " ", t)
+    stop = {"ve", "ile", "icin", "için", "the", "a", "an", "of", "to", "in", "on", "de", "la", "el", "y", "por", "para", "haber", "özeti", "son", "dakika"}
+    toks = [w for w in t.split() if len(w) > 1 and w not in stop]
+    return " ".join(sorted(set(toks))[:8])
+
+def story_key(item: dict) -> str:
+    base = _norm_key_text(item.get("title", ""))
+    return hashlib.md5((base or item.get("url", "")).encode("utf-8")).hexdigest()[:12]
+
+def is_valid_tr_text(text: str) -> bool:
+    t = (text or "").strip()
+    if len(t) < 8:
+        return False
+    foreign = re.findall(r"\b(the|and|for|with|from|after|el|la|los|las|del|por|para|con|il|lo|gli|che|per|una)\b", t.lower())
+    return len(foreign) < 3
+
+def cluster_and_filter_items(items: list) -> list:
+    clusters = {}
+    for raw in items:
+        title = (raw.get("title") or "").strip()
+        if not is_valid_tr_text(title):
+            continue
+        k = story_key(raw)
+        if k not in clusters:
+            entry = dict(raw)
+            entry["sources"] = [raw.get("outlet") or raw.get("source") or "Kaynak"]
+            clusters[k] = entry
+        else:
+            cur = clusters[k]
+            src = raw.get("outlet") or raw.get("source")
+            if src and src not in cur["sources"]:
+                cur["sources"].append(src)
+            if not cur.get("image") and raw.get("image"):
+                cur["image"] = raw["image"]
+            if (raw.get("published_at") or "") > (cur.get("published_at") or ""):
+                cur["published_at"] = raw["published_at"]
+    return list(clusters.values())
