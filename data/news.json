@@ -1,5 +1,50 @@
 [
   {
+    "id": "4b5c90a54832aa49",
+    "title": "Le Mans / Lyon",
+    "outlet": "CANAL+",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Fransa (Ligue 1)",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 05:30",
+    "image": "",
+    "bullets": [
+      "Le Mans / Lyon KANAL+"
+    ],
+    "context": "CANAL+ üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQUxnUkhMNzdJRUM5RWxUNmliM2JxNkhhTlJyR0l3RFdyRE0wQnNpeXNOTThXaXR4MDFEc0g3a2dKSGdVd1Q2MzBZTDFnc0F1aE5OUHczOUNhSEQzYlh0QUdmRXM0bE8zT2pyOFFkNm1qTlF3WnZiaVVxVVllQi1LWHJKb3A?oc=5"
+  },
+  {
+    "id": "92e1ff44fc5bd071",
+    "title": "Pumas, Clausura 2027 için takviyesini resmileştirdi",
+    "outlet": "TUDN",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Meksika",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 04:10",
+    "image": "",
+    "bullets": [
+      "Pumas Clausura 2027 TUDN takviyesini resmileştirdi"
+    ],
+    "context": "TUDN üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSEJkdk1MMDdwQUQ0aXlpWXgxSTFkblpWeG95RDZGRGJCVFdsQ1FELVYyWmhlbEJMUzJwdXhZT09Xc1l1TGZQMmtPWEJ4YjNjT3hNZDE0eGVISlJ3VGctTDlFVkRlZklXSnZWYmxGNXk3eVZKdUtPUWNYZk9qSzRSbFliTkh5WFkzVkJGUFhrTmdCaWVPQXNpTlBlWnlocncxUFlHZ2dOOUdBZFk?oc=5"
+  },
+  {
+    "id": "7f03c1b16b291282",
+    "title": "Pumas anuncia a Alexis Peña como su segundo fichaje rumbo al Clausura 2027 de LaLiga MX",
+    "outlet": "Claro Sports",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Meksika",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 03:13",
+    "image": "",
+    "bullets": [
+      "Pumas anuncia a Alexis Peña como su segundo fichaje rumbo al Clausura 2027 de LaLiga MX Claro Sports"
+    ],
+    "context": "Claro Sports üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNMXAyMEN3LWxfZElFZ3dYUDdKYkRwdEhrV000YU40cFlhUzR2aEpCNWdvc1dDcndpUEk0WG1UZ05RZ05GRmRnaHlDLXplaEZta1ZHdjRNQTRMc2NlTFJ4VjRxR1ZKZWlncV90VGs4eFRXT09yWmhVeE1KTENVV0hQOVExZnZiUXpkY09QOEJ5SHdmR0otc3ZfSm0tS3dTQ2N3X1U1bDZLN1VQRmI5RU10T3lzSXhrLTI0Vmg3ZmdQeU8zVTFjMGVJNEhTVkg?oc=5"
+  },
+  {
     "id": "0fd3096bec6b263f",
     "title": "Bir 'büyük hata' daha: Maresca bile Donnarumma'nın dinlenmeye ihtiyacı olabileceğini söylüyor",
     "outlet": "BBC Sport / İngiltere",
@@ -239,6 +284,22 @@
     ],
     "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.bbc.co.uk/sport/football/articles/cmzxxd5jvzkxo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "b6dd77024198543f",
+    "title": "Clausura 2027'ye en çok imza atan üç Liga MX kulübü kimler?",
+    "outlet": "AS México",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Google News / Meksika",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 00:45",
+    "image": "",
+    "bullets": [
+      "AS México haberinde öne çıkan başlık: Clausura 2027'ye en çok imza atan üç Liga MX kulübü kimler?.",
+      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
+    ],
+    "context": "AS México üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQUTdkLVo1UUhIcmphRTByRVZUVVowSEVOSnZIOGtNdS1kbFJwMnpGQmN4bi1IMUxFSnJuSjYtWFlHWTV3WUIxUFNtb1F0X0tTeFpWZGw5VUdidlVyQm9IT3JWVnZKMl9KTnplU2lETkJqZ3ZXRVJvOFpCYnlsd3JGdlVsUnpJZWlnaGdOdFkxTDBDZGdUa1d3RklNRjViUnNBc1Jzc3Y5ZTI1Z0RhbnFFVGcyS1RYMnRncFp3azhpcHY0UHctMlc5cDZGMU03UlVPbGVHTlhR0gHqAUFVX3lxTE5oSG5ienV2dVBTRlJwZ3NocW9QcWU5NkZUVlN0ZzQ4dzlSd0pjMmFrTXB3UjZpczM0YmJBRVdoNmt1Ymd1VklhdmUyTGo0VjNrN3NvUlBEOUJwS3gtYjlwWC11U3pDaFZmVnlsY2YtakhLWTM0LXljMHhPSTNIRUlld3NmbTNUeVg2aVpGM0RESHNidTZscU1OMDdJRkVkTVdzSGR3anVyTWFpV2Y1bVpqX3dma0xNc0I4bHVNb3lCeXk3Z214QXVqTWdKMnJUQ0NhcGVSOTNsRDdOR0NsZFlUUkZhbFB6SEM3Zw?oc=5"
   },
   {
     "id": "a379a8b8bbab9721",
@@ -1093,6 +1154,21 @@
     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVVdTVVJmczdhZjlXM192WGZTa1dTVmpVTlhWa2pILUhKa0c5STQzVXl0V2hva2N0SjZaeFlTUXN1S2duU0VuQm9DMmhtZy1VcVJXVlNkTzJ5OVEzaS1OZWlIdnVxRWN4Ql9pVVVCR3JiWEJIQTZwWVhIU3lVS3FVNWRsb2xvc1JDTTg1SkRsSV9aRmg3YlpzQjBFcUd4LXFoM0p3a08tUjJlS2RpX0RxN1hicWlDZzlkZmVkbXpvWEZ4MGM?oc=5"
   },
   {
+    "id": "8e497440ecb32adb",
+    "title": "Profesyonel Lig transfer pazarı 2027: tüm takımların kayıtları ve çekilmeleri",
+    "outlet": "Doble Amarilla",
+    "category": "Transfer Radarı",
+    "source": "Google News / Arjantin",
+    "tone": "Nötr",
+    "published_at": "2026-12-26 16:10",
+    "image": "",
+    "bullets": [
+      "Profesyonel Lig transfer pazarı 2027: tüm Double Yellow takımlarının kayıtları ve çekilmeleri"
+    ],
+    "context": "Doble Amarilla üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVjJ5ZHdsLWxDLVVxOXFQam1UVWM4NWVVSU5xN09BSnl0RVVuUGFKMHp2LTEyendMSEY3OU1hRHVLMEVQR1Yyc2I1RzVSWG1aZkx0alJnT0NpSHM4dUNHZ1huZHVjUlNETkRETjZtdWg0MS1ESXlzOFFaQUJPYU5hVTd4LWJ4WVRGNGM3U3hxYlVMdTBUSzNpSEFiMHBCUjdicENxcmVobUMwZlBpdnlkUnpwUkdIclVHUVJ4UkJwdHhTOG53N0hPWThZemk0Z1h2XzNpQUUzNTlVeGk2RGfSAewBQVVfeXFMTmp6clJjMVhpUWVqemdLSlR4ejNwX1BfMFk4RFlpeVJIQzdFeEZHWWxrU21JUS1iQ0JSMGRUaUpBSHM4ZVJ5UWg0VjlvUlV2RklpdlcxS25SS1Bva045R2JUdTBKUXpuVndid2NKX2NXOUM5ZXJsUE5KVllCS012UC1lQ1hHVno0b3gtb1JGZ3BZaHNBSHotQWtkQm1sZjVvYUNJd1ZWNHExaWJEN3A0RXNsMEtXV0xQQjdna0pMR0I2UE81UWl3NlFBWTB6WVAycWJ1ckIxUGJBWXFwWm9NRTI0VVZXdFFnRVZ2Znk?oc=5"
+  },
+  {
     "id": "0ebb89e566775a39",
     "title": "Tiago Palacios: Boca'nın ilgisini çeken futbolcuların sayısı",
     "outlet": "365Scores",
@@ -1154,80 +1230,5 @@
     ],
     "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.gazzetta.it/Calcio/Serie-A/Milan/26-12-2026/leao-scontro-padre-2-milioni-euro-accuse-minacce-cos-e-successo.shtml"
-  },
-  {
-    "id": "495ee854631d2ac4",
-    "title": "TyC Sports okuyucularına göre Arjantin futbolunda 2026'nın ideal 11'i",
-    "outlet": "TyC Sports",
-    "category": "Transfer Radarı",
-    "source": "Google News / Arjantin",
-    "tone": "Olumlu",
-    "published_at": "2026-12-26 15:39",
-    "image": "",
-    "bullets": [
-      "TyC Sports okuyucularına göre Arjantin futbolunda 2026'nın ideal 11'i TyC Sports"
-    ],
-    "context": "TyC Sports üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQZkpma3YwdVpGaFkwdFltWC1qbHhrbU9peTZ6OEVKN1l4Ri1LcjVzcGhzeGwycE80VThTWWxPNGEwTktKN3NYcG9sZDRGNjVmUGFsVkpnMm5sT3NfaG1oSndNSUpTQUxyYkxSOXp3WlVtSUNhYmhXbFFKUFduZGdTbnZKYUFzN0tTQngxTXVudDIyR2pyS3gzZVZ1a3pOa3pCMTdnT3JDbXp5aXRPU05YbXFMeUtLRnBVZ1h4QWl6ZVliRWMwTDlhaWRKampjTnl5OTR5dTNCVk5tNGNyVWc?oc=5"
-  },
-  {
-    "id": "205be295a45100b0",
-    "title": "Inter, i numeri choc di dicembre: errori e gol subiti, tutti i problemi della difesa nerazzurra",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 15:31",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/11/23/6b04144e6c060.jpeg",
-    "bullets": [
-      "Karmaşık bir ay, Chivu'nun geri kalmış departmanı hakkındaki şüpheleri yeniden alevlendirdi: tercümanlar değişiyor ama zorluklar devam ediyor"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/Inter/26-12-2026/inter-numeri-choc-dicembre-problemi-difesa.shtml"
-  },
-  {
-    "id": "6bcfe2a069f0a45f",
-    "title": "River Plate negocia la salida de Mauro Arambarri a España después de ocho partidos",
-    "outlet": "LA17",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Arjantin",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 15:30",
-    "image": "",
-    "bullets": [
-      "River Plate negocia la salida de Mauro Arambarri a España después de ocho partidos LA17"
-    ],
-    "context": "LA17 üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNazF2R0M4aG1uSV8wSzdfaE5ZS2wxTmM0T1RtekJ6ZEV6Y3NvMDZucGFYWl9iREw1UFh4QUNrNWZGX0F5d2JVMlFaMk9fYmlkWnhUYVNUVWNrN3RtUTBWTWdySG1FbEVIUmRpNXJvUkdHWmYteC12Rk1jWTM0eThHbmZPMTBENUtKQnJ4ZDJRMGVHUEdPUk9QOEFmTHBuaGdnMlNvNThwQ3ZvcUtHbEREMkFMUWpBWTg?oc=5"
-  },
-  {
-    "id": "ac87bacf9558631a",
-    "title": "OL pazarı: Lyon, Adrian Niño'nun peşinde",
-    "outlet": "Lyon Foot",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Fransa (Ligue 1)",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 15:30",
-    "image": "",
-    "bullets": [
-      "OL Market : Lyon, Adrian'ın Çocuğu Lyon'un Ayağının İzinde"
-    ],
-    "context": "Lyon Foot üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRVJRZkNkN1lKcUxmc2p1WHBCUGtPeGxUdEU0NllvLWxPY21EN1BnT1cxaEdWMVQwWHlFZTR6cE5aanN4dXM3REhsOW5SXzZJYkRWYnBZcTRic2RqVFJXWk5USWIweGx1bGhiOHZlR29xU3o3Uk1mZTFWVnJEdWdRWmRmMlNxcTB6MC10aS02SjZ3ZkNVaTB1S1VoWQ?oc=5"
-  },
-  {
-    "id": "3fe66c44299cbd37",
-    "title": "Alexander-Arnold, Bayern hamlesiyle bağlantılı",
-    "outlet": "Saturday's gossip",
-    "category": "Transfer Radarı",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 15:17",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ec28/live/d5f69a00-0126-11f2-83aa-1be806eb3ef7.png",
-    "bullets": [
-      "Trent Alexander-Arnold, Bayern Münih'e transferle bağlantılı, Manchester United, Jarell Quansah'ı hedefliyor ve Tottenham, Inter'in forvet oyuncusu Marcus Thuram'ı imzalamak için yarışa katılıyor."
-    ],
-    "context": "Saturday's gossip üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cmgrrwdljenno?at_medium=RSS&at_campaign=rss"
   }
 ]
