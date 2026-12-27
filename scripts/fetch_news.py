@@ -48,57 +48,66 @@ TURKISH_CLUBS = [
 ]
 
 PLAYER_QUERY_CORE = (
-    '("Arda Guler" OR "Kenan Yildiz" OR "Hakan Calhanoglu" OR "Ferdi Kadioglu" '
-    'OR "Orkun Kokcu" OR "Kerem Akturkoglu" OR "Can Uzun" OR "Zeki Celik" '
-    'OR "Merih Demiral" OR "Enes Unal" OR "Altay Bayindir" OR "Eren Dinkci" '
-    'OR "Semih Kilicsoy" OR "Salih Ozcan")'
+    '("Arda Guler" OR "Arda Güler" OR "Kenan Yildiz" OR "Kenan Yıldız" '
+    'OR "Hakan Calhanoglu" OR "Ferdi Kadioglu" OR "Orkun Kokcu" '
+    'OR "Kerem Akturkoglu" OR "Can Uzun" OR "Zeki Celik" OR "Merih Demiral" '
+    'OR "Enes Unal" OR "Altay Bayindir" OR "Eren Dinkci" OR "Semih Kilicsoy")'
 )
 
 RSS_FEEDS = [
+    (
+        "Google News / Arda Güler",
+        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Arda+G%C3%BCler%22)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    ),
+    (
+        "Google News / Kenan Yıldız",
+        "https://news.google.com/rss/search?q=(%22Kenan+Yildiz%22+OR+%22Kenan+Y%C4%B1ld%C4%B1z%22)+when:2d&hl=en-US&gl=US&ceid=US:en",
+    ),
     ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
     (
         "Google News / Türkler (EN)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+football+-basketball+-NBA+-quiz+-betting+-odds+-stream+-highlights&hl=en-US&gl=US&ceid=US:en",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
         "Google News / Türkler (ES)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+futbol+-baloncesto+-apuestas+-cuotas&hl=es&gl=ES&ceid=ES:es",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=es&gl=ES&ceid=ES:es",
     ),
     (
         "Google News / Türkler (IT)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+calcio+-basket+-quote+-scommesse&hl=it&gl=IT&ceid=IT:it",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=it&gl=IT&ceid=IT:it",
     ),
     (
         "Google News / Türkler (DE)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
+        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=de&gl=DE&ceid=DE:de",
     ),
+    ("Football Italia", "https://football-italia.net/feed/"),
     (
         "Google News / Kulüpler Avrupa",
-        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+Europe)+football+-basketball+-NBA+-betting+-odds+-stream&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+transfer)+when:2d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
         "Google News / Almanya (Bundesliga)",
-        "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+-basketball+-wetten+-quoten&hl=de&gl=DE&ceid=DE:de",
+        "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+when:2d&hl=de&gl=DE&ceid=DE:de",
     ),
     (
         "Google News / Fransa (Ligue 1)",
-        "https://news.google.com/rss/search?q=(Ligue+1+OR+PSG+OR+OM+OR+Lyon+OR+transfert)+football+-basketball+-paris+-cotes&hl=fr&gl=FR&ceid=FR:fr",
+        "https://news.google.com/rss/search?q=(Ligue+1+OR+PSG+OR+OM+OR+Lyon+OR+transfert)+football+when:2d&hl=fr&gl=FR&ceid=FR:fr",
     ),
     (
         "Google News / Portekiz",
-        "https://news.google.com/rss/search?q=(Liga+Portugal+OR+Benfica+OR+Porto+OR+Sporting+OR+transferencia)+futebol+-basquetebol&hl=pt-PT&gl=PT&ceid=PT:pt-150",
+        "https://news.google.com/rss/search?q=(Liga+Portugal+OR+Benfica+OR+Porto+OR+Sporting+OR+transferencia)+futebol+when:2d&hl=pt-PT&gl=PT&ceid=PT:pt-150",
     ),
     (
         "Google News / Arjantin",
-        "https://news.google.com/rss/search?q=(Liga+Profesional+OR+River+Plate+OR+Boca+Juniors+OR+mercado+de+pases)+futbol+-basquet+-apuestas&hl=es-419&gl=AR&ceid=AR:es-419",
+        "https://news.google.com/rss/search?q=(Liga+Profesional+OR+River+Plate+OR+Boca+Juniors+OR+mercado+de+pases)+futbol+when:2d&hl=es-419&gl=AR&ceid=AR:es-419",
     ),
     (
         "Google News / Brezilya",
-        "https://news.google.com/rss/search?q=(Brasileirao+OR+Flamengo+OR+Palmeiras+OR+transferencia)+futebol+-basquete+-apostas&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+        "https://news.google.com/rss/search?q=(Brasileirao+OR+Flamengo+OR+Palmeiras+OR+transferencia)+futebol+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     ),
     (
         "Google News / Meksika",
-        "https://news.google.com/rss/search?q=(Liga+MX+OR+America+OR+Monterrey+OR+fichajes)+futbol+-basquetbol+-apuestas&hl=es-419&gl=MX&ceid=MX:es-419",
+        "https://news.google.com/rss/search?q=(Liga+MX+OR+America+OR+Monterrey+OR+fichajes)+futbol+when:2d&hl=es-419&gl=MX&ceid=MX:es-419",
     ),
     ("MARCA / İspanya", "https://e00-marca.uecdn.es/rss/futbol.xml"),
     ("RTVE / İspanya", "https://api2.rtve.es/rss/deportes_futbol.xml"),
@@ -108,7 +117,7 @@ RSS_FEEDS = [
 ]
 
 DATA_PATH = "data/news.json"
-MAX_ITEMS = 80
+MAX_ITEMS = 100
 
 BLOCKED_DOMAINS = {
     "tff.org", "footballparadise.com", "talkbasket.net",
@@ -125,7 +134,7 @@ BLOCKED_WORDS = {
     "player profile", "market value", "date of birth", "preferred foot",
     "contract expires", "appearances", "goals and assists", "career stats",
     "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
-    "watch live", "live stream", "free stream", "how to watch", "highlights",
+    "watch live", "live stream", "free stream", "how to watch",
     "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "betting", "odds", "casino",
     "quiz", "testleri", "crossword", "fantasy",
     "basketball", "basketbol", "nba", "euroleague", "tennis", "formula 1", "ufc", "boxing",
@@ -137,7 +146,7 @@ FOOTBALL_SIGNALS = {
     "uefa", "fifa", "champions league", "europa league", "conference league",
     "premier league", "la liga", "serie a", "bundesliga", "ligue 1", "süper lig",
     "real madrid", "barcelona", "juventus", "inter", "arsenal", "liverpool", "manchester",
-    "milan", "bayern", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "maç",
+    "milan", "bayern", "psg", "paris", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "maç",
 }
 
 FOREIGN_WORDS_RE = re.compile(
@@ -346,219 +355,4 @@ def _normalize_ascii(s: str) -> str:
 def classify_category(title: str, summary: str, source: str) -> str:
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
-        return "Dış Basında Türkler"
-    if any(_normalize_ascii(c) in blob for c in TURKISH_CLUBS):
-        return "Kulüplerimiz Avrupa'da"
-    if any(k in blob for k in [
-        "transfer", "sozlesme", "kiralik", "bonservis", "contract", "loan",
-        "deal", "fichajes", "mercado", "transfert", "transferencia",
-    ]):
-        return "Transfer Radarı"
-    return "Dünya Futbol Gündemi"
-
-
-def is_hallucinated_club_transfer(title: str, source: str) -> bool:
-    low = (title or "").lower()
-    is_foreign_outlet = any(k in (source or "").lower() for k in ["bbc", "sky", "rtve", "marca", "espn", "gazzetta"])
-    if is_foreign_outlet and any(c in low for c in ["trabzonspor", "galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas"]):
-        if any(k in low for k in ["satmayı kabul", "transfer", "anlaştı", "imza"]):
-            return True
-    return False
-
-
-def classify_tone(title: str, summary: str) -> str:
-    blob = f"{title} {summary}".lower()
-    if any(k in blob for k in ["ceza", "kovuldu", "kriz", "sakat", "yenilgi", "ban", "sack", "crisis", "injury", "defeat"]):
-        return "Eleştirel"
-    if any(k in blob for k in ["galibiyet", "anlaşma", "övgü", "rekor", "şampiyon", "win", "wins", "deal", "praise", "record"]):
-        return "Olumlu"
-    return "Nötr"
-
-
-def parse_date(raw: str) -> str:
-    tr_tz = timezone(timedelta(hours=3))
-    if raw:
-        try:
-            dt = parsedate_to_datetime(raw)
-            return dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
-        except Exception:
-            pass
-        try:
-            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-            return dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
-        except Exception:
-            pass
-    return datetime.now(tr_tz).strftime("%Y-%m-%d %H:%M")
-
-
-def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> list[str]:
-    base = summary if summary and summary.lower() != title_tr.lower() else ""
-    parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if len(p.strip()) > 20]
-    bullets = []
-    for p in parts:
-        tr_p = translate_strict(p)
-        if tr_p and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
-            bullets.append(tr_p)
-        if len(bullets) == 2:
-            break
-    if not bullets:
-        kaynak = outlet or "dış basın"
-        bullets = [
-            f"{kaynak} haberinde öne çıkan başlık: {title_tr}.",
-            f"{category} başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor.",
-        ]
-    return bullets
-
-
-def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
-    entries = []
-    for node in root.findall(".//item")[:8]:
-        title = clean_html(node.findtext("title") or "")
-        link = (node.findtext("link") or "").strip()
-        raw_desc = node.findtext("description") or ""
-        desc = clean_html(raw_desc)
-        pub = (node.findtext("pubDate") or "").strip()
-        img = extract_rss_image(node, raw_desc)
-        if title and link:
-            entries.append((title, link, desc, pub, img))
-    if entries:
-        return entries
-
-    ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for node in root.findall(".//atom:entry", ns)[:8]:
-        title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
-        raw_summary = (
-            node.findtext("atom:content", default="", namespaces=ns)
-            or node.findtext("atom:summary", default="", namespaces=ns)
-        )
-        summary = clean_html(raw_summary)
-        pub = (
-            node.findtext("atom:updated", default="", namespaces=ns)
-            or node.findtext("atom:published", default="", namespaces=ns)
-        ).strip()
-        link = ""
-        link_el = node.find("atom:link[@href]", ns)
-        if link_el is not None:
-            href = (link_el.attrib.get("href") or "").strip()
-            m = re.search(r"[?&]url=([^&]+)", href)
-            link = urllib.parse.unquote(m.group(1)) if m else href
-        img = extract_rss_image(node, raw_summary)
-        if title and link:
-            entries.append((title, link, summary, pub, img))
-    return entries
-
-
-def fetch_feed(source: str, url: str, og_budget: list[int]) -> list[dict]:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 SporGundemBot/1.0"})
-    with urllib.request.urlopen(req, timeout=12) as resp:
-        xml_bytes = resp.read()
-
-    root = ET.fromstring(xml_bytes)
-    items = []
-    for title_raw, link, desc_raw, pub_raw, rss_img in extract_entries(root):
-        if is_blocked_item(f"{title_raw} {desc_raw} {link}", source, link):
-            continue
-        core_title, outlet = split_title_and_outlet(title_raw)
-        title_tr = translate_strict(core_title) or polish_tr(core_title)
-        if is_hallucinated_club_transfer(title_tr, source):
-            continue
-        outlet_tr = polish_tr(outlet) if outlet else source
-        cat = classify_category(f"{title_raw} {title_tr}", desc_raw, source)
-        bullets = build_bullets(desc_raw, title_tr, outlet_tr, cat)
-        tone = classify_tone(f"{title_raw} {title_tr}", desc_raw)
-
-        image = rss_img
-        if not image and og_budget[0] > 0:
-            og_budget[0] -= 1
-            image = fetch_og_image(link)
-
-        items.append({
-            "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
-            "title": title_tr,
-            "outlet": outlet_tr,
-            "category": cat,
-            "source": source,
-            "tone": tone,
-            "published_at": parse_date(pub_raw),
-            "image": image,
-            "bullets": bullets,
-            "context": f"{outlet_tr} üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-            "url": link,
-        })
-    return items
-
-
-def sanitize_existing(loaded: list) -> list[dict]:
-    cleaned = []
-    for x in loaded:
-        if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
-            continue
-        url = x.get("url", "")
-        source = x.get("source", "")
-        blob = f"{url} {x.get('title','')} {x.get('outlet','')} {' '.join(x.get('bullets') or [])}"
-        if is_blocked_item(blob, source, url):
-            continue
-        title_tr = x.get("title", "")
-        if needs_translation(title_tr):
-            tr = translate_strict(title_tr)
-            if tr:
-                title_tr = tr
-        if not title_tr or is_hallucinated_club_transfer(title_tr, source):
-            continue
-        x["title"] = title_tr
-        x["category"] = classify_category(title_tr, " ".join(x.get("bullets") or []), source)
-        new_bullets = []
-        for b in (x.get("bullets") or []):
-            if needs_translation(b):
-                tr_b = translate_strict(b)
-                new_bullets.append(tr_b or b)
-            else:
-                new_bullets.append(b)
-        x["bullets"] = new_bullets or [f"{x.get('outlet') or 'Dış basın'} haberinde öne çıkan başlık: {title_tr}."]
-        cleaned.append(x)
-    return cleaned
-
-
-def main() -> None:
-    print(f"deep_translator available: {HAS_DEEP_TRANSLATOR}")
-    existing = []
-    if os.path.exists(DATA_PATH):
-        with open(DATA_PATH, "r", encoding="utf-8") as f:
-            try:
-                loaded = json.load(f)
-                if isinstance(loaded, list):
-                    existing = sanitize_existing(loaded)
-            except Exception:
-                existing = []
-
-    seen_ids = {item.get("id") for item in existing if item.get("id")}
-    seen_urls = {item.get("url") for item in existing if item.get("url")}
-
-    og_budget = [15]
-    fresh = []
-    for source, url in RSS_FEEDS:
-        try:
-            for entry in fetch_feed(source, url, og_budget):
-                if entry["id"] in seen_ids or entry["url"] in seen_urls:
-                    continue
-                seen_ids.add(entry["id"])
-                seen_urls.add(entry["url"])
-                fresh.append(entry)
-        except Exception as exc:
-            print(f"Feed error ({source}): {exc}")
-
-    merged = fresh + existing
-    merged.sort(key=lambda x: x.get("published_at") or "", reverse=True)
-    merged = merged[:MAX_ITEMS]
-
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=2)
-    print(
-        f"Added {len(fresh)} new items. Total: {len(merged)}. "
-        f"Translate OK: {_TRANSLATE_OK}, Fails: {_TRANSLATE_FAILS}"
-    )
-
-
-if __name__ == "__main__":
-    main()
+        return "D
