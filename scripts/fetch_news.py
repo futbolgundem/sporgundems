@@ -11,7 +11,7 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 
 try:
-    from deep_translator import GoogleTranslator, MyMemoryTranslator
+    from deep_translator import GoogleTranslator
     HAS_DEEP_TRANSLATOR = True
 except Exception:
     HAS_DEEP_TRANSLATOR = False
@@ -173,6 +173,7 @@ TURKISH_MARKERS_RE = re.compile(
 _TRANSLATE_CACHE = {}
 _TRANSLATE_OK = 0
 _TRANSLATE_FAILS = 0
+_TRANSLATE_DISABLED = False
 
 
 def clean_html(text: str) -> str:
@@ -248,35 +249,17 @@ def needs_translation(text: str) -> bool:
 def _deep_google_tr(text: str) -> str:
     if not HAS_DEEP_TRANSLATOR:
         return ""
-    for src in ("auto", "pt", "es", "en", "it", "de", "fr"):
-        try:
-            out = (GoogleTranslator(source=src, target="tr").translate(text[:900]) or "").strip()
-            if out and out.lower() != text.lower():
-                return out
-        except Exception:
-            continue
-    return ""
-
-
-def _gtx_tr(text: str) -> str:
-    q = urllib.parse.quote(text[:800])
-    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=6) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    if isinstance(data, list) and data and isinstance(data[0], list):
-        return "".join(part[0] for part in data[0] if part and part[0]).strip()
-    return ""
-
-
-def _deep_mymemory_tr(text: str) -> str:
-    if not HAS_DEEP_TRANSLATOR:
+    try:
+        out = (GoogleTranslator(source="auto", target="tr").translate(text[:700]) or "").strip()
+        if out and out.lower() != text.lower():
+            return out
+    except Exception:
         return ""
-    return (MyMemoryTranslator(source="autodetect", target="tr-TR").translate(text[:450]) or "").strip()
+    return ""
 
 
 def translate_strict(text: str) -> str | None:
-    global _TRANSLATE_OK, _TRANSLATE_FAILS
+    global _TRANSLATE_OK, _TRANSLATE_FAILS, _TRANSLATE_DISABLED
     text = (text or "").strip()
     if not text:
         return ""
@@ -286,25 +269,25 @@ def translate_strict(text: str) -> str | None:
         res = polish_tr(text)
         _TRANSLATE_CACHE[text] = res
         return res
+    if _TRANSLATE_DISABLED:
+        return None
 
-    for fn, label in (
-        (_gtx_tr, "gtx"),
-        (_deep_google_tr, "deep_google"),
-        (_deep_mymemory_tr, "deep_mymemory"),
-    ):
-        try:
-            out = fn(text)
-            if out and out.lower() != text.lower():
-                time.sleep(0.06)
-                res = polish_tr(out)
-                _TRANSLATE_CACHE[text] = res
-                _TRANSLATE_OK += 1
-                return res
-        except Exception as exc:
-            if _TRANSLATE_FAILS < 5:
-                print(f"Translate {label} error: {exc}")
+    try:
+        out = _deep_google_tr(text)
+        if out:
+            time.sleep(0.2)
+            res = polish_tr(out)
+            _TRANSLATE_CACHE[text] = res
+            _TRANSLATE_OK += 1
+            return res
+    except Exception as exc:
+        if _TRANSLATE_FAILS < 3:
+            print(f"Translate error: {exc}")
 
     _TRANSLATE_FAILS += 1
+    if _TRANSLATE_FAILS >= 8:
+        _TRANSLATE_DISABLED = True
+        print("Translate disabled for this run due to rate limit/errors.")
     _TRANSLATE_CACHE[text] = None
     return None
 
@@ -330,23 +313,6 @@ def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
     return ""
 
 
-def fetch_og_image(article_url: str) -> str:
-    if not article_url or "news.google.com" in article_url:
-        return ""
-    try:
-        req = urllib.request.Request(article_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=2) as resp:
-            html = resp.read(24576).decode("utf-8", errors="ignore")
-        m = re.search(
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
-            html,
-            flags=re.IGNORECASE,
-        )
-        return m.group(1).strip() if m else ""
-    except Exception:
-        return ""
-
-
 def _normalize_ascii(s: str) -> str:
     table = str.maketrans("ğüşıöçĞÜŞİÖÇ", "gusiocGUSIOC")
     return (s or "").translate(table).lower()
@@ -355,7 +321,12 @@ def _normalize_ascii(s: str) -> str:
 def classify_category(title: str, summary: str, source: str) -> str:
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
-        return "Dünya Futbol Gündemi"
+        return "Dış Basında Türkler"
+    if any(k in blob for k in ("galatasaray", "fenerbahce", "besiktas", "trabzonspor", "uefa", "avrupa")):
+        return "Kulüplerimiz Avrupa'da"
+    if "transfer" in blob:
+        return "Transfer Radarı"
+    return "Dünya Futbol Gündemi"
 
 
 def _norm_key_text(text: str) -> str:
@@ -365,175 +336,23 @@ def _norm_key_text(text: str) -> str:
     toks = [w for w in t.split() if len(w) > 1 and w not in stop]
     return " ".join(sorted(set(toks))[:8])
 
+
 def story_key(item: dict) -> str:
     base = _norm_key_text(item.get("title", ""))
     return hashlib.md5((base or item.get("url", "")).encode("utf-8")).hexdigest()[:12]
+
 
 def is_valid_tr_text(text: str) -> bool:
     t = (text or "").strip()
     if len(t) < 8:
         return False
     low = t.lower()
-    # İngilizce/İspanyolca/İtalyanca/Fransızca kalıpları yakala
     foreign_words = re.findall(
         r"\b(the|and|for|with|from|after|el|la|los|las|del|por|para|con|il|lo|gli|che|per|una|transfer|fc|united|city|vs|live|goal|news)\b",
         low,
     )
-    if len(foreign_words) >= 1:
+    if len(foreign_words) >= 2:
         return False
-    # Türkçe karakter veya yaygın Türkçe spor kelimesi yoksa yabancı say
     has_tr_char = bool(re.search(r"[çğıöşüÇĞİÖŞÜ]", t))
     tr_hints = (
-        " transfer", " gol", " maç", " lig", " takım", " teknik", " direktör",
-        " sarı", " kırmızı", " kart", " resmi", " açıklandı", " iddiası",
-        " gündem", " son dakika", " kadro", " milli", " fenerbahçe",
-        " galatasaray", " beşiktaş", " trabzonspor",
-    )
-    has_tr_hint = any(h in f" {low} " for h in tr_hints)
-    return has_tr_char or has_tr_hint
-
-
-def cluster_and_filter_items(items: list) -> list:
-    clusters = {}
-    for raw in items:
-        title = (raw.get("title") or "").strip()
-        if not is_valid_tr_text(title):
-            continue
-        norm_title = _norm_key_text(title)
-        # Kısa anahtar üzerinden aynı haberi birleştir (URL farkını yok say)
-        k = hashlib.md5(norm_title.encode("utf-8")).hexdigest()[:12] if norm_title else story_key(raw)
-        if k not in clusters:
-            entry = dict(raw)
-            entry["sources"] = [raw.get("outlet") or raw.get("source") or "Kaynak"]
-            clusters[k] = entry
-        else:
-            cur = clusters[k]
-            src = raw.get("outlet") or raw.get("source")
-            if src and src not in cur["sources"]:
-                cur["sources"].append(src)
-            if not cur.get("image") and raw.get("image"):
-                cur["image"] = raw["image"]
-            if (raw.get("published_at") or "") > (cur.get("published_at") or ""):
-                cur["published_at"] = raw["published_at"]
-    return list(clusters.values())
-
-def _parse_pub_date_tr(raw_date: str, fallback_tr: datetime) -> str:
-    if raw_date:
-        try:
-            dt = parsedate_to_datetime(raw_date)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            tr_dt = dt.astimezone(timezone(timedelta(hours=3)))
-            return tr_dt.strftime("%Y-%m-%d %H:%M")
-        except Exception:
-            pass
-    return fallback_tr.strftime("%Y-%m-%d %H:%M")
-
-
-def _fetch_single_feed(source_name: str, url: str, now_tr: datetime) -> list[dict]:
-    items = []
-    try:
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (compatible; SporGundemBot/1.0)",
-                "Accept": "application/rss+xml, application/xml, text/xml, */*",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            xml_bytes = resp.read()
-        root = ET.fromstring(xml_bytes)
-    except Exception as exc:
-        print(f"[FEED ERR] {source_name}: {exc}")
-        return items
-
-    entries = root.findall(".//item")
-    if not entries:
-        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-
-    for node in entries[:25]:
-        title_el = node.find("title")
-        if title_el is None:
-            title_el = node.find("{http://www.w3.org/2005/Atom}title")
-        raw_title = (title_el.text if title_el is not None else "") or ""
-
-        link = ""
-        link_el = node.find("link")
-        if link_el is not None:
-            link = (link_el.text or link_el.attrib.get("href") or "").strip()
-        if not link:
-            atom_link = node.find("{http://www.w3.org/2005/Atom}link")
-            if atom_link is not None:
-                link = (atom_link.attrib.get("href") or "").strip()
-
-        desc_el = node.find("description")
-        if desc_el is None:
-            desc_el = node.find("summary")
-        if desc_el is None:
-            desc_el = node.find("{http://www.w3.org/2005/Atom}summary")
-        raw_desc = (desc_el.text if desc_el is not None else "") or ""
-
-        pub_el = node.find("pubDate")
-        if pub_el is None:
-            pub_el = node.find("{http://www.w3.org/2005/Atom}updated")
-        raw_pub = (pub_el.text if pub_el is not None else "") or ""
-
-        clean_title, outlet = split_title_and_outlet(raw_title)
-        clean_summary = clean_html(raw_desc)[:320]
-        if not clean_title or is_blocked_item(f"{clean_title} {clean_summary}", source_name, link):
-            continue
-
-        tr_title = translate_strict(clean_title)
-        if not tr_title:
-            continue
-        tr_summary = translate_strict(clean_summary) if clean_summary else ""
-        if tr_summary is None:
-            tr_summary = clean_summary
-
-        image = extract_rss_image(node, raw_desc) or fetch_og_image(link)
-        pub_tr = _parse_pub_date_tr(raw_pub, now_tr)
-
-        items.append(
-            {
-                "title": tr_title,
-                "summary": tr_summary or "",
-                "url": link,
-                "source": source_name,
-                "outlet": outlet or source_name,
-                "image": image,
-                "published_at": pub_tr,
-            }
-        )
-
-    print(f"[FEED OK] {source_name}: {len(items)} item")
-    return items
-
-
-def main() -> None:
-    tr_tz = timezone(timedelta(hours=3))
-    now_tr = datetime.now(tr_tz)
-
-    all_items = []
-    for name, url in RSS_FEEDS:
-        all_items.extend(_fetch_single_feed(name, url, now_tr))
-
-    print(f"[FETCH TOTAL] raw={len(all_items)} tr_ok={_TRANSLATE_OK} tr_fail={_TRANSLATE_FAILS}")
-
-    filtered = cluster_and_filter_items(all_items)
-    filtered.sort(key=lambda x: x.get("published_at") or "", reverse=True)
-    filtered = filtered[:MAX_ITEMS]
-
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    payload = {
-        "updated_at": now_tr.strftime("%Y-%m-%d %H:%M"),
-        "timezone": "Europe/Istanbul (+03:00)",
-        "count": len(filtered),
-        "items": filtered,
-    }
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[SAVED] {DATA_PATH} items={len(filtered)} updated_at={payload['updated_at']}")
-
-
-if __name__ == "__main__":
-    main()
+        " transfer", " gol
