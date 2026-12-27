@@ -31,6 +31,22 @@ jobs:
       - name: Fetch RSS feeds
         run: python -u scripts/fetch_news.py
 
+      - name: Cluster and filter news.json
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, ".")
+          from scripts.fetch_news import cluster_and_filter_items
+
+          p = Path("data/news.json")
+          items = json.loads(p.read_text(encoding="utf-8"))
+          cleaned = cluster_and_filter_items(items)
+          p.write_text(json.dumps(cleaned, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+
       - name: Commit and push updated news.json
         run: |
           git config user.name "github-actions[bot]"
