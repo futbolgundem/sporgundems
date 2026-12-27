@@ -46,8 +46,16 @@ MAX_ITEMS = 100
 BLOCKED_DOMAINS = {"tff.org", "footballparadise.com", "talkbasket.net", "youtube.com", "youtu.be", "tiktok.com", "instagram.com", "x.com", "twitter.com"}
 BLOCKED_URL_PATTERNS = ("/player/", "/players/", "/player-profile", "/oyuncu-detay", "/squad/", "/stats/", "/games/", "/quizzes/", "/quiz/", "/live/", "/watch/", "/video/", "/betting/", "/odds/")
 BLOCKED_WORDS = {"canlı izle", "canlı yayın", "watch live", "live stream", "iddia", "iddaa", "bahis", "betting", "odds", "casino", "basketball", "basketbol", "nba", "tennis", "formula 1", "ufc"}
-FOREIGN_WORDS_RE = re.compile(r"\b(the|and|with|from|after|into|over|live|report|update|los|las|del|con|por|para|dos|das|nos|nas|com|der|die|das|und|für|fur|mit|von|nach|les|des|du|au|aux|pour|avec)\b", re.I)
-TURKISH_MARKERS_RE = re.compile(r"\b(ve|ile|için|bir|bu|da|de|olarak|sonra|önce|karşı|maç|gol|transfer|sözleşme|kadro|sezon|şampiyonlar|ligi|açıkladı|duyurdu)\b", re.I)
+FOREIGN_WORDS_RE = re.compile(
+    r"\b(the|and|with|from|after|into|over|live|report|update|planned|bid|for|evening|news|"
+    r"los|las|del|con|por|para|el|la|intentar|proeza|que|lleva|esperando|"
+    r"dos|das|nos|nas|com|pelo|pela|futebol|valor|de|é|e|contra|em|"
+    r"der|die|das|und|für|fur|mit|von|nach|les|des|du|au|aux|pour|avec|"
+    r"il|lo|gli|le|dei|degli|delle|ha|scavalcato|rendimento|futuro)\b",
+    re.I,
+)
+TURKISH_MARKERS_RE = re.compile(r"\b(ve|ile|için|bir|bu|da|de|olarak|sonra|önce|karşı|maç|gol|transfer|sözleşme|kadro|sezon|şampiyonlar|ligi|açıkladı|duyurdu|iddia|hazırlık)\b", re.I)
+STOP_TOKENS = {"ve", "ile", "icin", "için", "bir", "bu", "da", "de", "in", "of", "to", "for", "on", "at", "the", "a", "an", "el", "la", "de", "y", "o", "psg", "juventus", "kenan", "yildiz", "yıldız", "arda", "guler", "güler", "transfer", "haber", "rapor", "iddia"}
 
 _CACHE = {}
 
@@ -64,15 +72,30 @@ def split_title_and_outlet(title: str) -> tuple[str, str]:
     return (m.group(1).strip(), m.group(2).strip()) if m and len(m.group(2).split()) <= 4 else (cleaned, "")
 
 def polish_tr(text: str) -> str:
-    for pat, rep in [(r"\bManchester Utd\b", "Manchester United"), (r"\bSpurs\b", "Tottenham"), (r"\bArda Guler\b", "Arda Güler"), (r"\bKenan Yildiz\b", "Kenan Yıldız"), (r"\bHakan Calhanoglu\b", "Hakan Çalhanoğlu")]:
+    for pat, rep in [
+        (r"\bManchester Utd\b", "Manchester United"),
+        (r"\bSpurs\b", "Tottenham"),
+        (r"\bArda Guler\b", "Arda Güler"),
+        (r"\bKenan Yildiz\b", "Kenan Yıldız"),
+        (r"\bHakan Calhanoglu\b", "Hakan Çalhanoğlu"),
+        (r"\b€(\d+)m\b", r"\1 milyon euro"),
+    ]:
         text = re.sub(pat, rep, text, flags=re.I)
     return re.sub(r"\s+", " ", text).strip()
 
 def needs_translation(text: str) -> bool:
     t = (text or "").strip()
-    if len(t) < 4 or TURKISH_MARKERS_RE.search(t):
+    if len(t) < 4:
         return False
-    return bool(FOREIGN_WORDS_RE.search(t) or (not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{5,}", t)))
+    if re.search(r"[\u4e00-\u9fff]", t):
+        return True
+    if FOREIGN_WORDS_RE.search(t):
+        return True
+    if re.search(r"[ãõçáéíóúàèìòùâêîôû]", t, re.I) and not TURKISH_MARKERS_RE.search(t):
+        return True
+    if not TURKISH_MARKERS_RE.search(t) and not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{5,}", t):
+        return True
+    return False
 
 def _gtx_tr(text: str) -> str:
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={urllib.parse.quote(text[:800])}"
@@ -80,23 +103,30 @@ def _gtx_tr(text: str) -> str:
         data = json.loads(r.read().decode("utf-8"))
     return "".join(p[0] for p in data[0] if p and p[0]).strip() if isinstance(data, list) and data and isinstance(data[0], list) else ""
 
-def translate_strict(text: str) -> str | None:
+def translate_strict(text: str, force: bool = False) -> str | None:
     text = (text or "").strip()
-    if not text or text in _CACHE:
-        return _CACHE.get(text)
-    if not needs_translation(text):
-        _CACHE[text] = polish_tr(text)
-        return _CACHE[text]
-    for fn in (_gtx_tr, lambda t: GoogleTranslator(source="auto", target="tr").translate(t[:900]) if HAS_DEEP_TRANSLATOR else "", lambda t: MyMemoryTranslator(source="autodetect", target="tr-TR").translate(t[:450]) if HAS_DEEP_TRANSLATOR else ""):
+    key = f"{'F' if force else 'N'}:{text}"
+    if not text or key in _CACHE:
+        return _CACHE.get(key)
+    if not force and not needs_translation(text):
+        _CACHE[key] = polish_tr(text)
+        return _CACHE[key]
+    for fn in (
+        _gtx_tr,
+        lambda t: GoogleTranslator(source="auto", target="tr").translate(t[:900]) if HAS_DEEP_TRANSLATOR else "",
+        lambda t: MyMemoryTranslator(source="autodetect", target="tr-TR").translate(t[:450]) if HAS_DEEP_TRANSLATOR else "",
+    ):
         try:
             out = (fn(text) or "").strip()
             if out and out.lower() != text.lower():
-                time.sleep(0.06)
-                _CACHE[text] = polish_tr(out)
-                return _CACHE[text]
+                time.sleep(0.08)
+                polished = polish_tr(out)
+                if not needs_translation(polished):
+                    _CACHE[key] = polished
+                    return polished
         except Exception:
             continue
-    _CACHE[text] = None
+    _CACHE[key] = None
     return None
 
 def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
@@ -150,6 +180,22 @@ def extract_entries(root: ET.Element):
             out.append((t, l, s, p, extract_rss_image(n, s)))
     return out
 
+def story_key(title: str, category: str) -> str:
+    n = _norm(title)
+    tags = []
+    for p in ("arda guler", "kenan yildiz", "hakan calhanoglu", "ferdi kadioglu", "eren dinkci", "donnarumma", "arsenal", "flamengo", "besiktas", "galatasaray", "fenerbahce"):
+        if p in n:
+            tags.append(p)
+    for club in ("psg", "paris", "real madrid", "inter", "milan", "barcelona", "liverpool", "manchester"):
+        if re.search(rf"\b{re.escape(club)}\b", n):
+            tags.append(club)
+    if any(k in n for k in ("80m", "80 milyon", "transfer", "teklif", "bid", "bonservis", "imza")):
+        tags.append("transfer")
+    if tags:
+        return f"{category}:{'|'.join(sorted(set(tags)))}"
+    tokens = [w for w in re.findall(r"[a-z0-9]{3,}", n) if w not in STOP_TOKENS][:4]
+    return f"{category}:{'-'.join(sorted(set(tokens)))}" if tokens else hashlib.sha256(n.encode()).hexdigest()[:10]
+
 def fetch_feed(source: str, url: str) -> list[dict]:
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=12) as r:
         root = ET.fromstring(r.read())
@@ -158,18 +204,57 @@ def fetch_feed(source: str, url: str) -> list[dict]:
         if is_blocked_item(f"{t_raw} {desc_raw} {link}", source, link):
             continue
         core_t, outlet = split_title_and_outlet(t_raw)
-        title_tr = translate_strict(core_t) or polish_tr(core_t)
+        title_tr = translate_strict(core_t, force=needs_translation(core_t))
+        if not title_tr:
+            continue
         outlet_tr = polish_tr(outlet) if outlet else source
         cat = classify_category(f"{t_raw} {title_tr}", desc_raw, source)
-        b1 = translate_strict(desc_raw[:260]) or f"{outlet_tr} haberinde öne çıkan başlık: {title_tr}."
+        desc_tr = translate_strict(desc_raw[:280], force=needs_translation(desc_raw[:280])) or f"{outlet_tr} kaynağının {cat.lower()} başlığı altındaki haberi."
         items.append({
             "id": hashlib.sha256(link.encode("utf-8")).hexdigest()[:16],
             "title": title_tr, "outlet": outlet_tr, "category": cat, "source": source, "tone": "Nötr",
             "published_at": parse_date(pub_raw), "image": img,
-            "bullets": [b1, f"{cat} başlığı altında gelişmeler izleniyor."],
+            "bullets": [desc_tr, f"{cat} başlığı altında gelişmeler izleniyor."],
             "context": f"{outlet_tr} üzerinden derlenen dış basın özeti.", "url": link,
+            "sources": [{"outlet": outlet_tr, "url": link, "published_at": parse_date(pub_raw)}],
         })
     return items
+
+def cluster_items(raw_items: list[dict]) -> list[dict]:
+    clusters = {}
+    order = []
+    for it in raw_items:
+        cat = it.get("category") or "Dünya Futbol Gündemi"
+        key = story_key(it.get("title", ""), cat)
+        src_entry = {"outlet": it.get("outlet") or it.get("source") or "Dış Basın", "url": it.get("url", ""), "published_at": it.get("published_at", "")}
+        if key not in clusters:
+            it["sources"] = [src_entry]
+            clusters[key] = it
+            order.append(key)
+        else:
+            base = clusters[key]
+            existing_urls = {s.get("url") for s in base.get("sources") or []}
+            if src_entry["url"] not in existing_urls:
+                base.setdefault("sources", []).append(src_entry)
+            if not base.get("image") and it.get("image"):
+                base["image"] = it["image"]
+            if (it.get("published_at") or "") > (base.get("published_at") or ""):
+                base["published_at"] = it["published_at"]
+            outlets = []
+            for s in base.get("sources") or []:
+                o = s.get("outlet")
+                if o and o not in outlets:
+                    outlets.append(o)
+            if len(outlets) >= 2:
+                topic = base["title"].split(":")[0].strip()
+                base["spot"] = f"{topic} gelişmesinde {len(outlets)} farklı kaynak ({', '.join(outlets[:4])}) aynı başlığı öne çıkarıyor."
+                base["context"] = f"Kaynak hizalaması: {', '.join(outlets[:6])}."
+    for key in order:
+        it = clusters[key]
+        outlets = [s.get("outlet") for s in (it.get("sources") or []) if s.get("outlet")]
+        if not it.get("spot"):
+            it["spot"] = (it.get("bullets") or [it["title"]])[0]
+    return [clusters[k] for k in order]
 
 def main():
     existing = []
@@ -177,7 +262,17 @@ def main():
         try:
             loaded = json.load(open(DATA_PATH, encoding="utf-8"))
             if isinstance(loaded, list):
-                existing = [x for x in loaded if isinstance(x, dict) and x.get("source") != "SporGündem / Test"]
+                for x in loaded:
+                    if not isinstance(x, dict) or x.get("source") == "SporGündem / Test":
+                        continue
+                    t = x.get("title", "")
+                    if needs_translation(t):
+                        tr = translate_strict(t, force=True)
+                        if not tr:
+                            continue
+                        x["title"] = tr
+                    x["category"] = classify_category(x["title"], " ".join(x.get("bullets") or []), x.get("source", ""))
+                    existing.append(x)
         except Exception:
             existing = []
     seen_ids = {x.get("id") for x in existing if x.get("id")}
@@ -190,10 +285,6 @@ def main():
                     fresh.append(e)
         except Exception as exc:
             print(f"Feed error ({src}): {exc}")
-    merged = sorted(fresh + existing, key=lambda x: x.get("published_at") or "", reverse=True)[:MAX_ITEMS]
+    merged = cluster_items(sorted(fresh + existing, key=lambda x: x.get("published_at") or "", reverse=True))[:MAX_ITEMS]
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    json.dump(merged, open(DATA_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"Added {len(fresh)} new items. Total: {len(merged)}.")
-
-if __name__ == "__main__":
-    main()
+    json.dump(merged, open(
