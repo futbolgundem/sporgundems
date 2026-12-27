@@ -355,4 +355,8 @@ def is_valid_tr_text(text: str) -> bool:
         return False
     has_tr_char = bool(re.search(r"[çğıöşüÇĞİÖŞÜ]", t))
     tr_hints = (
-        " transfer", " gol
+        " transfer", " gol", " maç", " lig", " takım", " teknik", " direktör",
+        " sarı", " kırmızı", " kart", " resmi", " açıklandı", " iddiası",
+        " gündem", " son dakika", " kadro", " milli", " fenerbahçe",
+        " galatasaray", " beşiktaş", " trabzonspor",
+    )
