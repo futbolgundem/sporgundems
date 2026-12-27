@@ -36,18 +36,25 @@ jobs:
           python - <<'PY'
           import json
           import sys
+          from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
           sys.path.insert(0, ".")
-          from scripts.fetch_news import cluster_and_filter_items
+          import scripts.fetch_news as fn
 
           p = Path("data/news.json")
           raw = json.loads(p.read_text(encoding="utf-8"))
           items = raw.get("items", raw) if isinstance(raw, dict) else raw
-          cleaned = cluster_and_filter_items(items)
+
+          cluster_fn = getattr(fn, "cluster_and_filter_items", None)
+          cleaned = cluster_fn(items) if callable(cluster_fn) else items
           print(f"before={len(items)} after={len(cleaned)}")
+
+          now_tr = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d %H:%M")
           if isinstance(raw, dict):
               raw["items"] = cleaned
+              raw["updated_at"] = now_tr
+              raw["timezone"] = "Europe/Istanbul (+03:00)"
               out = raw
           else:
               out = cleaned
@@ -60,5 +67,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/news.json
           git diff --staged --quiet && exit 0
-          git commit -m "chore: update news.json $(date -u +'%Y-%m-%d %H:%M')"
+          git commit -m "chore: update news.json $(TZ=Europe/Istanbul date +'%Y-%m-%d %H:%M')"
           git push
