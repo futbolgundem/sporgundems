@@ -355,4 +355,86 @@ def _normalize_ascii(s: str) -> str:
 def classify_category(title: str, summary: str, source: str) -> str:
     blob = _normalize_ascii(f"{title} {summary}")
     if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
-        return "D
+        return "Dış Basında Türkler"
+    if any(_normalize_ascii(c) in blob for c in TURKISH_CLUBS):
+        return "Kulüplerimiz Avrupa'da"
+    if any(k in blob for k in [
+        "transfer", "sozlesme", "kiralik", "bonservis", "contract", "loan",
+        "deal", "fichajes", "mercado", "transfert", "transferencia",
+    ]):
+        return "Transfer Radarı"
+    return "Dünya Futbol Gündemi"
+
+
+def is_hallucinated_club_transfer(title: str, source: str) -> bool:
+    low = (title or "").lower()
+    is_foreign_outlet = any(k in (source or "").lower() for k in ["bbc", "sky", "rtve", "marca", "espn", "gazzetta"])
+    if is_foreign_outlet and any(c in low for c in ["trabzonspor", "galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas"]):
+        if any(k in low for k in ["satmayı kabul", "transfer", "anlaştı", "imza"]):
+            return True
+    return False
+
+
+def classify_tone(title: str, summary: str) -> str:
+    blob = f"{title} {summary}".lower()
+    if any(k in blob for k in ["ceza", "kovuldu", "kriz", "sakat", "yenilgi", "ban", "sack", "crisis", "injury", "defeat"]):
+        return "Eleştirel"
+    if any(k in blob for k in ["galibiyet", "anlaşma", "övgü", "rekor", "şampiyon", "win", "wins", "deal", "praise", "record"]):
+        return "Olumlu"
+    return "Nötr"
+
+
+def parse_date(raw: str) -> str:
+    tr_tz = timezone(timedelta(hours=3))
+    if raw:
+        try:
+            dt = parsedate_to_datetime(raw)
+            return dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            return dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+    return datetime.now(tr_tz).strftime("%Y-%m-%d %H:%M")
+
+
+def build_bullets(summary: str, title_tr: str, outlet: str, category: str) -> list[str]:
+    base = summary if summary and summary.lower() != title_tr.lower() else ""
+    parts = [p.strip(" -•") for p in re.split(r"(?<=[.!?])\s+|\s+-\s+", base) if len(p.strip()) > 20]
+    bullets = []
+    for p in parts:
+        tr_p = translate_strict(p)
+        if tr_p and tr_p.lower() != title_tr.lower() and tr_p not in bullets:
+            bullets.append(tr_p)
+        if len(bullets) == 2:
+            break
+    if not bullets:
+        kaynak = outlet or "dış basın"
+        bullets = [
+            f"{kaynak} haberinde öne çıkan başlık: {title_tr}.",
+            f"{category} başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor.",
+        ]
+    return bullets
+
+
+def extract_entries(root: ET.Element) -> list[tuple[str, str, str, str, str]]:
+    entries = []
+    for node in root.findall(".//item")[:15]:
+        title = clean_html(node.findtext("title") or "")
+        link = (node.findtext("link") or "").strip()
+        raw_desc = node.findtext("description") or ""
+        desc = clean_html(raw_desc)
+        pub = (node.findtext("pubDate") or "").strip()
+        img = extract_rss_image(node, raw_desc)
+        if title and link:
+            entries.append((title, link, desc, pub, img))
+    if entries:
+        return entries
+
+    ns = {"atom": "http://www.w3.org/2005/Atom"}
+    for node in root.findall(".//atom:entry", ns)[:15]:
+        title = clean_html(node.findtext("atom:title", default="", namespaces=ns))
+        raw_summary = (
+            node.find
