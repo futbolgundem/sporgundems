@@ -62,4 +62,4 @@ RSS_FEEDS = [
     ("Google News / Kulüpler", "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+UEFA+OR+transfer)+when:2d&hl=en-US&gl=US&ceid=US:en"),
     ("Google News / Fransa", "https://news.google.com/rss/search?q=(Ligue+1+OR+PSG+OR+transfert)+football+when:2d&hl=fr&gl=FR&ceid=FR:fr"),
     ("Google News / Portekiz", "https://news.google.com/rss/search?q=(Liga+Portugal+OR+Benfica+OR+Porto+OR+Sporting)+futebol+when:2d&hl=pt-PT&gl=PT&ceid=PT:pt-150"),
-    ("Google News / Arjantin", "https://news.google.com/rss/search?q=(River+Plate+OR+Boca+Juniors+OR+Liga+Profesional)+futbol+when:2d&hl=es-419&gl=AR&ceid=AR:es-41
+    ("Google News / Arjantin", "https://news.google.com/rss/search?q=(River+Plate+OR+Boca+Juniors+OR+Liga+Profesional)+futbol+when:2d&hl=es-419&gl=AR&ceid=AR:es-419"),
