@@ -416,3 +416,124 @@ def cluster_and_filter_items(items: list) -> list:
             if (raw.get("published_at") or "") > (cur.get("published_at") or ""):
                 cur["published_at"] = raw["published_at"]
     return list(clusters.values())
+
+def _parse_pub_date_tr(raw_date: str, fallback_tr: datetime) -> str:
+    if raw_date:
+        try:
+            dt = parsedate_to_datetime(raw_date)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            tr_dt = dt.astimezone(timezone(timedelta(hours=3)))
+            return tr_dt.strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+    return fallback_tr.strftime("%Y-%m-%d %H:%M")
+
+
+def _fetch_single_feed(source_name: str, url: str, now_tr: datetime) -> list[dict]:
+    items = []
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; SporGundemBot/1.0)",
+                "Accept": "application/rss+xml, application/xml, text/xml, */*",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+    except Exception as exc:
+        print(f"[FEED ERR] {source_name}: {exc}")
+        return items
+
+    entries = root.findall(".//item")
+    if not entries:
+        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+
+    for node in entries[:25]:
+        title_el = node.find("title")
+        if title_el is None:
+            title_el = node.find("{http://www.w3.org/2005/Atom}title")
+        raw_title = (title_el.text if title_el is not None else "") or ""
+
+        link = ""
+        link_el = node.find("link")
+        if link_el is not None:
+            link = (link_el.text or link_el.attrib.get("href") or "").strip()
+        if not link:
+            atom_link = node.find("{http://www.w3.org/2005/Atom}link")
+            if atom_link is not None:
+                link = (atom_link.attrib.get("href") or "").strip()
+
+        desc_el = node.find("description")
+        if desc_el is None:
+            desc_el = node.find("summary")
+        if desc_el is None:
+            desc_el = node.find("{http://www.w3.org/2005/Atom}summary")
+        raw_desc = (desc_el.text if desc_el is not None else "") or ""
+
+        pub_el = node.find("pubDate")
+        if pub_el is None:
+            pub_el = node.find("{http://www.w3.org/2005/Atom}updated")
+        raw_pub = (pub_el.text if pub_el is not None else "") or ""
+
+        clean_title, outlet = split_title_and_outlet(raw_title)
+        clean_summary = clean_html(raw_desc)[:320]
+        if not clean_title or is_blocked_item(f"{clean_title} {clean_summary}", source_name, link):
+            continue
+
+        tr_title = translate_strict(clean_title)
+        if not tr_title:
+            continue
+        tr_summary = translate_strict(clean_summary) if clean_summary else ""
+        if tr_summary is None:
+            tr_summary = clean_summary
+
+        image = extract_rss_image(node, raw_desc) or fetch_og_image(link)
+        pub_tr = _parse_pub_date_tr(raw_pub, now_tr)
+
+        items.append(
+            {
+                "title": tr_title,
+                "summary": tr_summary or "",
+                "url": link,
+                "source": source_name,
+                "outlet": outlet or source_name,
+                "image": image,
+                "published_at": pub_tr,
+            }
+        )
+
+    print(f"[FEED OK] {source_name}: {len(items)} item")
+    return items
+
+
+def main() -> None:
+    tr_tz = timezone(timedelta(hours=3))
+    now_tr = datetime.now(tr_tz)
+
+    all_items = []
+    for name, url in RSS_FEEDS:
+        all_items.extend(_fetch_single_feed(name, url, now_tr))
+
+    print(f"[FETCH TOTAL] raw={len(all_items)} tr_ok={_TRANSLATE_OK} tr_fail={_TRANSLATE_FAILS}")
+
+    filtered = cluster_and_filter_items(all_items)
+    filtered.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    filtered = filtered[:MAX_ITEMS]
+
+    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
+    payload = {
+        "updated_at": now_tr.strftime("%Y-%m-%d %H:%M"),
+        "timezone": "Europe/Istanbul (+03:00)",
+        "count": len(filtered),
+        "items": filtered,
+    }
+    with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[SAVED] {DATA_PATH} items={len(filtered)} updated_at={payload['updated_at']}")
+
+
+if __name__ == "__main__":
+    main()
