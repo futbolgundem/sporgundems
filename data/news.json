@@ -1,5 +1,83 @@
 [
   {
+    "id": "14eb2e6aaa839e30",
+    "title": "Werder Bremen: Eren Dinkci'nin kanser hastası arkadaşından müjdeli haber",
+    "outlet": "BILD.de",
+    "category": "Dış Basında Türkler",
+    "source": "Google Alerts / Türkler",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 09:32",
+    "image": "",
+    "bullets": [
+      "Werder Bremenli futbolcu Eren Dinkci'nin sevgilisi Cinja, lösemiyle mücadele ediyor.",
+      "Artık sadece çiftin değil, birkaç iyi haber var..."
+    ],
+    "context": "BILD.de üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.bild.de/sport/fussball/werder-bremen-gute-nachrichten-von-krebskranker-freundin-von-eren-dinkci-6b2fa1b45a25007e0a36bd92"
+  },
+  {
+    "id": "305f3559dbd10149",
+    "title": "Fabrizio Romano'dan Trent Alexander-Arnold transfer güncellemesi",
+    "outlet": "CaughtOffside",
+    "category": "Dış Basında Türkler",
+    "source": "Google Alerts / Türkler",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 08:24",
+    "image": "https://icdn.caughtoffside.com/2026/12/COS-FeaturedHero-Image-Templates-19-1.jpg",
+    "bullets": [
+      "Trent Alexander-Arnold, Arda Güler ve Fabrizio Romano (Fotoğraf: Angel Martinez/Getty Images)."
+    ],
+    "context": "CaughtOffside üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.caughtoffside.com/2026/12/26/trent-alexander-arnold-transfer-update-from-fabrizio-romano/"
+  },
+  {
+    "id": "7a2d77a862af4957",
+    "title": "Fenerbahçe, Asensio'yu gönderiyor! Yerine milli yıldız - Spor Haberleri",
+    "outlet": "Hürriyet",
+    "category": "Dış Basında Türkler",
+    "source": "Google Alerts / Türkler",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 08:23",
+    "image": "https://image.hurimg.com/i/hurriyet/90/0x0/6b309ff1640bbb504c810a97.jpg",
+    "bullets": [
+      "Fenerbahçe'nin Asensio ile aynı bölgede görev yapan Can Uzun 'u bir süredir yakından takip ettiği biliniyor.",
+      "Genç futbolcunun transferi için İspanyol ..."
+    ],
+    "context": "Hürriyet üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.hurriyet.com.tr/sporarena/fenerbahce-asensioyu-gonderiyor-yerine-milli-yildiz-43428374"
+  },
+  {
+    "id": "bb2ccc469ac35091",
+    "title": "Merih Demiral 'a Fenerbahçe teklifi soruldu: Bana çok kızarlar",
+    "outlet": "Son Dakika",
+    "category": "Dış Basında Türkler",
+    "source": "Google Alerts / Türkler",
+    "tone": "Eleştirel",
+    "published_at": "2026-12-27 08:08",
+    "image": "https://foto.sondakika.com/crop/1210x0/haber/2026/12/26/merih-demirala-fenerbahce-teklifi-soruldu-bana_b5165d830f_sd.jpg",
+    "bullets": [
+      "Suudi Arabistan ekibi Al-Ahli'de forma giyen milli futbolcu Merih Demiral , Fenerbahçe'ye kiralık transfer olma ihtimaline ilişkin soruyu yanıtladı ..."
+    ],
+    "context": "Son Dakika üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.sondakika.com/spor/haber-merih-demirala-fenerbahce-teklifi-soruldu-bana-20564107/"
+  },
+  {
+    "id": "326d54fc0315aa4f",
+    "title": "Fenerbahçe harekete geçti: Gündemde Can Uzun var",
+    "outlet": "Güven Gazetesi",
+    "category": "Dış Basında Türkler",
+    "source": "Google Alerts / Türkler",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 08:05",
+    "image": "https://guvengazetesi.com.tr/wp-content/uploads/2026/12/fenerbahce-harekete-gecti-gundemde-can-uzun-var.avif",
+    "bullets": [
+      "Frankfurt'un milli oyuncu Can Uzun 'un bonservisinde indirime gitmesinin ardından Fenerbahçe harekete geçti.",
+      "Fenerbahçe'de ara transfer çalışmaları ..."
+    ],
+    "context": "Güven Gazetesi üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://guvengazetesi.com.tr/fenerbahce-harekete-gecti-gundemde-can-uzun-var/1003042/"
+  },
+  {
     "id": "a61509fd5d076a46",
     "title": "\"Bu görev konusunda tutkuluyuz\": Eddy Rosier, hafta içi öğretmen, hafta sonu Ligue 2'de hakem",
     "outlet": "Le Progrès",
@@ -13,6 +91,22 @@
     ],
     "context": "Le Progrès üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWkFCRy13Vjg1dElkbmg4cVRLRmtQOFl6ZUh0amhrQ21GOVhPNWF5UHlqTlNIMEZwQ2F5S3d3Tm14bVUxeHJjWnprZGZfcFpfNFQ4OXVNaGQzMVNIRm5UOVRiUjVVNFZTUzRCYk10a3Jkb2JVdzNjTjI0RzdQbkdzc0I4MTZyWVBTRkdlTXR6ZUdGaTI1UXRiSE1oZnE1YmFhNEE?oc=5"
+  },
+  {
+    "id": "885dd6f822d19459",
+    "title": "Fenerbahçe'de ayrılık ve transfer planı: Asensio gidiyor, bütçe Can Uzun 'a aktarılıyor",
+    "outlet": "Mynet",
+    "category": "Dış Basında Türkler",
+    "source": "Google Alerts / Türkler",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 08:03",
+    "image": "https://imgrosetta.mynet.com.tr/file/27697688/27697688-1200x675.jpg",
+    "bullets": [
+      "Can Uzun transferi için kullanmayı planladığı belirtildi ...",
+      "Kenan Yıldız 'dan ABD maçı öncesi 'Galatasaray ..."
+    ],
+    "context": "Mynet üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
+    "url": "https://www.mynet.com/spor/fenerbahce-de-ayrilik-ve-transfer-plani-asensio-gidiyor-butce-can-uzun-a-aktariliyor-150100530593"
   },
   {
     "id": "4b5c90a54832aa49",
@@ -1135,99 +1229,5 @@
     ],
     "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
     "url": "https://www.gazzetta.it/Calcio/Serie-A/Lecce/26-12-2026/lecce-scelto-nuovo-allenatore-antoniio-calabro.shtml"
-  },
-  {
-    "id": "6be0b8134a127657",
-    "title": "Davide Marchisio, Küçük Prens 2.0 projesi nasıl babasının izinden gidiyor?",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Dünya Futbol Gündemi",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 16:31",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/uploads/2026/12/24/6b2cfe4a0baa9.webp",
-    "bullets": [
-      "La Gazzetta / İtalya devamını oku: Davide Marchisio, küçük prens 2.0 projesi nasıl da babasının izinden ilerliyor.",
-      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/Juventus/26-12-2026/chi-e-davide-marchisio-figlio-di-claudio.shtml"
-  },
-  {
-    "id": "7eec0add7a706e73",
-    "title": "Bautista Goitía, el juvenil de River que va a préstamo a Unión",
-    "outlet": "TyC Sports",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Arjantin",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 16:23",
-    "image": "",
-    "bullets": [
-      "Bautista Goitía, el juvenil de River que va a préstamo a Unión TyC Sports"
-    ],
-    "context": "TyC Sports üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWDVBSmZXdjNxV3BfMmJlMU1zVk9MUTR6NkVra3VjWTI0MHJWcHd3SnVTVzZraktRMXlRS2pkVS1qSFM5RVEtWGZRZ3U4Uks0SUxOMWhxUk1rMGlIT0VZajVOaDgyX0Q3QWlJaDNlWWdzLWlscEtsWTV4LW9ucTlYa3pKaEdhTW5NQ2RBSlV0OHdPY0JDMm9xNmJNOGJYV3JrQVZiWEM5NklJQQ?oc=5"
-  },
-  {
-    "id": "538eb005eaa0b89b",
-    "title": "Palmeiras, Senegal'in mücevheri için Barselona ve City ile yarışıyor; ayrıntıları gör",
-    "outlet": "Band",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Brezilya",
-    "tone": "Eleştirel",
-    "published_at": "2026-12-26 16:16",
-    "image": "",
-    "bullets": [
-      "Band haberinde öne çıkan başlık: Palmeiras disputa joia senegalesa com Barcelona e City; veja detalhes.",
-      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "Band üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVVdTVVJmczdhZjlXM192WGZTa1dTVmpVTlhWa2pILUhKa0c5STQzVXl0V2hva2N0SjZaeFlTUXN1S2duU0VuQm9DMmhtZy1VcVJXVlNkTzJ5OVEzaS1OZWlIdnVxRWN4Ql9pVVVCR3JiWEJIQTZwWVhIU3lVS3FVNWRsb2xvc1JDTTg1SkRsSV9aRmg3YlpzQjBFcUd4LXFoM0p3a08tUjJlS2RpX0RxN1hicWlDZzlkZmVkbXpvWEZ4MGM?oc=5"
-  },
-  {
-    "id": "8e497440ecb32adb",
-    "title": "Profesyonel Lig transfer pazarı 2027: tüm takımların kayıtları ve çekilmeleri",
-    "outlet": "Doble Amarilla",
-    "category": "Transfer Radarı",
-    "source": "Google News / Arjantin",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 16:10",
-    "image": "",
-    "bullets": [
-      "Profesyonel Lig transfer pazarı 2027: tüm Double Yellow takımlarının kayıtları ve çekilmeleri"
-    ],
-    "context": "Doble Amarilla üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVjJ5ZHdsLWxDLVVxOXFQam1UVWM4NWVVSU5xN09BSnl0RVVuUGFKMHp2LTEyendMSEY3OU1hRHVLMEVQR1Yyc2I1RzVSWG1aZkx0alJnT0NpSHM4dUNHZ1huZHVjUlNETkRETjZtdWg0MS1ESXlzOFFaQUJPYU5hVTd4LWJ4WVRGNGM3U3hxYlVMdTBUSzNpSEFiMHBCUjdicENxcmVobUMwZlBpdnlkUnpwUkdIclVHUVJ4UkJwdHhTOG53N0hPWThZemk0Z1h2XzNpQUUzNTlVeGk2RGfSAewBQVVfeXFMTmp6clJjMVhpUWVqemdLSlR4ejNwX1BfMFk4RFlpeVJIQzdFeEZHWWxrU21JUS1iQ0JSMGRUaUpBSHM4ZVJ5UWg0VjlvUlV2RklpdlcxS25SS1Bva045R2JUdTBKUXpuVndid2NKX2NXOUM5ZXJsUE5KVllCS012UC1lQ1hHVno0b3gtb1JGZ3BZaHNBSHotQWtkQm1sZjVvYUNJd1ZWNHExaWJEN3A0RXNsMEtXV0xQQjdna0pMR0I2UE81UWl3NlFBWTB6WVAycWJ1ckIxUGJBWXFwWm9NRTI0VVZXdFFnRVZ2Znk?oc=5"
-  },
-  {
-    "id": "0ebb89e566775a39",
-    "title": "Tiago Palacios: Boca'nın ilgisini çeken futbolcuların sayısı",
-    "outlet": "365Scores",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Arjantin",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 16:00",
-    "image": "",
-    "bullets": [
-      "365Scores haberinde öne çıkan başlık: Tiago Palacios: los números del futbolista que interesa a Boca.",
-      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "365Scores üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FczdndnRDU3FCTWZkWUZMTFkzYTIxb2wxaXFtNjNWenlaWHFIQVNlMUFSTjd5cUYtSHlQV01nUU5BY2NLazB4WTVVS1lhaUJzdHp1Ymt2NnFPYzBjcXN4TENDVkNZbFE1T2RHY1dvb1BPRW5oZ0I1WThKdm82cEE?oc=5"
-  },
-  {
-    "id": "8c983189895d5a0b",
-    "title": "Bristol City, Oxford patronu Ramsey ile görüşüyor",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 16:00",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d0f/live/0368ca00-012a-11f2-b23c-992667df8a33.jpg",
-    "bullets": [
-      "BBC Sport / İngiltere haberinde öne çıkan başlık: Bristol City hold talks with Oxford boss Ramsey.",
-      "Dünya Futbol Gündemi başlığı altında kulüp, kadro ve maç gündemine yansıyan detaylar izleniyor."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cx300n90d6p0o?at_medium=RSS&at_campaign=rss"
   }
 ]
