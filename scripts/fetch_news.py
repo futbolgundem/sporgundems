@@ -287,4 +287,5 @@ def main():
             print(f"Feed error ({src}): {exc}")
     merged = cluster_items(sorted(fresh + existing, key=lambda x: x.get("published_at") or "", reverse=True))[:MAX_ITEMS]
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    json.dump(merged, open(
+   with open(DATA_PATH, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=2)
