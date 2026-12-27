@@ -373,8 +373,25 @@ def is_valid_tr_text(text: str) -> bool:
     t = (text or "").strip()
     if len(t) < 8:
         return False
-    foreign = re.findall(r"\b(the|and|for|with|from|after|el|la|los|las|del|por|para|con|il|lo|gli|che|per|una)\b", t.lower())
-    return len(foreign) < 3
+    low = t.lower()
+    # İngilizce/İspanyolca/İtalyanca/Fransızca kalıpları yakala
+    foreign_words = re.findall(
+        r"\b(the|and|for|with|from|after|el|la|los|las|del|por|para|con|il|lo|gli|che|per|una|transfer|fc|united|city|vs|live|goal|news)\b",
+        low,
+    )
+    if len(foreign_words) >= 1:
+        return False
+    # Türkçe karakter veya yaygın Türkçe spor kelimesi yoksa yabancı say
+    has_tr_char = bool(re.search(r"[çğıöşüÇĞİÖŞÜ]", t))
+    tr_hints = (
+        " transfer", " gol", " maç", " lig", " takım", " teknik", " direktör",
+        " sarı", " kırmızı", " kart", " resmi", " açıklandı", " iddiası",
+        " gündem", " son dakika", " kadro", " milli", " fenerbahçe",
+        " galatasaray", " beşiktaş", " trabzonspor",
+    )
+    has_tr_hint = any(h in f" {low} " for h in tr_hints)
+    return has_tr_char or has_tr_hint
+
 
 def cluster_and_filter_items(items: list) -> list:
     clusters = {}
@@ -382,7 +399,9 @@ def cluster_and_filter_items(items: list) -> list:
         title = (raw.get("title") or "").strip()
         if not is_valid_tr_text(title):
             continue
-        k = story_key(raw)
+        norm_title = _norm_key_text(title)
+        # Kısa anahtar üzerinden aynı haberi birleştir (URL farkını yok say)
+        k = hashlib.md5(norm_title.encode("utf-8")).hexdigest()[:12] if norm_title else story_key(raw)
         if k not in clusters:
             entry = dict(raw)
             entry["sources"] = [raw.get("outlet") or raw.get("source") or "Kaynak"]
