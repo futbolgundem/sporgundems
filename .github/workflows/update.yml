@@ -31,17 +31,76 @@ jobs:
       - name: Fetch RSS feeds
         run: |
           python -u - <<'PY'
-          import inspect
+          import hashlib, json, os, re, time, urllib.request, xml.etree.ElementTree as ET
+          from datetime import datetime, timedelta, timezone
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
           import scripts.fetch_news as fn
 
-          for name in ("main", "run", "fetch_news", "fetch_all", "update"):
-              target = getattr(fn, name, None)
-              if callable(target):
-                  print(f"Running {name}()")
-                  target()
-                  break
-          else:
-              print("No entry function found in fetch_news.py; functions:", [k for k, v in inspect.getmembers(fn, callable) if not k.startswith("_")])
+          tr_tz = timezone(timedelta(hours=3))
+          now_tr = datetime.now(tr_tz)
+          p = Path("data/news.json")
+          existing = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+          items = existing.get("items", existing) if isinstance(existing, dict) else list(existing)
+
+          seen_urls = {x.get("url") for x in items if isinstance(x, dict) and x.get("url")}
+          added = 0
+
+          for name, url in getattr(fn, "RSS_FEEDS", []):
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=8) as r:
+                      root = ET.fromstring(r.read())
+              except Exception as e:
+                  print(f"[ERR] {name}: {e}")
+                  continue
+
+              entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
+              for node in entries[:5]:
+                  t_el = node.find("title") or node.find("{http://www.w3.org/2005/Atom}title")
+                  raw_title = (t_el.text or "").strip() if t_el is not None else ""
+                  l_el = node.find("link") or node.find("{http://www.w3.org/2005/Atom}link")
+                  link = ((l_el.text or l_el.attrib.get("href") or "").strip()) if l_el is not None else ""
+                  if not raw_title or not link or link in seen_urls:
+                      continue
+                  clean_title, outlet = fn.split_title_and_outlet(raw_title)
+                  if fn.is_blocked_item(clean_title, name, link):
+                      continue
+                  tr_title = fn.translate_strict(clean_title) or clean_title
+                  pub_el = node.find("pubDate") or node.find("{http://www.w3.org/2005/Atom}updated")
+                  pub_str = now_tr.strftime("%Y-%m-%d %H:%M")
+                  if pub_el is not None and (pub_el.text or "").strip():
+                      try:
+                          dt = parsedate_to_datetime(pub_el.text.strip())
+                          if dt.tzinfo is None:
+                              dt = dt.replace(tzinfo=timezone.utc)
+                          pub_str = dt.astimezone(tr_tz).strftime("%Y-%m-%d %H:%M")
+                      except Exception:
+                          pass
+                  img = fn.extract_rss_image(node, "")
+                  cat = fn.classify_category(tr_title, "", name)
+                  items.insert(0, {
+                      "id": hashlib.md5(link.encode()).hexdigest()[:16],
+                      "title": tr_title,
+                      "outlet": outlet or name,
+                      "category": cat,
+                      "source": name,
+                      "tone": "Nötr",
+                      "published_at": pub_str,
+                      "image": img,
+                      "bullets": [tr_title, f"{cat} başlığı altında gelişmeler izleniyor."],
+                      "context": f"{outlet or name} üzerinden derlenen dış basın özeti.",
+                      "url": link,
+                      "sources": [outlet or name],
+                  })
+                  seen_urls.add(link)
+                  added += 1
+                  time.sleep(0.15)
+
+          items = items[:100]
+          out = {"updated_at": now_tr.strftime("%Y-%m-%d %H:%M"), "timezone": "Europe/Istanbul (+03:00)", "items": items} if isinstance(existing, dict) else items
+          p.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"added={added} total={len(items)} now_tr={now_tr.strftime('%Y-%m-%d %H:%M')}")
           PY
 
       - name: Cluster and filter news.json
