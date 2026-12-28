@@ -46,8 +46,8 @@ def looks_turkish(text: str) -> bool:
     if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
         return True
     words = set(re.findall(r"[a-zA-Z]+", text.lower()))
-    tr_markers = {"ve", "ile", "icin", "icin", "icin", "sonra", "transfer", "mac", "karsi", "yeni", "rapor", "iddia", "resmi"}
-    return len(words & tr_markers) >= 2
+    markers = {"ve", "ile", "icin", "sonra", "transfer", "mac", "karsi", "yeni", "rapor", "iddia", "resmi"}
+    return len(words & markers) >= 2
 
 
 def _mymemory_tr(text: str) -> str:
@@ -151,4 +151,69 @@ def main() -> None:
             new_title = tr_translate(title)
             if new_title != title:
                 item["title"] = new_title
-                bullets =
+                bullets = list(item.get("bullets") or [])
+                if bullets:
+                    bullets[0] = tr_translate(bullets[0])
+                    item["bullets"] = bullets
+                backfilled += 1
+        by_url[item["url"]] = item
+
+    added = 0
+    fetched_ok = 0
+
+    for outlet, category, url in FEEDS:
+        try:
+            parsed = feedparser.parse(url)
+            entries = parsed.entries or []
+            if entries:
+                fetched_ok += 1
+            for entry in entries[:6]:
+                link = (entry.get("link") or "").strip()
+                raw_title = clean_text(entry.get("title") or "")
+                if not link or not raw_title or link in by_url:
+                    continue
+                title_tr = tr_translate(raw_title)
+                summary_raw = clean_text(entry.get("summary") or "")
+                summary_tr = tr_translate(summary_raw[:260]) if summary_raw else title_tr
+                item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
+                by_url[link] = {
+                    "id": item_id,
+                    "title": title_tr,
+                    "outlet": outlet,
+                    "category": category,
+                    "source": outlet,
+                    "tone": "Nötr",
+                    "published_at": parse_pub_date(entry),
+                    "image": extract_image(entry),
+                    "bullets": [
+                        summary_tr,
+                        f"{category} başlığı altında gelişmeler izleniyor.",
+                    ],
+                    "context": f"{outlet} üzerinden derlenen dış basın özeti.",
+                    "url": link,
+                    "sources": [outlet],
+                }
+                added += 1
+        except Exception as exc:
+            print(f"[WARN] {outlet}: {exc}")
+
+    items = list(by_url.values())
+    items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
+    items = items[:120]
+
+    payload = (
+        {
+            "updated_at": NOW_STR,
+            "timezone": "Europe/Istanbul (+03:00)",
+            "items": items,
+        }
+        if is_dict_format
+        else items
+    )
+
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} added={added} backfilled={backfilled} total={len(items)} now_tr={NOW_STR}")
+
+
+if __name__ == "__main__":
+    main()
