@@ -1,362 +1,159 @@
 import hashlib
+import html
 import json
-import os
 import re
 import time
-import urllib.parse
-import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from html import unescape
+from pathlib import Path
+import feedparser
 
 try:
     from deep_translator import GoogleTranslator
-    HAS_DEEP_TRANSLATOR = True
+    translator = GoogleTranslator(source="auto", target="tr")
 except Exception:
-    HAS_DEEP_TRANSLATOR = False
+    translator = None
 
-TURKISH_PLAYERS = [
-    "Arda Güler", "Arda Guler",
-    "Kenan Yıldız", "Kenan Yildiz",
-    "Hakan Çalhanoğlu", "Hakan Calhanoglu",
-    "Ferdi Kadıoğlu", "Ferdi Kadioglu",
-    "Orkun Kökçü", "Orkun Kokcu",
-    "Kerem Aktürkoğlu", "Kerem Akturkoglu",
-    "Barış Alper Yılmaz", "Baris Alper",
-    "Yunus Akgün", "Yunus Akgun",
-    "Can Uzun",
-    "Zeki Çelik", "Zeki Celik",
-    "Ozan Kabak",
-    "Merih Demiral",
-    "Enes Ünal", "Enes Unal",
-    "Altay Bayındır", "Altay Bayindir",
-    "Berke Özer", "Berke Ozer",
-    "Eren Dinkçi", "Eren Dinkci",
-    "Emirhan İlkhan", "Emirhan Ilkhan",
-    "Ahmetcan Kaplan",
-    "Salih Özcan", "Salih Ozcan",
-    "İrfan Can Kahveci", "Cengiz Ünder", "Cengiz Under",
-    "Rıdvan Yılmaz", "Ridvan Yilmaz",
-    "Doğan Alemdar", "Semih Kılıçsoy",
-    "Kenan Karaman", "Yusuf Yazıcı", "İsmail Yüksek", "Abdülkerim Bardakcı",
+TR_TZ = timezone(timedelta(hours=3))
+NOW_TR = datetime.now(TR_TZ)
+NOW_STR = NOW_TR.strftime("%Y-%m-%d %H:%M")
+
+FEEDS = [
+    ("Football Italia", "Dünya Futbol Gündemi", "https://football-italia.net/feed/"),
+    ("BBC Sport", "Dünya Futbol Gündemi", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
+    ("Sky Sports", "Transfer Radarı", "https://www.skysports.com/rss/12040"),
+    ("Gazzetta", "Dünya Futbol Gündemi", "https://www.gazzetta.it/dynamic-feed/rss/section/Calcio.xml"),
+    ("Google News / Kenan", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Kenan+Yildiz+football&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News / Arda", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Arda+Guler+football&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News / Kulüpler", "Kulüplerimiz Avrupa'da", "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+transfer&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en"),
 ]
 
-TURKISH_CLUBS = [
-    "galatasaray", "fenerbahce", "fenerbahçe", "besiktas", "beşiktaş",
-    "trabzonspor", "basaksehir", "başakşehir", "samsunspor", "super lig", "süper lig",
-]
 
-PLAYER_QUERY_CORE = (
-    '("Arda Guler" OR "Arda Güler" OR "Kenan Yildiz" OR "Kenan Yıldız" '
-    'OR "Hakan Calhanoglu" OR "Ferdi Kadioglu" OR "Orkun Kokcu" '
-    'OR "Kerem Akturkoglu" OR "Can Uzun" OR "Zeki Celik" OR "Merih Demiral" '
-    'OR "Enes Unal" OR "Altay Bayindir" OR "Eren Dinkci" OR "Semih Kilicsoy")'
-)
-
-RSS_FEEDS = [
-    (
-        "Google News / Arda Güler",
-        "https://news.google.com/rss/search?q=(%22Arda+Guler%22+OR+%22Arda+G%C3%BCler%22)+when:2d&hl=en-US&gl=US&ceid=US:en",
-    ),
-    (
-        "Google News / Kenan Yıldız",
-        "https://news.google.com/rss/search?q=(%22Kenan+Yildiz%22+OR+%22Kenan+Y%C4%B1ld%C4%B1z%22)+when:2d&hl=en-US&gl=US&ceid=US:en",
-    ),
-    ("Google Alerts / Türkler", "https://www.google.com/alerts/feeds/11259917412564878129/9505686691127749670"),
-    (
-        "Google News / Türkler (EN)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=en-US&gl=US&ceid=US:en",
-    ),
-    (
-        "Google News / Türkler (ES)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=es&gl=ES&ceid=ES:es",
-    ),
-    (
-        "Google News / Türkler (IT)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=it&gl=IT&ceid=IT:it",
-    ),
-    (
-        "Google News / Türkler (DE)",
-        f"https://news.google.com/rss/search?q={urllib.parse.quote(PLAYER_QUERY_CORE)}+when:2d&hl=de&gl=DE&ceid=DE:de",
-    ),
-    ("Football Italia", "https://football-italia.net/feed/"),
-    (
-        "Google News / Kulüpler Avrupa",
-        "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+AND+(Champions+League+OR+Europa+League+OR+Conference+League+OR+UEFA+OR+transfer)+when:2d&hl=en-US&gl=US&ceid=US:en",
-    ),
-    (
-        "Google News / Almanya (Bundesliga)",
-        "https://news.google.com/rss/search?q=(Bundesliga+OR+Can+Uzun+OR+Salih+Ozcan+OR+Eren+Dinkci+OR+Kenan+Karaman)+fussball+when:2d&hl=de&gl=DE&ceid=DE:de",
-    ),
-    (
-        "Google News / Fransa (Ligue 1)",
-        "https://news.google.com/rss/search?q=(Ligue+1+OR+PSG+OR+OM+OR+Lyon+OR+transfert)+football+when:2d&hl=fr&gl=FR&ceid=FR:fr",
-    ),
-    (
-        "Google News / Portekiz",
-        "https://news.google.com/rss/search?q=(Liga+Portugal+OR+Benfica+OR+Porto+OR+Sporting+OR+transferencia)+futebol+when:2d&hl=pt-PT&gl=PT&ceid=PT:pt-150",
-    ),
-    (
-        "Google News / Arjantin",
-        "https://news.google.com/rss/search?q=(Liga+Profesional+OR+River+Plate+OR+Boca+Juniors+OR+mercado+de+pases)+futbol+when:2d&hl=es-419&gl=AR&ceid=AR:es-419",
-    ),
-    (
-        "Google News / Brezilya",
-        "https://news.google.com/rss/search?q=(Brasileirao+OR+Flamengo+OR+Palmeiras+OR+transferencia)+futebol+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-    ),
-    (
-        "Google News / Meksika",
-        "https://news.google.com/rss/search?q=(Liga+MX+OR+America+OR+Monterrey+OR+fichajes)+futbol+when:2d&hl=es-419&gl=MX&ceid=MX:es-419",
-    ),
-    ("MARCA / İspanya", "https://e00-marca.uecdn.es/rss/futbol.xml"),
-    ("RTVE / İspanya", "https://api2.rtve.es/rss/deportes_futbol.xml"),
-    ("La Gazzetta / İtalya", "https://www.gazzetta.it/dynamic-feed/rss/section/Calcio.xml"),
-    ("BBC Sport / İngiltere", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
-    ("Sky Sports / İngiltere", "https://www.skysports.com/rss/11095"),
-]
-
-DATA_PATH = "data/news.json"
-MAX_ITEMS = 100
-
-BLOCKED_DOMAINS = {
-    "tff.org", "footballparadise.com", "talkbasket.net",
-    "youtube.com", "youtu.be", "tiktok.com", "instagram.com", "x.com", "twitter.com",
-}
-
-BLOCKED_URL_PATTERNS = (
-    "/player/", "/players/", "/player-profile", "/oyuncu-detay", "/squad/",
-    "/stats/", "/statistics/", "/games/", "/quizzes/", "/quiz/", "who-am-i",
-    "/live/", "/live-scores", "/watch/", "/video/", "/highlights/", "/betting/", "/odds/",
-)
-
-BLOCKED_WORDS = {
-    "player profile", "market value", "date of birth", "preferred foot",
-    "contract expires", "appearances", "goals and assists", "career stats",
-    "canlı!", "canlı izle", "canlı yayın", "canlı anlatım", "canlı skor", "canlı maç",
-    "watch live", "live stream", "free stream", "how to watch",
-    "iddia", "iddaa", "bahis", "oran", "oranlar", "kupon", "betting", "odds", "casino",
-    "quiz", "testleri", "crossword", "fantasy",
-    "basketball", "basketbol", "nba", "euroleague", "tennis", "formula 1", "ufc", "boxing",
-    "kaza", "tahliye", "duruşma", "mahkeme", "deprem", "yangın", "seçim", "meclis",
-}
-
-FOOTBALL_SIGNALS = {
-    "football", "soccer", "futbol", "fussball", "calcio", "goal", "gol", "transfer",
-    "uefa", "fifa", "champions league", "europa league", "conference league",
-    "premier league", "la liga", "serie a", "bundesliga", "ligue 1", "süper lig",
-    "real madrid", "barcelona", "juventus", "inter", "arsenal", "liverpool", "manchester",
-    "milan", "bayern", "psg", "paris", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "maç",
-}
-
-FOREIGN_WORDS_RE = re.compile(
-    r"\b("
-    r"the|and|with|from|after|into|over|thrash|late|point|ahead|live|report|update|paper|talk|"
-    r"los|las|del|con|por|para|tras|ante|contra|unos|unas|"
-    r"dos|das|nos|nas|com|pelo|pela|será|sera|legislacao|legislação|"
-    r"der|die|das|und|für|fur|mit|von|nach|auf|erlöst|erloest|umjubelte|"
-    r"gli|degli|delle|nel|nella|"
-    r"les|des|du|au|aux|pour|avec|dans|apres|après"
-    r")\b",
-    re.IGNORECASE,
-)
-
-TURKISH_MARKERS_RE = re.compile(
-    r"\b("
-    r"ve|ile|için|bir|bu|da|de|olarak|sonra|önce|karşı|maç|maçı|gol|galibiyet|yenilgi|"
-    r"teknik|direktör|kulüp|haberinde|transfer|sözleşme|kadro|sezon|şampiyonlar|ligi|"
-    r"penaltı|asist|puan|kupa|açıkladı|duyurdu|iddia|hazırlık|milli|takım"
-    r")\b",
-    re.IGNORECASE,
-)
-
-_TRANSLATE_CACHE = {}
-_TRANSLATE_OK = 0
-_TRANSLATE_FAILS = 0
-_TRANSLATE_DISABLED = False
+def clean_text(val: str) -> str:
+    txt = html.unescape(val or "")
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    return re.sub(r"\s+", " ", txt).strip()
 
 
-def clean_html(text: str) -> str:
-    text = unescape(text or "")
-    text = re.sub(r"<[^>]+>", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def is_blocked_item(text: str, source: str = "", url: str = "") -> bool:
-    low = (text or "").lower()
-    low_url = (url or "").lower()
-    if any(dom in low_url for dom in BLOCKED_DOMAINS):
-        return True
-    if any(pat in low_url for pat in BLOCKED_URL_PATTERNS):
-        return True
-    if any(w in low for w in BLOCKED_WORDS):
-        return True
-    if re.search(r"\b(canlı|live)\b.*\b(takip|skor|izle|yayın|anlatım|tracker|stream)\b", low):
-        return True
-    if "Alerts" in source and not any(sig in low for sig in FOOTBALL_SIGNALS):
-        return True
-    return False
-
-
-def split_title_and_outlet(title: str) -> tuple[str, str]:
-    cleaned = clean_html(title)
-    m = re.match(r"^(.*?)\s+(?:[-–—]|\|)\s+([^–—|\-]{2,40})$", cleaned)
-    if m:
-        candidate = m.group(2).strip()
-        if "?" not in candidate and "!" not in candidate and len(candidate.split()) <= 4:
-            return m.group(1).strip(), candidate
-    m2 = re.match(r"^(.*?)\s+(LIGablatt|Marca|AS|Mundo Deportivo|Sky Sports|BBC Sport|Goal|ESPN)$", cleaned)
-    if m2:
-        return m2.group(1).strip(), m2.group(2).strip()
-    return cleaned, ""
-
-
-def polish_tr(text: str) -> str:
-    replacements = [
-        (r"\bManchester Utd\b", "Manchester United"),
-        (r"\bSpurs\b", "Tottenham"),
-        (r"\bLa Liga\b", "LaLiga"),
-        (r"\bChampions League\b", "Şampiyonlar Ligi"),
-        (r"\bEuropa League\b", "Avrupa Ligi"),
-        (r"\bConference League\b", "Konferans Ligi"),
-        (r"\bArda Guler\b", "Arda Güler"),
-        (r"\bKenan Yildiz\b", "Kenan Yıldız"),
-        (r"\bHakan Calhanoglu\b", "Hakan Çalhanoğlu"),
-        (r"\bFerdi Kadioglu\b", "Ferdi Kadıoğlu"),
-        (r"\bOrkun Kokcu\b", "Orkun Kökçü"),
-    ]
-    out = text
-    for pattern, repl in replacements:
-        out = re.sub(pattern, repl, out, flags=re.IGNORECASE)
-    return re.sub(r"\s+", " ", out).strip()
-
-
-def needs_translation(text: str) -> bool:
-    t = (text or "").strip()
-    if len(t) < 4:
-        return False
-    if FOREIGN_WORDS_RE.search(t):
-        return True
-    if re.search(r"[ãõçáéíóúàèìòùâêîôû]", t, flags=re.IGNORECASE) and not TURKISH_MARKERS_RE.search(t):
-        return True
-    if TURKISH_MARKERS_RE.search(t):
-        return False
-    if not re.search(r"[ğüşıöçĞÜŞİÖÇ]", t) and re.search(r"[a-zA-Z]{5,}", t):
-        return True
-    return False
-
-
-def _deep_google_tr(text: str) -> str:
-    if not HAS_DEEP_TRANSLATOR:
-        return ""
+def tr_translate(text: str) -> str:
+    text = clean_text(text)
+    if not text or not translator:
+        return text
     try:
-        out = (GoogleTranslator(source="auto", target="tr").translate(text[:700]) or "").strip()
-        if out and out.lower() != text.lower():
-            return out
+        out = translator.translate(text[:4500])
+        return clean_text(out) or text
     except Exception:
-        return ""
-    return ""
+        return text
 
 
-def translate_strict(text: str) -> str | None:
-    global _TRANSLATE_OK, _TRANSLATE_FAILS, _TRANSLATE_DISABLED
-    text = (text or "").strip()
-    if not text:
-        return ""
-    if text in _TRANSLATE_CACHE:
-        return _TRANSLATE_CACHE[text]
-    if not needs_translation(text):
-        res = polish_tr(text)
-        _TRANSLATE_CACHE[text] = res
-        return res
-    if _TRANSLATE_DISABLED:
-        return None
-
-    try:
-        out = _deep_google_tr(text)
-        if out:
-            time.sleep(0.2)
-            res = polish_tr(out)
-            _TRANSLATE_CACHE[text] = res
-            _TRANSLATE_OK += 1
-            return res
-    except Exception as exc:
-        if _TRANSLATE_FAILS < 3:
-            print(f"Translate error: {exc}")
-
-    _TRANSLATE_FAILS += 1
-    if _TRANSLATE_FAILS >= 8:
-        _TRANSLATE_DISABLED = True
-        print("Translate disabled for this run due to rate limit/errors.")
-    _TRANSLATE_CACHE[text] = None
-    return None
+def parse_pub_date(entry) -> str:
+    for key in ("published", "updated"):
+        raw = entry.get(key)
+        if raw:
+            try:
+                dt = parsedate_to_datetime(raw)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                pass
+    return NOW_STR
 
 
-def extract_rss_image(node: ET.Element, raw_html: str = "") -> str:
-    for el in node.iter():
-        tag = el.tag.lower()
-        if tag.endswith("thumbnail") or tag.endswith("content"):
-            url = (el.attrib.get("url") or "").strip()
-            if url.startswith("http") and (
-                "image" in el.attrib.get("type", "image")
-                or any(ext in url.lower() for ext in [".jpg", ".jpeg", ".png", ".webp"])
-            ):
-                return url
-        if tag.endswith("enclosure"):
-            url = (el.attrib.get("url") or "").strip()
-            if url.startswith("http") and "image" in el.attrib.get("type", ""):
-                return url
-    if raw_html:
-        m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw_html, flags=re.IGNORECASE)
-        if m:
-            return m.group(1).strip()
-    return ""
+def extract_image(entry) -> str:
+    for m in entry.get("media_content") or []:
+        if m.get("url"):
+            return m["url"]
+    for t in entry.get("media_thumbnail") or []:
+        if t.get("url"):
+            return t["url"]
+    for l in entry.get("links") or []:
+        if str(l.get("type", "")).startswith("image/") and l.get("href"):
+            return l["href"]
+    summary = entry.get("summary") or ""
+    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', summary)
+    return m.group(1) if m else ""
 
 
-def _normalize_ascii(s: str) -> str:
-    table = str.maketrans("ğüşıöçĞÜŞİÖÇ", "gusiocGUSIOC")
-    return (s or "").translate(table).lower()
+def main() -> None:
+    out_path = Path("data/news.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    existing_raw = []
+    is_dict_format = False
+    if out_path.exists():
+        try:
+            loaded = json.loads(out_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                is_dict_format = True
+                existing_raw = loaded.get("items") or []
+            elif isinstance(loaded, list):
+                existing_raw = loaded
+        except Exception:
+            existing_raw = []
+
+    by_url = {}
+    for item in existing_raw:
+        if isinstance(item, dict) and item.get("url"):
+            by_url[item["url"]] = item
+
+    added = 0
+    fetched_ok = 0
+
+    for outlet, category, url in FEEDS:
+        try:
+            parsed = feedparser.parse(url)
+            entries = parsed.entries or []
+            if entries:
+                fetched_ok += 1
+            for entry in entries[:6]:
+                link = (entry.get("link") or "").strip()
+                raw_title = clean_text(entry.get("title") or "")
+                if not link or not raw_title or link in by_url:
+                    continue
+                title_tr = tr_translate(raw_title)
+                summary_raw = clean_text(entry.get("summary") or "")
+                summary_tr = tr_translate(summary_raw[:260]) if summary_raw else title_tr
+                item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
+                by_url[link] = {
+                    "id": item_id,
+                    "title": title_tr,
+                    "outlet": outlet,
+                    "category": category,
+                    "source": outlet,
+                    "tone": "Nötr",
+                    "published_at": parse_pub_date(entry),
+                    "image": extract_image(entry),
+                    "bullets": [
+                        summary_tr,
+                        f"{category} başlığı altında gelişmeler izleniyor.",
+                    ],
+                    "context": f"{outlet} üzerinden derlenen dış basın özeti.",
+                    "url": link,
+                    "sources": [outlet],
+                }
+                added += 1
+                time.sleep(0.1)
+        except Exception as exc:
+            print(f"[WARN] {outlet}: {exc}")
+
+    items = list(by_url.values())
+    items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
+    items = items[:120]
+
+    if is_dict_format:
+        payload = {
+            "updated_at": NOW_STR,
+            "timezone": "Europe/Istanbul (+03:00)",
+            "items": items,
+        }
+    else:
+        payload = items
+
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} added={added} total={len(items)} now_tr={NOW_STR}")
 
 
-def classify_category(title: str, summary: str, source: str) -> str:
-    blob = _normalize_ascii(f"{title} {summary}")
-    if any(_normalize_ascii(p) in blob for p in TURKISH_PLAYERS):
-        return "Dış Basında Türkler"
-    if any(k in blob for k in ("galatasaray", "fenerbahce", "besiktas", "trabzonspor", "uefa", "avrupa")):
-        return "Kulüplerimiz Avrupa'da"
-    if "transfer" in blob:
-        return "Transfer Radarı"
-    return "Dünya Futbol Gündemi"
-
-
-def _norm_key_text(text: str) -> str:
-    t = re.sub(r"\s*[-–|]\s*[^-–|]{2,40}$", "", (text or "").strip()).lower()
-    t = re.sub(r"[^a-z0-9çğıöşü\s]", " ", t)
-    stop = {"ve", "ile", "icin", "için", "the", "a", "an", "of", "to", "in", "on", "de", "la", "el", "y", "por", "para", "haber", "özeti", "son", "dakika"}
-    toks = [w for w in t.split() if len(w) > 1 and w not in stop]
-    return " ".join(sorted(set(toks))[:8])
-
-
-def story_key(item: dict) -> str:
-    base = _norm_key_text(item.get("title", ""))
-    return hashlib.md5((base or item.get("url", "")).encode("utf-8")).hexdigest()[:12]
-
-
-def is_valid_tr_text(text: str) -> bool:
-    t = (text or "").strip()
-    if len(t) < 8:
-        return False
-    low = t.lower()
-    foreign_words = re.findall(
-        r"\b(the|and|for|with|from|after|el|la|los|las|del|por|para|con|il|lo|gli|che|per|una|transfer|fc|united|city|vs|live|goal|news)\b",
-        low,
-    )
-    if len(foreign_words) >= 2:
-        return False
-    has_tr_char = bool(re.search(r"[çğıöşüÇĞİÖŞÜ]", t))
-    tr_hints = (
-        " transfer", " gol", " maç", " lig", " takım", " teknik", " direktör",
-        " sarı", " kırmızı", " kart", " resmi", " açıklandı", " iddiası",
-        " gündem", " son dakika", " kadro", " milli", " fenerbahçe",
-        " galatasaray", " beşiktaş", " trabzonspor",
-    )
+if __name__ == "__main__":
+    main()
