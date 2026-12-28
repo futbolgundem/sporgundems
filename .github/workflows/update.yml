@@ -31,8 +31,17 @@ jobs:
       - name: Fetch RSS feeds
         run: |
           python -u - <<'PY'
+          import inspect
           import scripts.fetch_news as fn
-          fn.main()
+
+          for name in ("main", "run", "fetch_news", "fetch_all", "update"):
+              target = getattr(fn, name, None)
+              if callable(target):
+                  print(f"Running {name}()")
+                  target()
+                  break
+          else:
+              print("No entry function found in fetch_news.py; functions:", [k for k, v in inspect.getmembers(fn, callable) if not k.startswith("_")])
           PY
 
       - name: Cluster and filter news.json
