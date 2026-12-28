@@ -25,152 +25,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install translator
+      - name: Install dependencies
         run: pip install -q deep-translator feedparser
 
       - name: Fetch and update news.json
+        run: python -u scripts/fetch_news.py
+
+      - name: Commit and push updated news.json
         run: |
-          python -u - <<'PY'
-          import hashlib
-          import html
-          import json
-          import re
-          import time
-          from datetime import datetime, timedelta, timezone
-          from email.utils import parsedate_to_datetime
-          from pathlib import Path
-          import feedparser
-
-          try:
-              from deep_translator import GoogleTranslator
-              translator = GoogleTranslator(source="auto", target="tr")
-          except Exception:
-              translator = None
-
-          TR_TZ = timezone(timedelta(hours=3))
-          NOW_TR = datetime.now(TR_TZ)
-          NOW_STR = NOW_TR.strftime("%Y-%m-%d %H:%M")
-
-          FEEDS = [
-              ("Football Italia", "Dünya Futbol Gündemi", "https://football-italia.net/feed/"),
-              ("BBC Sport", "Dünya Futbol Gündemi", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
-              ("Sky Sports", "Transfer Radarı", "https://www.skysports.com/rss/12040"),
-              ("Gazzetta", "Dünya Futbol Gündemi", "https://www.gazzetta.it/dynamic-feed/rss/section/Calcio.xml"),
-              ("Google News / Kenan", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Kenan+Yildiz+football&hl=en-US&gl=US&ceid=US:en"),
-              ("Google News / Arda", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Arda+Guler+football&hl=en-US&gl=US&ceid=US:en"),
-              ("Google News / Kulüpler", "Kulüplerimiz Avrupa'da", "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+transfer&hl=en-US&gl=US&ceid=US:en"),
-              ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en"),
-          ]
-
-          def clean_text(val: str) -> str:
-              txt = html.unescape(val or "")
-              txt = re.sub(r"<[^>]+>", " ", txt)
-              return re.sub(r"\s+", " ", txt).strip()
-
-          def tr_translate(text: str) -> str:
-              text = clean_text(text)
-              if not text or not translator:
-                  return text
-              try:
-                  out = translator.translate(text[:4500])
-                  return clean_text(out) or text
-              except Exception:
-                  return text
-
-          def parse_pub_date(entry) -> str:
-              for key in ("published", "updated"):
-                  raw = entry.get(key)
-                  if raw:
-                      try:
-                          dt = parsedate_to_datetime(raw)
-                          if dt.tzinfo is None:
-                              dt = dt.replace(tzinfo=timezone.utc)
-                          return dt.astimezone(TR_TZ).strftime("%Y-%m-%d %H:%M")
-                      except Exception:
-                          pass
-              return NOW_STR
-
-          def extract_image(entry) -> str:
-              for m in entry.get("media_content") or []:
-                  if m.get("url"):
-                      return m["url"]
-              for t in entry.get("media_thumbnail") or []:
-                  if t.get("url"):
-                      return t["url"]
-              for l in entry.get("links") or []:
-                  if str(l.get("type", "")).startswith("image/") and l.get("href"):
-                      return l["href"]
-              summary = entry.get("summary") or ""
-              m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', summary)
-              return m.group(1) if m else ""
-
-          out_path = Path("data/news.json")
-          out_path.parent.mkdir(parents=True, exist_ok=True)
-
-          existing_raw = []
-          is_dict_format = False
-          if out_path.exists():
-              try:
-                  loaded = json.loads(out_path.read_text(encoding="utf-8"))
-                  if isinstance(loaded, dict):
-                      is_dict_format = True
-                      existing_raw = loaded.get("items") or []
-                  elif isinstance(loaded, list):
-                      existing_raw = loaded
-              except Exception:
-                  existing_raw = []
-
-          by_url = {}
-          for item in existing_raw:
-              if isinstance(item, dict) and item.get("url"):
-                  by_url[item["url"]] = item
-
-          added = 0
-          fetched_ok = 0
-
-          for outlet, category, url in FEEDS:
-              try:
-                  parsed = feedparser.parse(url)
-                  entries = parsed.entries or []
-                  if entries:
-                      fetched_ok += 1
-                  for entry in entries[:6]:
-                      link = (entry.get("link") or "").strip()
-                      raw_title = clean_text(entry.get("title") or "")
-                      if not link or not raw_title:
-                          continue
-                      if link in by_url:
-                          continue
-                      title_tr = tr_translate(raw_title)
-                      summary_raw = clean_text(entry.get("summary") or "")
-                      summary_tr = tr_translate(summary_raw[:260]) if summary_raw else title_tr
-                      item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
-                      by_url[link] = {
-                          "id": item_id,
-                          "title": title_tr,
-                          "outlet": outlet,
-                          "category": category,
-                          "source": outlet,
-                          "tone": "Nötr",
-                          "published_at": parse_pub_date(entry),
-                          "image": extract_image(entry),
-                          "bullets": [
-                              summary_tr,
-                              f"{category} başlığı altında gelişmeler izleniyor.",
-                          ],
-                          "context": f"{outlet} üzerinden derlenen dış basın özeti.",
-                          "url": link,
-                          "sources": [outlet],
-                      }
-                      added += 1
-                      time.sleep(0.1)
-              except Exception as exc:
-                  print(f"[WARN] {outlet}: {exc}")
-
-          items = list(by_url.values())
-          items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
-          items = items[:120]
-
-          if is_dict_format:
-              payload = {
-                  "updated_at":
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git diff --staged --quiet && echo "NO_CHANGES" && exit 0
+          git commit -m "chore: update news.json $(TZ=Europe/Istanbul date +'%Y-%m-%d %H:%M')"
+          git push
