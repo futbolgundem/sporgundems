@@ -3,6 +3,8 @@ import html
 import json
 import re
 import time
+import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -10,9 +12,9 @@ import feedparser
 
 try:
     from deep_translator import GoogleTranslator
-    translator = GoogleTranslator(source="auto", target="tr")
+    _gt = GoogleTranslator(source="auto", target="tr")
 except Exception:
-    translator = None
+    _gt = None
 
 TR_TZ = timezone(timedelta(hours=3))
 NOW_TR = datetime.now(TR_TZ)
@@ -29,6 +31,8 @@ FEEDS = [
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en"),
 ]
 
+_CACHE = {}
+
 
 def clean_text(val: str) -> str:
     txt = html.unescape(val or "")
@@ -36,15 +40,59 @@ def clean_text(val: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def looks_turkish(text: str) -> bool:
+    if not text:
+        return True
+    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+        return True
+    words = set(re.findall(r"[a-zA-Z]+", text.lower()))
+    tr_markers = {"ve", "ile", "icin", "icin", "icin", "sonra", "transfer", "mac", "karsi", "yeni", "rapor", "iddia", "resmi"}
+    return len(words & tr_markers) >= 2
+
+
+def _mymemory_tr(text: str) -> str:
+    q = urllib.parse.quote(text[:450])
+    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        data = json.loads(r.read().decode("utf-8", errors="ignore"))
+    out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
+    if out and "MYMEMORY WARNING" not in out.upper():
+        return clean_text(out)
+    return ""
+
+
 def tr_translate(text: str) -> str:
     text = clean_text(text)
-    if not text or not translator:
+    if not text:
         return text
-    try:
-        out = translator.translate(text[:4500])
-        return clean_text(out) or text
-    except Exception:
-        return text
+    if text in _CACHE:
+        return _CACHE[text]
+
+    translated = ""
+    if _gt is not None:
+        for attempt in range(3):
+            try:
+                res = _gt.translate(text[:4000])
+                res = clean_text(res)
+                if res and res.lower() != text.lower():
+                    translated = res
+                    break
+            except Exception:
+                time.sleep(0.8 * (attempt + 1))
+
+    if not translated:
+        try:
+            res = _mymemory_tr(text)
+            if res:
+                translated = res
+        except Exception:
+            pass
+
+    final = translated or text
+    _CACHE[text] = final
+    time.sleep(0.2)
+    return final
 
 
 def parse_pub_date(entry) -> str:
@@ -94,66 +142,13 @@ def main() -> None:
             existing_raw = []
 
     by_url = {}
+    backfilled = 0
     for item in existing_raw:
-        if isinstance(item, dict) and item.get("url"):
-            by_url[item["url"]] = item
-
-    added = 0
-    fetched_ok = 0
-
-    for outlet, category, url in FEEDS:
-        try:
-            parsed = feedparser.parse(url)
-            entries = parsed.entries or []
-            if entries:
-                fetched_ok += 1
-            for entry in entries[:6]:
-                link = (entry.get("link") or "").strip()
-                raw_title = clean_text(entry.get("title") or "")
-                if not link or not raw_title or link in by_url:
-                    continue
-                title_tr = tr_translate(raw_title)
-                summary_raw = clean_text(entry.get("summary") or "")
-                summary_tr = tr_translate(summary_raw[:260]) if summary_raw else title_tr
-                item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
-                by_url[link] = {
-                    "id": item_id,
-                    "title": title_tr,
-                    "outlet": outlet,
-                    "category": category,
-                    "source": outlet,
-                    "tone": "Nötr",
-                    "published_at": parse_pub_date(entry),
-                    "image": extract_image(entry),
-                    "bullets": [
-                        summary_tr,
-                        f"{category} başlığı altında gelişmeler izleniyor.",
-                    ],
-                    "context": f"{outlet} üzerinden derlenen dış basın özeti.",
-                    "url": link,
-                    "sources": [outlet],
-                }
-                added += 1
-                time.sleep(0.1)
-        except Exception as exc:
-            print(f"[WARN] {outlet}: {exc}")
-
-    items = list(by_url.values())
-    items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
-    items = items[:120]
-
-    if is_dict_format:
-        payload = {
-            "updated_at": NOW_STR,
-            "timezone": "Europe/Istanbul (+03:00)",
-            "items": items,
-        }
-    else:
-        payload = items
-
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} added={added} total={len(items)} now_tr={NOW_STR}")
-
-
-if __name__ == "__main__":
-    main()
+        if not isinstance(item, dict) or not item.get("url"):
+            continue
+        title = item.get("title") or ""
+        if not looks_turkish(title):
+            new_title = tr_translate(title)
+            if new_title != title:
+                item["title"] = new_title
+                bullets =
