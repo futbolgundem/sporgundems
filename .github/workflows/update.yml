@@ -29,7 +29,11 @@ jobs:
         run: pip install -q deep-translator
 
       - name: Fetch RSS feeds
-        run: python -u scripts/fetch_news.py
+        run: |
+          python -u - <<'PY'
+          import scripts.fetch_news as fn
+          fn.main()
+          PY
 
       - name: Cluster and filter news.json
         run: |
@@ -66,6 +70,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/news.json
-          git diff --staged --quiet && exit 0
+          git diff --staged --quiet && echo "NO_DIFF" && exit 0
           git commit -m "chore: update news.json $(TZ=Europe/Istanbul date +'%Y-%m-%d %H:%M')"
           git push
