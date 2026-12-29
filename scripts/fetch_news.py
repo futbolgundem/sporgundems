@@ -32,6 +32,7 @@ FEEDS = [
 ]
 
 _CACHE = {}
+_OG_CACHE = {}
 _GT_FAILS = 0
 _MM_FAILS = 0
 
@@ -57,9 +58,7 @@ def clean_text(val: str) -> str:
 def looks_turkish(text: str) -> bool:
     if not text:
         return True
-    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
-        return True
-    return False
+    return bool(re.search(r"[ğüşıöçĞÜŞİÖÇ]", text))
 
 
 def tr_translate(text: str, src_lang: str = "en") -> str:
@@ -121,6 +120,10 @@ def parse_pub_date(entry) -> str:
 
 
 def extract_image(entry) -> str:
+    for enc in entry.get("enclosures") or []:
+        href = enc.get("href") or enc.get("url") or ""
+        if href and ("image" in str(enc.get("type", "")).lower() or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", href, re.I)):
+            return href
     for m in entry.get("media_content") or []:
         if m.get("url"):
             return m["url"]
@@ -128,11 +131,53 @@ def extract_image(entry) -> str:
         if t.get("url"):
             return t["url"]
     for l in entry.get("links") or []:
-        if str(l.get("type", "")).startswith("image/") and l.get("href"):
-            return l["href"]
-    summary = entry.get("summary") or ""
-    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', summary)
-    return m.group(1) if m else ""
+        href = l.get("href") or ""
+        if href and (str(l.get("type", "")).startswith("image/") or l.get("rel") == "enclosure"):
+            return href
+    for field in ("summary", "description"):
+        html_val = entry.get(field) or ""
+        m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', html_val, re.I)
+        if m:
+            return html.unescape(m.group(1))
+    return ""
+
+
+def fetch_og_image(url: str) -> str:
+    if not url or not url.startswith(("http://", "https://")):
+        return ""
+    if url in _OG_CACHE:
+        return _OG_CACHE[url]
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Accept": "text/html,application/xhtml+xml",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=3) as r:
+            final_url = r.geturl() or url
+            body = r.read(120_000).decode("utf-8", errors="ignore")
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+        ]
+        for pat in patterns:
+            m = re.search(pat, body, re.I)
+            if m:
+                img = html.unescape(m.group(1)).strip()
+                if img.startswith("//"):
+                    img = "https:" + img
+                elif img.startswith("/"):
+                    img = urllib.parse.urljoin(final_url, img)
+                if img.startswith(("http://", "https://")):
+                    _OG_CACHE[url] = img
+                    return img
+    except Exception:
+        pass
+    _OG_CACHE[url] = ""
+    return ""
 
 
 def main() -> None:
@@ -152,7 +197,6 @@ def main() -> None:
         except Exception:
             existing_raw = []
 
-    # Önce en yeni kayıtları sırala ki çeviri kotası üst kartlara harcansın
     existing_sorted = sorted(
         [x for x in existing_raw if isinstance(x, dict) and x.get("url")],
         key=lambda x: str(x.get("published_at") or ""),
@@ -162,6 +206,8 @@ def main() -> None:
     by_url = {}
     purged = 0
     retranslated = 0
+    images_filled = 0
+
     for item in existing_sorted:
         title = clean_text(item.get("title") or "")
         bullets = [clean_text(str(b)) for b in (item.get("bullets") or [])]
@@ -182,6 +228,12 @@ def main() -> None:
                     item["bullets"] = bullets
                 retranslated += 1
 
+        if not (item.get("image") or "").strip() and images_filled < 25:
+            og = fetch_og_image(item["url"])
+            if og:
+                item["image"] = og
+                images_filled += 1
+
         by_url[item["url"]] = item
 
     added = 0
@@ -198,6 +250,11 @@ def main() -> None:
                 raw_title = clean_text(entry.get("title") or "")
                 if not link or not raw_title or is_error_text(raw_title) or link in by_url:
                     continue
+                image = extract_image(entry)
+                if not image and images_filled < 25:
+                    image = fetch_og_image(link)
+                    if image:
+                        images_filled += 1
                 title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_raw = clean_text(entry.get("summary") or "")
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
@@ -210,7 +267,7 @@ def main() -> None:
                     "source": outlet,
                     "tone": "Nötr",
                     "published_at": parse_pub_date(entry),
-                    "image": extract_image(entry),
+                    "image": image,
                     "bullets": [
                         summary_tr,
                         f"{category} başlığı altında gelişmeler izleniyor.",
@@ -240,8 +297,8 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
-        f"retranslated={retranslated} added={added} total={len(items)} "
-        f"gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
+        f"retranslated={retranslated} images_filled={images_filled} added={added} "
+        f"total={len(items)} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
 
 
