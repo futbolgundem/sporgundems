@@ -2,7 +2,6 @@ import hashlib
 import html
 import json
 import re
-import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -21,18 +20,30 @@ NOW_TR = datetime.now(TR_TZ)
 NOW_STR = NOW_TR.strftime("%Y-%m-%d %H:%M")
 
 FEEDS = [
-    ("Football Italia", "Dünya Futbol Gündemi", "https://football-italia.net/feed/"),
-    ("BBC Sport", "Dünya Futbol Gündemi", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
-    ("Sky Sports", "Transfer Radarı", "https://www.skysports.com/rss/12040"),
-    ("Gazzetta", "Dünya Futbol Gündemi", "https://www.gazzetta.it/dynamic-feed/rss/section/Calcio.xml"),
-    ("Google News / Kenan", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Kenan+Yildiz+football&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News / Arda", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Arda+Guler+football&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News / Kulüpler", "Kulüplerimiz Avrupa'da", "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+transfer&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en"),
+    ("Football Italia", "Dünya Futbol Gündemi", "https://football-italia.net/feed/", "en"),
+    ("BBC Sport", "Dünya Futbol Gündemi", "https://feeds.bbci.co.uk/sport/football/rss.xml", "en"),
+    ("Sky Sports", "Transfer Radarı", "https://www.skysports.com/rss/12040", "en"),
+    ("Gazzetta", "Dünya Futbol Gündemi", "https://www.gazzetta.it/dynamic-feed/rss/section/Calcio.xml", "it"),
+    ("Google News / Kenan", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Kenan+Yildiz+football&hl=en-US&gl=US&ceid=US:en", "en"),
+    ("Google News / Arda", "Dış Basında Türkler", "https://news.google.com/rss/search?q=Arda+Guler+football&hl=en-US&gl=US&ceid=US:en", "en"),
+    ("Google News / Kulüpler", "Kulüplerimiz Avrupa'da", "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+transfer&hl=en-US&gl=US&ceid=US:en", "en"),
+    ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
 
 _CACHE = {}
-_FAIL_STREAK = 0
+_MM_DISABLED = False
+
+BAD_MARKERS = (
+    "INVALID SOURCE LANGUAGE",
+    "MYMEMORY WARNING",
+    "LANGPAIR=",
+    "RFC3066",
+)
+
+
+def is_error_text(val: str) -> bool:
+    u = (val or "").upper()
+    return any(m in u for m in BAD_MARKERS)
 
 
 def clean_text(val: str) -> str:
@@ -41,50 +52,43 @@ def clean_text(val: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
-def looks_turkish(text: str) -> bool:
-    if not text:
-        return True
-    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
-        return True
-    words = set(re.findall(r"[a-zA-Z]+", text.lower()))
-    markers = {"ve", "ile", "icin", "sonra", "transfer", "mac", "karsi", "yeni", "rapor", "iddia", "resmi"}
-    return len(words & markers) >= 2
-
-
-def tr_translate(text: str) -> str:
-    global _FAIL_STREAK
+def tr_translate(text: str, src_lang: str = "en") -> str:
+    global _MM_DISABLED
     text = clean_text(text)
-    if not text or _FAIL_STREAK >= 3:
-        return text
-    if text in _CACHE:
-        return _CACHE[text]
+    if not text or is_error_text(text):
+        return ""
+    key = f"{src_lang}:{text}"
+    if key in _CACHE:
+        return _CACHE[key]
 
     translated = ""
     if _gt is not None:
         try:
             res = clean_text(_gt.translate(text[:3000]))
-            if res and res.lower() != text.lower():
+            if res and not is_error_text(res):
                 translated = res
-                _FAIL_STREAK = 0
         except Exception:
-            _FAIL_STREAK += 1
+            pass
 
-    if not translated and _FAIL_STREAK < 3:
+    if not translated and not _MM_DISABLED:
         try:
+            pair = f"{src_lang if src_lang in ('en', 'it') else 'en'}|tr"
             q = urllib.parse.quote(text[:400])
-            url = f"https://api.mymemory.translated.net/get?q={q}&langpair=auto|tr"
+            url = f"https://api.mymemory.translated.net/get?q={q}&langpair={pair}"
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=4) as r:
                 data = json.loads(r.read().decode("utf-8", errors="ignore"))
-            out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
-            if out and "MYMEMORY WARNING" not in out.upper():
-                translated = clean_text(out)
-                _FAIL_STREAK = 0
+            out = clean_text(((data.get("responseData") or {}).get("translatedText") or ""))
+            if is_error_text(out):
+                _MM_DISABLED = True
+                out = ""
+            if out:
+                translated = out
         except Exception:
-            _FAIL_STREAK += 1
+            pass
 
     final = translated or text
-    _CACHE[text] = final
+    _CACHE[key] = final
     return final
 
 
@@ -135,27 +139,21 @@ def main() -> None:
             existing_raw = []
 
     by_url = {}
-    backfilled = 0
+    purged = 0
     for item in existing_raw:
         if not isinstance(item, dict) or not item.get("url"):
             continue
-        if backfilled < 10 and _FAIL_STREAK < 3:
-            title = item.get("title") or ""
-            if not looks_turkish(title):
-                new_title = tr_translate(title)
-                if new_title != title:
-                    item["title"] = new_title
-                    bullets = list(item.get("bullets") or [])
-                    if bullets:
-                        bullets[0] = tr_translate(bullets[0])
-                        item["bullets"] = bullets
-                    backfilled += 1
+        title = item.get("title") or ""
+        bullets = item.get("bullets") or []
+        if is_error_text(title) or any(is_error_text(str(b)) for b in bullets):
+            purged += 1
+            continue
         by_url[item["url"]] = item
 
     added = 0
     fetched_ok = 0
 
-    for outlet, category, url in FEEDS:
+    for outlet, category, url, src_lang in FEEDS:
         try:
             parsed = feedparser.parse(url)
             entries = parsed.entries or []
@@ -164,11 +162,11 @@ def main() -> None:
             for entry in entries[:4]:
                 link = (entry.get("link") or "").strip()
                 raw_title = clean_text(entry.get("title") or "")
-                if not link or not raw_title or link in by_url:
+                if not link or not raw_title or is_error_text(raw_title) or link in by_url:
                     continue
-                title_tr = tr_translate(raw_title)
+                title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_raw = clean_text(entry.get("summary") or "")
-                summary_tr = tr_translate(summary_raw[:220]) if summary_raw else title_tr
+                summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
                 by_url[link] = {
                     "id": item_id,
@@ -206,7 +204,7 @@ def main() -> None:
     )
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} added={added} backfilled={backfilled} total={len(items)} now_tr={NOW_STR} fail_streak={_FAIL_STREAK}")
+    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} added={added} total={len(items)} now_tr={NOW_STR}")
 
 
 if __name__ == "__main__":
