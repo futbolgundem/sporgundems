@@ -1,7 +1,463 @@
 [
   {
+    "id": "1d16ed59af559ea9",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:35",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/14/6b1f99eaab0f5.r_d.667-439-0.jpeg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/calcio/fantanews/strumenti-fantacalcio/indisponibili/29-12-2026/rabiot-infortunio-come-procede-il-recupero-del-centrocampista-del-milan.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "74a43af1e341d3f9",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:34",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/10/29/6ae3412bd0268.r_d.1250-852-0.jpeg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/calcio/fantanews/consigli-fantacalcio/difensori-consigliati/29-12-2026/di-lorenzo-buongiorno-fantacalcio-le-condizioni-dei-giocatori-del-napoli.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "45669bbf545242a5",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:30",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/10/25/6ade3a3e3ae50.r_d.1741-940-0.jpeg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/calcio/fantanews/consigli-fantacalcio/attaccanti-consigliati/29-12-2026/attaccanti-fantacalcio-2026-27-divisione-fasce-17-giornata.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "a6367960d5afb2f3",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:29",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/19/6b26f7c855d66.r_d.1898-401-1760.jpeg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/calcio/fantanews/consigli-fantacalcio/centrocampisti-consigliati/29-12-2026/centrocampisti-fantacalcio-2026-27-la-divisione-in-fasce-nella-17-giornata.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "6718e621279b3060",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Kulüpler",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:25",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5tMWpqeTAtZVFvTGptcHF0Q2puY0EyNmdWLThHVzJIR1Q4QnNiNV85UExnQzh1ekVzd1Y0c3RlbTVxNEFGVFh4eDl0aHVDbFhQcWJHM01jVktMOGpCcGRtNmE5U3dBUFVnS1RvSlVaQ3RmOHZVUVE?oc=5",
+    "sources": [
+      "Google News / Kulüpler"
+    ]
+  },
+  {
+    "id": "47e30cd06922d623",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:23",
+    "image": "https://e0.365dm.com/26/08/1920x1080/skysports-everton-club-blog_7326698.jpg?20260820165259",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/live-blog/12040/13279303/everton-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "6a4235074aa01a09",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:23",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeURKNGRrNUZvQjVVcjJfbnU4eFJ1X2tOMVpCMWV0ZU1JRXNzWVBvZ0p2UXRKX0dSWHBCZlg4ampZYkRpemJnZmZxdk1WOGpyTkZvY0N2dkVNWU9PRi1Mdk5teTJ3SkJnb05adUlaakFSRGFYSXRSbVZfa21NaERLeVU5ZzY2N3JxQTRBSTF0R211NVV4NG5yb3pYUjlWdHFrUzVnZXpxOEtUX1HSAbABQVVfeXFMTnZiUml3a0Foa2g4TGhucWQzTng1bUxkZ054Q3kxb3lURWQzc3B5cmpiNjdzcnNkSkVrRkMwZWlRY29VcjhvakpycnNocWtzZklTTUpoclNCb0lBTkUxdklrX1B4NE5GaFdvdWpMbWp1VUxGb3pFVVF1eEpBeVFGYUVHakc3VEx6TFJyam9fRFpqZ3ppU1BwcU9IbFBSQkNyQ3gxbmNvMVpzeVE2TDlIR1k?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "b5d16eed4e014be4",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:12",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/report-donnarumma-says-yes-to-inter/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "bba96ffb63afbb04",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:11",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3eb7/live/db854f30-035f-11f2-a3f2-9da47e927ae1.jpg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "fd5e5e1c9ee92bd1",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 12:46",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/two-serie-a-clubs-interested-in-mastantuono/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "0748399edf054b71",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 12:36",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9sRDZGZXBzdEd5ZXVPYjRPdEREV3VUcGJ0NzNPTEtnZ0RIbnFubE0xMDhuQUtGTG9Sa1AzSmtQcWRBcHJrdkNnS01BY3dQVE5xa3NsS3BDWUpQSzNJcGVqelU4RkRwRTJGMG11emVKZ3ZzZjZpdWJDbV9TYXd2ajDSAYQBQVVfeXFMUFowaFpMaXh4UVFUQ1BFQUlpX2lwbVl6LVFPVmdvQ0pmeEY1cm5ITnFBSnRMWmJqQjB5a2N6OF9XQ0t2dE1tV0l3YVRjUXRDdjZzT1Bnc25hVzJBeFZVOHhJODNQTTNkYUNhV2pkRm9hYXJRdEtwdDY5akhsU21EVnZBRGJR?oc=5",
+    "sources": [
+      "Google News / Kenan"
+    ]
+  },
+  {
+    "id": "2a987282b01e504e",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 12:18",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/mixed-reports-juventus-await-yildiz-offer-psg/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "9d048872ee6ea2c2",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 12:10",
+    "image": "https://e0.365dm.com/26/08/1920x1080/skysports-bournemouth-club_7326690.jpg?20260820165020",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/live-blog/12040/13279286/bournemouth-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "88de48fb6042562d",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 12:00",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPVUpVRlhHQ2pLSHRXdkx1aThULXZTY2FFM1ExVHREYjBfc3l0dERtRmlWcmowdk1paEFZakdReUozd1dSRko1WktnYlU0b2lyMFVqTGNfTEJodGk0Q0J1UzREQlFFUHZFODRUOVNqMFN1WDdsdk9zZWlqa1NGa1pQQ2dLRkRMbDBrZXNSdS1EYVBWSm5mRllNSVJYSkl6bDRqYjY5T2pMZUphcVdDVWl2MUJpMGFLVWpidWY2X2lVLXR2NG9sX1FWaGsxT0NqdC15MTRMVEFqRkYyalRPRnpUR1kxanExbmZTYkE?oc=5",
+    "sources": [
+      "Google News / Transfer"
+    ]
+  },
+  {
+    "id": "09fb37500a195817",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 11:42",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/todays-papers-psg-want-yildiz-donnarumma-to-inter-milan-call-united/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "dcefd2d94faeda73",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 11:21",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/093a/live/08a23be0-02b6-11f2-8f7a-674c63c71558.jpg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cq9vvm2yjp9yo?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "7e418d02e45b9ed7",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 10:40",
+    "image": "https://e0.365dm.com/26/12/1920x1080/skysports-harry-brook_7443548.jpg?20261229100934",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/cricket/live-blog/12040/13628240/south-africa-vs-england-second-test-day-four-live-latest-cricket-score-updates-video-and-analysis-as-joe-roots-side-play-at-centurion",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "517b2cd0bd288ec3",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 09:53",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7565/live/354d9440-02cb-11f2-abcf-c1c05d62fe1b.jpg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "aaef041d2c6f83e7",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 09:07",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbi1VSnh0T0VuUEpUZVRjcjVhaW1GTXhGTlZLZkY0RkJqMGN2RHUydzBWUUoxOW5PQUh1Z3dmZURMd1haX1llVDlOeF9UT3BCRFZWSVlyRDhxem56eHpIOFA3NHJUUkFTck1pcFdVNC1EdVpsOENrakJRVkNGOThDdU1UTDZhYkFqRndEZjdfX0htcTlvOEtUMng3MmhWMVlDaU9qRDlqSnRTZkVIOExYcGdR?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "97abdd2e8a59e22a",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 01:38",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbUR3bmoycGxCdUduS1A2NklSakFNamFRNzhXdl9rbXdGTHZMdEFuN3NXUGJLcUhIRGRBN00tVlc1RHowbEh4a0hpU1RWbmtWRFlCSlJWMGpQR2FDdGJ5YnR3QzRERmtUSGJIckFpRDdaejNGTXBuY3VkSHRKNEd5WmJvNVBtVUlKU2NleUlrc2F3N2NnSEtmSENHa2ZiTFRsaVVJcURlU0xCVms?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "5f4e119fb92c6fb6",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 22:50",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbUpQbUhtVlBiUWQ4M3Fyc3lrYjRlUjl6S2djWS10NmVybXJMZUs5aW5iMVNLbjFQSzFBUVg3OVE5WDFNUTRrUjlhRXFhbU1ReVRtYXhyR0stTVJhNTJBVGhMcEpoQ2FDRTVnVlZ1Z0V5bzBCeDdpTHJsSTItMF83cm13VkFQeUh4S1VOYkhycThzVFczeVY4c3RDTTNCYlBqWnR2Yjk4c2xYZG5GWmh5WXFRaGZLWEtoQnNQb0lrcy1fUDlwb0w0MXNrQ3U4V3NYbXRySU94WjJmdw?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "9f22c09be948eb1c",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 22:25",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5338/live/0ee6d650-02fc-11f2-996e-cb8d17a9da07.jpg",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "1d8c2058e78684bf",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 20:45",
+    "image": "https://e2.365dm.com/26/08/1920x1080/skysports-nottingham-forest_7331923.jpg?20260826154014",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/live-blog/12040/13279316/nottingham-forest-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "274df06fd0d7d3ce",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 19:29",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOamQ0TVZ1aVYzaDBwSXZjTXVVbTN1a0tVd3R6eEE4d2V3UDFmLXduVmFiWG43dkxXcmpzd21ENTZveFBOS0NZbVAzWTJYYWdpRUgyTy1RaFI1Qk1wSnZnaGhRMXRwbGJEOVZMY181eGtMLTYxSllTdnAwRVN4Nmt0ctIBhgFBVV95cUxQeVE1c2dWbWJRQ3FoV3o0OXBKS3Ftd29JajFwNll3a1A1TmlUVndOSWY5MUQ1aXVTYU9sQkFET1UxNjUwU19lZHhpczk0dFNjOWFXYU8wWVRySjZBaGotVTgzQUpPRllkRGR2WVlpcFRUNlphTDJ1dTY4U2R1T2xqUGdqTHhwQQ?oc=5",
+    "sources": [
+      "Google News / Kenan"
+    ]
+  },
+  {
     "id": "99840165e45336da",
-    "title": "Kenan Yildiz given €120m price tag amid PSG and Arsenal interest",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -9,7 +465,7 @@
     "published_at": "2026-12-28 19:22",
     "image": "",
     "bullets": [
-      "The Juventus asking price for Kenan Yildiz would be closer to €120m than €100m, according...",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -20,7 +476,7 @@
   },
   {
     "id": "f1e27287235a9296",
-    "title": "Sutton's predictions v superstar DJ Paul Oakenfold",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -28,7 +484,7 @@
     "published_at": "2026-12-28 19:21",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9367/live/5dfd51a0-02b7-11f2-b462-6bbda1ac84cb.png",
     "bullets": [
-      "BBC Sport football expert Chris Sutton takes on superstar DJ Paul Oakenfold, plus the BBC readers and AI, with his predictions for the midweek Premier League fixtures.",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -39,7 +495,7 @@
   },
   {
     "id": "5af43b9c96a88bbd",
-    "title": "Mastantuono, che intrigo! Dopo lo strappo di Firenze, il Napoli si fa avanti e il Como ci pensa. I retroscena",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -47,7 +503,7 @@
     "published_at": "2026-12-28 19:19",
     "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/28/6b328bc10b1cb.r_d.1500-850-1760.jpeg",
     "bullets": [
-      "Il fantasista potrebbe lasciare Firenze ma non la Serie A: sarà decisiva anche la volontà del Real",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -58,7 +514,7 @@
   },
   {
     "id": "732c15d173009f2a",
-    "title": "Serie B, le pagelle: Avellino 10, lassù non per caso. Pisa 4,5: contro il flop, Comolli s'inventa Stankovic",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -66,7 +522,7 @@
     "published_at": "2026-12-28 19:03",
     "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/uploads/2026/12/28/6b3287875f54e.jpeg",
     "bullets": [
-      "Il Palermo di Inzaghi chiude in vetta il girone d'andata. Super Avellino, bene Verona e Carrarese. Tutti i voti e l'analisi della 19ª giornata di Serie B.",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -77,7 +533,7 @@
   },
   {
     "id": "44b7073117034f6a",
-    "title": "Fishery Lane takes them all the way in the Welsh Grand National!",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -85,7 +541,7 @@
     "published_at": "2026-12-28 18:58",
     "image": "https://e2.365dm.com/26/12/1920x1080/skysports-fishery-lane-dan-skelton_7443203.jpg?20261228160924",
     "bullets": [
-      "Fishery Lane crowns a Dan Skelton four-timer at Chepstow with a hard-fought success in the Welsh Grand National",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -96,7 +552,7 @@
   },
   {
     "id": "ede73d81a414deb9",
-    "title": "Report David Neres receives €12m Palmeiras offer, while Inter want Anguissa",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -104,7 +560,7 @@
     "published_at": "2026-12-28 18:53",
     "image": "",
     "bullets": [
-      "David Neres is reportedly the subject of a €12m offer from Palmeiras, while Andre Frank...",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -115,7 +571,7 @@
   },
   {
     "id": "33ca11ae19f40119",
-    "title": "Izzo senza freni sui social: \"Inzaghi latrina, Palermo scarso come il suo allenatore\"",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -123,7 +579,7 @@
     "published_at": "2026-12-28 18:46",
     "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/uploads/2026/12/28/6b3275f97ba48.jpeg",
     "bullets": [
-      "Il capitano dell'Avellino dà vita a una nuova battaglia verbale su Instagram con i supporters rosanero dopo quella dell'andata e quella del campionato precedente",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -134,7 +590,7 @@
   },
   {
     "id": "831dd6c65e6c5715",
-    "title": "Sunderland great Kerr dies aged 79",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -142,7 +598,7 @@
     "published_at": "2026-12-28 18:41",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/db4e/live/b5194b10-02d5-11f2-abcf-c1c05d62fe1b.jpg",
     "bullets": [
-      "Former Sunderland captain Bobby Kerr dies at the age of 79.",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -153,7 +609,7 @@
   },
   {
     "id": "9793a6c17c06f1a7",
-    "title": "Bedingham's monster knock spurs South Africa to big lead over England",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -161,7 +617,7 @@
     "published_at": "2026-12-28 18:40",
     "image": "https://e0.365dm.com/26/12/1920x1080/skysports-david-bedingham-south-africa-test-cricket_7442925.jpg?20261228093526",
     "bullets": [
-      "David Bedingham's epic 182 pushed South Africa into the driving seat at stumps on day three of the second Test, as they took a 385-run lead on what was a frustrating day for England's bowlers.",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -172,7 +628,7 @@
   },
   {
     "id": "064034921e3a4f40",
-    "title": "Final Demand roared home to be crowned Savills king",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -180,7 +636,7 @@
     "published_at": "2026-12-28 18:37",
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-final-demand-savills-chase_7443182.jpg?20261228154801",
     "bullets": [
-      "Final Demand confirmed his John Durkan success was no fluke when again seeing off his top-class stablemates to land the Savills Chase at Leopardstown.",
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -244,6 +700,25 @@
     "url": "https://football-italia.net/report-luis-henrique-targeted-paris-fc-roma/",
     "sources": [
       "Football Italia"
+    ]
+  },
+  {
+    "id": "c813d20a33641fb4",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Kulüpler",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 18:08",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZXNtQUZ6dnpkbXRZWGRGWUR6WVdWblA1V0FORFZnTE9sYWNNNFJrR1pfeXY1cEc0Um9Cc3V2R21EV3E0Q1kxdS1KWmpISEVvZFUzcnNpcmFRa2NCRkZDaldvdjJQWkdQR2JabEk2a1Z5bGNsRE9WeWlIMmstaEdDRWlCaVU1eXFtSWRSbkhvRWdYanhGczkwUGxaNTdkQUdJUTAtM1dXT0lJWXU0ekY4MXZUaGhGc2Q3b0c1a2F0VGJVVkdvQXlFZlBEWQ?oc=5",
+    "sources": [
+      "Google News / Kulüpler"
     ]
   },
   {
@@ -681,6 +1156,25 @@
     "url": "https://www.skysports.com/watch/video/13627975/highlights-littler-wins-battle-of-the-showboaters-beats-scott-williams-4-2",
     "sources": [
       "Sky Sports"
+    ]
+  },
+  {
+    "id": "fbce37b174648d9f",
+    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-27 23:48",
+    "image": "",
+    "bullets": [
+      "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGeHlLRjJHZ1JmbzRpa1Y2M1E2UkYxcnFPQ0Y1bmZHaFhxTG1VTnlXZG5MWFVfcFRvMmFDdkJSSG9WblZ2ZFVBTURMajFXd3d1MjdmZ0dWWFE3ZnNiZ0VHZlNUTy1HNWJq?oc=5",
+    "sources": [
+      "Google News / Kenan"
     ]
   },
   {
@@ -1770,365 +2264,6 @@
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUGFnTG9TcG03V3N6d0FWTEpWN0JRN1owLTFJLTR0U2ZYSXBkQ0xQeURWV1U4VzFac3RPdGs0dmlEY0hMSUdBZHI2VkdjR0syVmhrelQtb1VRRWJzb3YyMTF3b3hONlY3T3RkRVA4cF85ekJWc3BPMXFtWUhLUHV2b0UyR1FMcmJkNHN4RnlKemtlYzc4YnM4VktfaFlMckl3RDU4ZzJQT2xLbHVTM3ppQjluUVQ?oc=5",
     "sources": [
       "MadeInFoot"
-    ]
-  },
-  {
-    "id": "33cb75dac57f9db2",
-    "title": "Fenerbahçe, Asensio'yu gönderiyor! Yerine milli yıldız - Spor Haberleri",
-    "outlet": "Hürriyet",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 08:23",
-    "image": "https://image.hurimg.com/i/hurriyet/90/0x0/6b309ff1640bbb504c810a97.jpg",
-    "bullets": [
-      "Fenerbahçe'nin Asensio ile aynı bölgede görev yapan Can Uzun 'u bir süredir yakından takip ettiği biliniyor. Genç futbolcunun transferi için İspanyol ...",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Hürriyet üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://www.hurriyet.com.tr/sporarena/fenerbahce-asensioyu-gonderiyor-yerine-milli-yildiz-43428374&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw2Ly9wF__wV7-P_vZic_t_U",
-    "sources": [
-      "Hürriyet"
-    ]
-  },
-  {
-    "id": "3cb312c924c38643",
-    "title": "Kenan Yıldız PSG'nin radarında: Juventus'a 70 milyon sterlinlik teklif hazır",
-    "outlet": "Tu Futbolero",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Kenan Yıldız",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 08:17",
-    "image": "",
-    "bullets": [
-      "Kenan Yıldız PSG'nin radarında: Juventus Tu Futbolero için 70 milyon sterlinlik teklif hazır",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Tu Futbolero üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVFU4MDhHUE41dVNVY3JHRm9MMnRVQk56Wkg3U3RxNDZBQVo2WHpTU2lYdmZpTmlaZU9ZYjdIMTJ2SlNKSVByYmxXQnlrY1ZnRnFZWm81U3NDZkJZRWZaTUFkTEZLdmJNX3oteWxLdDl5eU50RHp3bElhNzlKWkdWRTJHWjVGQmNnVURvbTdwZDI4UU81UldXUTFQVzVqSXdh?oc=5",
-    "sources": [
-      "Tu Futbolero"
-    ]
-  },
-  {
-    "id": "c8192793d8cc7568",
-    "title": "Merih Demiral 'a Fenerbahçe teklifi soruldu: Bana çok kızarlar",
-    "outlet": "Son Dakika",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 08:08",
-    "image": "https://foto.sondakika.com/crop/1210x0/haber/2026/12/26/merih-demirala-fenerbahce-teklifi-soruldu-bana_b5165d830f_sd.jpg",
-    "bullets": [
-      "Suudi Arabistan ekibi Al-Ahli'de forma giyen milli futbolcu Merih Demiral , Fenerbahçe'ye kiralık transfer olma ihtimaline ilişkin soruyu yanıtladı ...",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Son Dakika üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://www.sondakika.com/spor/haber-merih-demirala-fenerbahce-teklifi-soruldu-bana-20564107/&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw2_aWcXiE7TCxPJ3z87h8iN",
-    "sources": [
-      "Son Dakika"
-    ]
-  },
-  {
-    "id": "d91a8c4eff8093e5",
-    "title": "Fenerbahçe harekete geçti: Gündemde Can Uzun var",
-    "outlet": "Güven Gazetesi",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 08:05",
-    "image": "https://guvengazetesi.com.tr/wp-content/uploads/2026/12/fenerbahce-harekete-gecti-gundemde-can-uzun-var.avif",
-    "bullets": [
-      "Frankfurt'un milli oyuncu Can Uzun 'un bonservisinde indirime gitmesinin ardından Fenerbahçe harekete geçti. Fenerbahçe'de ara transfer çalışmaları ...",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Güven Gazetesi üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://guvengazetesi.com.tr/fenerbahce-harekete-gecti-gundemde-can-uzun-var/1003042/&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw0eNOh6Rn4Kda7km36_GCGf",
-    "sources": [
-      "Güven Gazetesi"
-    ]
-  },
-  {
-    "id": "a61509fd5d076a46",
-    "title": "\"Bu görev konusunda tutkuluyuz\": Eddy Rosier, hafta içi öğretmen, hafta sonu Ligue 2'de hakem",
-    "outlet": "Le Progrès",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Fransa (Ligue 1)",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 08:05",
-    "image": "",
-    "bullets": [
-      "\"Bu görev konusunda tutkuluyuz\": Eddy Rosier, hafta içi öğretmen, hafta sonu Ligue 2 hakemi Le Progrès"
-    ],
-    "context": "Le Progrès üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWkFCRy13Vjg1dElkbmg4cVRLRmtQOFl6ZUh0amhrQ21GOVhPNWF5UHlqTlNIMEZwQ2F5S3d3Tm14bVUxeHJjWnprZGZfcFpfNFQ4OXVNaGQzMVNIRm5UOVRiUjVVNFZTUzRCYk10a3Jkb2JVdzNjTjI0RzdQbkdzc0I4MTZyWVBTRkdlTXR6ZUdGaTI1UXRiSE1oZnE1YmFhNEE?oc=5",
-    "sources": [
-      "Le Progrès"
-    ]
-  },
-  {
-    "id": "38ec974339329dbe",
-    "title": "Süper Lig ekibinde Fenerbahçe gecesi istifası",
-    "outlet": "Odatv",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 07:32",
-    "image": "",
-    "bullets": [
-      "Merih Demiral 'dan Fenerbahçe yanıtı Merih Demiral 'dan Fenerbahçe yanıtıSpor.",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Odatv üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://www.odatv.com/spor/super-lig-ekibinde-fenerbahce-gecesi-istifasi-120176966&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw28EHy7oXvUadgvfnrYYVMG",
-    "sources": [
-      "Odatv"
-    ]
-  },
-  {
-    "id": "49145c284a5aa073",
-    "title": "Atlas'ın Guadalajara'ya ulaşan üçüncü takviyesi ne olacak?",
-    "outlet": "TUDN",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Meksika",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 07:29",
-    "image": "",
-    "bullets": [
-      "Atlas TUDN'nin Guadalajara'ya gelen üçüncü takviyesi ne olacak?"
-    ],
-    "context": "TUDN üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdjR5dHdmNk9nck50YWNCTVhVNXZSeTFSTmRpZlpPMUFtRktSd0EzTl9sWC1BR1ZKQTZJbGg0R0Z5Y2RsSzZNRWNETUxSaE1yUUNhYklzSUNaN3dqSlBCTUtidUtNUGdwSXRKY0ptNFV4aXA2YlhjNlUyRXY1WDN3ZldnMFBfTVpYMEkzakp4MGluZlN1MERLb2x6X2tUbjJtTXdIWGhvc3E?oc=5",
-    "sources": [
-      "TUDN"
-    ]
-  },
-  {
-    "id": "7e335c663a5ac4ad",
-    "title": "Fenerbahçe'den Can Uzun bombası! Frankfurt fiyatı 25 milyon Euro düşürdü",
-    "outlet": "CNN Türk",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 07:28",
-    "image": "",
-    "bullets": [
-      "Fenerbahçe, yeni sezon öncesinde 10 numara pozisyonu için transfer çalışmalarını sürdürürken daha önce gündemine aldığı milli futbolcu Can Uzun 'u ...",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "CNN Türk üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://www.cnnturk.com/spor/futbol/fenerbahceden-can-uzun-bombasi-frankfurt-fiyati-25-milyon-euro-dusurdu-3513904&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw0JGJ4ZzzpWBTEn7jY2EKjq",
-    "sources": [
-      "CNN Türk"
-    ]
-  },
-  {
-    "id": "7716eb89aee384d5",
-    "title": "Fenerbahçe'de Can Uzun hareketliliği",
-    "outlet": "T24",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 06:32",
-    "image": "",
-    "bullets": [
-      "Bu sezon Alman ekibiyle 14 maçta görev alan milli futbolcu, 4 gol ve 8 asistlik katkı sağladı. Can Uzun ve Emre Belözoğlu. 26 Aralık 2026 18:12.",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "T24 üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://t24.com.tr/spor/fenerbahcede-can-uzun-hareketliligi,1366279&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw14txmIfTjCudvhzEgR8uPi",
-    "sources": [
-      "T24"
-    ]
-  },
-  {
-    "id": "ec0fd01e82f95c0b",
-    "title": "Transfer news LIVE: Vinicius Jr to Arsenal twist; Man Utd double deal - London Evening Standard",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 22:43",
-    "image": "",
-    "bullets": [
-      "Transfer news LIVE: Vinicius Jr to Arsenal twist; Man Utd double deal London Evening Standard",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOa0hPLVJWM05uVENPYzl1VWpJdmVDRUpkME5rUHFkZ2JfWVFtQWhrazFkRGV1V0tZY1dtYmc3MjkzVW9SVW00M1BEcHZBZjZXVUJOclNwZ28tYnRFODJSTlB4NFNUOHA2aS1mRnR3QWkwUXhDNFQ0QWt0OUIyVjFqOWxrcU5lZnNYWmxNcUhPYS1meGFhZHBYR1BDOEc2NEJITU1NTXJaUUNaaWgwbWpYMDJJdjZ3RnRrUGFBemYtdDZjNGFHSlJLTXZ3RQ?oc=5",
-    "sources": [
-      "Google News / Transfer"
-    ]
-  },
-  {
-    "id": "bf8e602b955e095b",
-    "title": "Arda Guler News: Assists Sunday - RotoWire",
-    "outlet": "Google News / Arda",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Arda",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 21:30",
-    "image": "",
-    "bullets": [
-      "Arda Guler News: Assists Sunday RotoWire",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQaGRVYmE5Z1JiYlZ3M00ydmozaGxZNlk5MWhXTUJfV2VmbGVHS043NkRsNWdFeC1XLTF6LVc5VWdrY2h5YklDY0J6VzFjd2J1U3JyVHdkNzBvNFdxbWFzV3otcno5T01Ud25vdGJZNXBhYjZkeHl4blFfSHlhMzRhbXBuSFJ4Zw?oc=5",
-    "sources": [
-      "Google News / Arda"
-    ]
-  },
-  {
-    "id": "5b083ce3960af3c7",
-    "title": "Pochettino wants Man Utd players to ignore transfer rumours - BBC",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 18:56",
-    "image": "",
-    "bullets": [
-      "Pochettino wants Man Utd players to ignore transfer rumours BBC",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBMMzZuazNOdWlmMTVfSlJDSFNZa3AtWGNCUWFUMWJrcG5Gd0otOG0zUGNXVUdhREpiM2pqV3JLdGFtamlYaElfNFB6X1ZxMnpaZVVQQ25mLUhudmNrbDZtSjRIMFBrX3lv?oc=5",
-    "sources": [
-      "Google News / Transfer"
-    ]
-  },
-  {
-    "id": "c453d17cc529bd87",
-    "title": "Trent Alexander-Arnold is set to reject a Premier League return to fight for Real Madrid place - Paper Talk - Sky Sports",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-26 11:00",
-    "image": "",
-    "bullets": [
-      "Trent Alexander-Arnold is set to reject a Premier League return to fight for Real Madrid place - Paper Talk Sky Sports",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPd2VpaGJvMWRGMFcySWtoeWpFQ3YwMGZGbW84cGs4MVFlNWVjMHljMjZQcVk5R0ktUzZzX3N3b1FnZndRa1FIckE4RGt0dGM3UGZ5eHJoUmhkVndWRDB0V21abk9paDlpTzgtOThfeGVDRjJSZXY4X1JoblRiR1ROdmd4SDUtblJSU01ZZ0ZZUmtYS3cwczU3eklaWk1IVTJtRF9idGRobnpFczhUcmFpbjNhM2p4YmRHRFROc3k5YTVMYmhCV0pzVWV5T1ZrNWlTQVFId3ZXOC1Ra0tKWklEaE1xeUZka2l4bFY4TF9xNloxYUNEVFpBYmo5dVRtZw?oc=5",
-    "sources": [
-      "Google News / Transfer"
-    ]
-  },
-  {
-    "id": "f197d2a4bcf3431e",
-    "title": "Man Utd want to reunite Mauricio Pochettino and Folarin Balogun, with Crystal Palace star Jean-Philippe Mateta 'very open' to joining - Paper Talk - Sky Sports",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-25 11:00",
-    "image": "",
-    "bullets": [
-      "Man Utd want to reunite Mauricio Pochettino and Folarin Balogun, with Crystal Palace star Jean-Philippe Mateta 'very open' to joining - Paper Talk Sky Sports",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPbFpLc1ZyOEZqZGJsQjF4RjdqaUF6UUl5b2w5Zkh5SHdtVERjRFpib3dsY1NLNHdLajh5UHVacEgwcjhqWUctbnM1N0FvZ2lMc2VzQkNmT0pKSDRnS25mYkROU1EzaWZXM0dmZU5jc2VFZGZINVdvbkNjazlBWVk1cXFRVGRNSFpVSGFpeUJVZXZiLUc2NVoyRzBTMkN6WXJPb0JXN0xtZXBFZzdMMXF0S3pkTzFsbUkwakVjSmlxXzBLTVBGSFBpOVlQdEtoRDgtbk1ZanRXR0lEUDV4RmNsNVQ2R0xjUmI1MXJwYnRhSkI0ZVREX3JteHJhdVczaU54S2VLTXZSQnhZM01oRlpuTFFPcEZxb3BBVVJkeUV0TEgwb2NkX3JOVktETXNCdw?oc=5",
-    "sources": [
-      "Google News / Transfer"
-    ]
-  },
-  {
-    "id": "7cb8a53bb260402b",
-    "title": "Tottenham sends Richarlison to Turkish club Trabzonspor on a transfer - Newsday",
-    "outlet": "Google News / Kulüpler",
-    "category": "Kulüplerimiz Avrupa'da",
-    "source": "Google News / Kulüpler",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 17:42",
-    "image": "",
-    "bullets": [
-      "Tottenham sends Richarlison to Turkish club Trabzonspor on a transfer Newsday",
-      "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMmZQejRHX1VKNEh1aHczRjJrd1hHbGd3RUR3ZXVKXzNmRklRSVdSb1ZocWJhLVVYMXp2WFVNVkYtSTNodll1clVMajdfOVkwdG1FLVlRMlJTdnMtS3Y3VzhPSGlscy1Fa3o1Ty16amZsYkNzLVJhQVVuRk1QSFpraEdsS1N1Q1lsVjJoQUhBMUc?oc=5",
-    "sources": [
-      "Google News / Kulüpler"
-    ]
-  },
-  {
-    "id": "813bfe404c4395cf",
-    "title": "Tottenham confirm Richarlison’s Trabzonspor €12m transfer: How will his Spurs spell be remembered? - The Athletic - The New York Times",
-    "outlet": "Google News / Kulüpler",
-    "category": "Kulüplerimiz Avrupa'da",
-    "source": "Google News / Kulüpler",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 15:13",
-    "image": "",
-    "bullets": [
-      "Tottenham confirm Richarlison’s Trabzonspor €12m transfer: How will his Spurs spell be remembered? - The Athletic The New York Times",
-      "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOW1fUUlMT3VyUlBOZnRLZkp5bFl3ck1OM3RYSDJRN0syM1REX2lwN2xhaFVYanYzR0F3UFRmR2c2U2xHZTJmZVJham5ISXVxSzd3LUlabFlBNWxmMlpqLUgweDJvTlZydUNWb0xqUi1PVGc5VmtYWk95VTNRd0l0dTJmbkhMUkM5Tmdlei1TWHJ3bW10SFhzYTJ6LVlFdElycmc?oc=5",
-    "sources": [
-      "Google News / Kulüpler"
-    ]
-  },
-  {
-    "id": "6302575739e46f72",
-    "title": "Richarlison set for Trabzonspor transfer after Tottenham agree deal - ESPN",
-    "outlet": "Google News / Kulüpler",
-    "category": "Kulüplerimiz Avrupa'da",
-    "source": "Google News / Kulüpler",
-    "tone": "Nötr",
-    "published_at": "2026-12-24 15:00",
-    "image": "",
-    "bullets": [
-      "Richarlison set for Trabzonspor transfer after Tottenham agree deal ESPN",
-      "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNS28ybGd2TzVMNW5GOFVGNXUwYWFpTk9XRjNtaGJuZlVlTGFBOUl2LThVS0Q5OG9ZWmw1WVI1dFExbUdoZkQ2SFh2R3E5UjExOFFvSTRVTk9oRVRwcE5YcE1vek1XS25RaDYwRk5hUzlrRE9kVzJHSlNNZHpmX0pLV3BleFJ5Q1JW?oc=5",
-    "sources": [
-      "Google News / Kulüpler"
-    ]
-  },
-  {
-    "id": "aa859b1a04575183",
-    "title": "Premier League transfer news: What every club plans to do in 2027 January window - Sky Sports",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-23 01:44",
-    "image": "",
-    "bullets": [
-      "Premier League transfer news: What every club plans to do in 2027 January window Sky Sports",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVWhhR0t2clZPbmRRZGs2SzNiSzl1V1FkcTE2NkE2Z0ZxaVVpRGFhQ1pYbGNFZkxheTBGYVgtS2JVTm1VRXAwa2RrZ25SNnlLOVBIUUZ3QmdFZTVZbzRMcGZsVEItd2VEczhZNzFiWkZiOWlRN0lLLTdFaU1ySkg5cDJKNXdtUGF3c1JCNmhSY0JUVHhKT3BVZVhpTnkwU2E5T1pGdF9pR0hkU2V2OGRBZEFMLWVuVkZpTXFqb3R5eGFtTEM2VEY4?oc=5",
-    "sources": [
-      "Google News / Transfer"
-    ]
-  },
-  {
-    "id": "b56f76b07a75ea76",
-    "title": "Man Utd set to revive interest in Fulham defender Antonee Robinson in January transfer window - Paper Talk - Sky Sports",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-22 02:32",
-    "image": "",
-    "bullets": [
-      "Man Utd set to revive interest in Fulham defender Antonee Robinson in January transfer window - Paper Talk Sky Sports",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNWE4xMjZUODFYdGtHdkJMb0puaEZLODNXbHE2RWFWVERpLXUtcGh0MVNUNGYzN0hMZ20tYkZsNlVUbER2RDRFY2lXT09uOXEwOUZZcUF5d0pQMENyWHBZUUdrZXJUZVkwSm1WTS10RFF0OHpqLUZIajRVMXpIU09Eb2t4ZWxfckVoWFdwWEtkWDZPUHVPeElnMEVqTDU2RW1fQ3FSZTUyeDYwOXBvVmdhTUFvek9YTUhmZ0R1WnpZYy1sYjdqb09lRjAyd0VVeHNaM3FFdkxZU3ROcGlvdUgyMlVVVHdEdjVwYmsyZ3lFcmRtSy1tVFVNZS1pNV8?oc=5",
-    "sources": [
-      "Google News / Transfer"
     ]
   }
 ]
