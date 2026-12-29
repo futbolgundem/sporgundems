@@ -1,5 +1,43 @@
 [
   {
+    "id": "c80f58c2e85c19f9",
+    "title": "Menajeri, Milan'ın \"ciddi\" teklifine rağmen Real Madrid'in Endrick'i satma konusundaki isteksizliğini doğruladı",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 15:19",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/Endrick-hmm.jpg",
+    "bullets": [
+      "Endrick'in menajeri, Real Madrid'in Ocak ayı transfer döneminde oyuncuyu satmak istemediğini doğruladı...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/agent-confirms-madrid-reluctance-sell-endrick/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "a009c8e6d32660fe",
+    "title": "Chelsea'den son haberler: Joao Pedro ciddi bir diz sakatlığından kurtuldu",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 15:19",
+    "image": "https://e2.365dm.com/26/10/1920x1080/skysports-chelsea-transfer_7378358.jpg?20261016150829",
+    "bullets": [
+      "Chelsea'den son haberler: Joao Pedro ciddi bir diz sakatlığından kurtuldu",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
     "id": "df9dafaf07e792d0",
     "title": "Dünya Dart Şampiyonası CANLI! Bunting - Barney karşılaşması öğleden sonraki oturumun başlığı",
     "outlet": "Sky Sports",
@@ -64,7 +102,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 14:52",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/08/juventus-fc-v-palermo-fc-pre-sea-4.jpg",
     "bullets": [
       "Kenan Yıldız, salı günü Juventus'taki geleceğiyle ilgili soruları yanıtlamama kararı aldı.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -121,7 +159,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 14:11",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2025/08/Piero-Ausilio-Inter.jpg",
     "bullets": [
       "Salı günkü haberlerde Tottenham'ın Inter'in eski sportif direktörü ile bir anlaşma yaptığı iddia ediliyor...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -159,7 +197,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 13:53",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/aston-villa-v-bg-pathum-united-p.jpg",
     "bullets": [
       "İtalya'dan gelen haberlere göre Roma, kanat oyuncusu için Ocak ayında olası bir transferle ilgileniyor...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -330,7 +368,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 13:12",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/manchester-city-v-hull-city-prem-1.jpg",
     "bullets": [
       "Salı günkü haberlerde Gianluigi Donnarumma'nın Inter'e katılma fikrine \"evet\" dediği iddia ediliyor...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -368,7 +406,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 12:46",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/09/venezia-fc-v-acf-fiorentina-seri-12.jpg",
     "bullets": [
       "Salı günkü haberlerde, en az iki Serie A kulübünün...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -406,7 +444,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 12:18",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/05/juventus-fc-v-acf-fiorentina-serie-a-3.jpg",
     "bullets": [
       "Salı günkü haberlerde Juventus'un Paris Saint-Germain'den resmî bir teklif almayı beklediği iddia ediliyor...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -444,7 +482,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-29 11:42",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/la-gazzetta-dello-sport-0318100r.webp",
     "bullets": [
       "La Gazzetta dello Sport Milan Moreira'ya Övgüler Yağdırıyor Özel Haber \"Şampiyonluk için top sürme. Ben varım...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -653,7 +691,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-28 18:32",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/manchester-united-v-manchester-city-premier-league-2026-27.jpg",
     "bullets": [
       "Manchester United, Patrick Dorgu için Juventus'u ve Joshua Zirkzee için Como'yu reddederek hayal kırıklığına uğratıyor...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -691,7 +729,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-28 18:13",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/02/Luis-Henrique-celebrate.jpg",
     "bullets": [
       "Footmercato, Inter'in kanat oyuncusu Luis Henrique'in Paris FC tarafından Fransa'ya dönüşü için hedeflendiğini...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -729,7 +767,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-28 17:53",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/10/argentina-v-burkina-faso-interna.jpg",
     "bullets": [
       "Sky Sport Italia, Napoli'nin Real Madrid'den Franco Mastantuono'yu...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -767,7 +805,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-28 17:31",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/manchester-city-v-hull-city-prem-1.jpg",
     "bullets": [
       "Sportitalia yorumcusu Alfredo Pedullà'ya göre, Inter Noel'den önce Gianluigi Donnarumma'nın menajeriyle görüştü ve...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1223,7 +1261,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-27 14:49",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/11/Haaland-Donnarumma.jpg",
     "bullets": [
       "Fabrizio Romano, Gianluigi Donnarumma'nın Serie'ye dönmeyi düşünme ihtimalinin giderek arttığını bildirdi.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1299,7 +1337,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-27 14:26",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/04/Simone-Inzaghi.jpg",
     "bullets": [
       "Simone Inzaghi'nin eşi Gaia Lucariello, Al-Hilal teknik direktörünün \"Suudi Arabistan'a döneceğini\" söyledi.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1843,7 +1881,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-27 11:49",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/newcastle-united-v-manchester-city-premier-league-2026-27-1.jpg",
     "bullets": [
       "Manchester City teknik direktörü Enzo Maresca, Gianluigi Donnarumma'nın bir hata daha yaptıktan sonra 'dinlenmeye' ihtiyacı olabileceğini itiraf etti...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1937,7 +1975,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-27 11:31",
-    "image": "",
+    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/Screenshot-2026-12-27-092853.jpg",
     "bullets": [
       "La Gazzetta dello Sport Inter, Gigio'nun cazibesi Donnarumma rahat değil: Nerazzurri ve...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -2226,44 +2264,6 @@
     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcFMxZDRVQXhDNkQ2VXVhV0hqcFF5LWtsMVJQNDlJVjFPTE84MzJMbXEzRW4xUEFYSUxKamFWZmhUMm1ieFQ0OEhnc1cxeTA2b1daTGNWdUhYdm9vWFUtTlNDcHQySmZFYkg3YXU2endlb2R1UlBEY252LVB6WUdqU3pIUWptTi1YYUM0Z3dkSFNHbGZDRlB2YUZ6WXpha3BLNEwyVGp5MUZmeDNra3cxT0drcTlxYmU0TzZqOVNvclJyTEE?oc=5",
     "sources": [
       "A Bola"
-    ]
-  },
-  {
-    "id": "26b767ec79751854",
-    "title": "Werder Bremen: Eren Dinkci'nin kanser hastası arkadaşından müjdeli haber",
-    "outlet": "BILD.de",
-    "category": "Dış Basında Türkler",
-    "source": "Google Alerts / Türkler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 09:32",
-    "image": "",
-    "bullets": [
-      "Werder Bremenli futbolcu Eren Dinkci'nin sevgilisi Cinja, lösemiyle mücadele ediyor. Artık sadece çiftin değil, birkaç iyi haber var...",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BILD.de üzerinden derlenen dış basın özeti.",
-    "url": "https://www.google.com/url?rct=j&sa=t&url=https://www.bild.de/sport/fussball/werder-bremen-gute-nachrichten-von-krebskranker-freundin-von-eren-dinkci-6b2fa1b45a25007e0a36bd92&ct=ga&cd=CAIyHDI4ZGNlN2M3MmQwMjhkOWQ6Y29tOnRyOlVTOkw&usg=AOvVaw3NxubB-EmsMbP4TA_iAInP",
-    "sources": [
-      "BILD.de"
-    ]
-  },
-  {
-    "id": "de3151890a7e969e",
-    "title": "Inter İlkay Gündoğan'ı istiyor ama Juventus yarışta",
-    "outlet": "Tu Futbolero",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Kulüpler",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 09:27",
-    "image": "",
-    "bullets": [
-      "Inter İlkay Gündoğan'ı istiyor ama Juventus yarışta Tu Futbolero",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Tu Futbolero üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLWhwY3ZzSk9qcDlzRG9jR0I0cW5PaFhEUEk1T2I2b3B5YkNxT2poeXNjRW9xWU1rbGt4RG5jOVV6M0psS3djZ3paVkZFQThibXlaM2NKYXhhSFFGeUx3TWd5ZjJSLXVBM0ZrZnRTWFVpdm9YWjY5bGlXdzlMVkFYaThfSDZPb2JXSlI0cXNOcXk2QTJNZTM3NW5NRFViZw?oc=5",
-    "sources": [
-      "Tu Futbolero"
     ]
   }
 ]
