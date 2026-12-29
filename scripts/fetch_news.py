@@ -32,16 +32,31 @@ FEEDS = [
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
 
-# Repoda bu dosyalar varsa birebir çalışır; yoksa aşağıda SVG data URI fallback kullanılır.
-REPO_FALLBACKS = {
-    "Dış Basında Türkler": "assets/og-turkler.jpg",
-    "Kulüplerimiz Avrupa'da": "assets/og-avrupa.jpg",
-    "Transfer Radarı": "assets/og-transfer.jpg",
-    "Dünya Futbol Gündemi": "assets/og-dunya.jpg",
-}
+ENTITY_WIKI_MAP = [
+    (r"\barda\s+g[uü]ler\b", "Arda Güler"),
+    (r"\bkenan\s+y[iı]ld[iı]z\b", "Kenan Yıldız"),
+    (r"\bhakan\s+[cç]alhano[gğ]lu\b", "Hakan Çalhanoğlu"),
+    (r"\borkun\s+k[oö]k[cç][uü]\b", "Orkun Kökçü"),
+    (r"\bkerem\s+akt[uü]rko[gğ]lu\b", "Kerem Aktürkoğlu"),
+    (r"\bferdi\s+kad[iı]o[gğ]lu\b", "Ferdi Kadıoğlu"),
+    (r"\bcristiano\s+ronaldo\b", "Cristiano Ronaldo"),
+    (r"\blionel\s+messi\b", "Lionel Messi"),
+    (r"\bkylian\s+mbapp[eé]\b", "Kylian Mbappé"),
+    (r"\breal\s+madrid\b", "Real Madrid CF"),
+    (r"\bbarcelona\b", "FC Barcelona"),
+    (r"\bjuventus\b", "Juventus FC"),
+    (r"\bac\s+milan\b|\bmilan\b", "AC Milan"),
+    (r"\binter\b", "Inter Milan"),
+    (r"\barsenal\b", "Arsenal F.C."),
+    (r"\bparis\s+saint-germain\b|\bpsg\b", "Paris Saint-Germain F.C."),
+    (r"\bgalatasaray\b", "Galatasaray S.K."),
+    (r"\bfenerbah[cç]e\b", "Fenerbahçe S.K."),
+    (r"\bbe[sş]ikta[sş]\b", "Beşiktaş J.K."),
+    (r"\btrabzonspor\b", "Trabzonspor"),
+]
 
 _CACHE = {}
-_OG_CACHE = {}
+_WIKI_CACHE = {}
 _GT_FAILS = 0
 _MM_FAILS = 0
 
@@ -69,13 +84,6 @@ def make_svg_fallback(category: str, outlet: str) -> str:
         '</svg>'
     )
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
-
-
-def fallback_image(category: str, outlet: str) -> str:
-    rel = REPO_FALLBACKS.get(category)
-    if rel and Path(rel).exists():
-        return rel
-    return make_svg_fallback(category, outlet)
 
 
 def is_error_text(val: str) -> bool:
@@ -122,7 +130,7 @@ def tr_translate(text: str, src_lang: str = "en") -> str:
             pair = f"{src_lang if src_lang in ('en', 'it') else 'en'}|tr"
             q = urllib.parse.quote(text[:400])
             url = f"https://api.mymemory.translated.net/get?q={q}&langpair={pair}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "SporGundemBot/1.0"})
             with urllib.request.urlopen(req, timeout=5) as r:
                 data = json.loads(r.read().decode("utf-8", errors="ignore"))
             out = clean_text(((data.get("responseData") or {}).get("translatedText") or ""))
@@ -176,61 +184,49 @@ def extract_image(entry) -> str:
     return ""
 
 
-def decode_google_news_url(url: str) -> str:
-    m = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
-    if not m:
-        return url
-    token = m.group(1)
-    pad = "=" * (-len(token) % 4)
-    try:
-        raw = base64.urlsafe_b64decode(token + pad)
-        found = re.findall(rb"https?://[A-Za-z0-9./_%?=&-]+", raw)
-        for cand in found:
-            s = cand.decode("utf-8", errors="ignore")
-            if "news.google.com" not in s and "google.com" not in s:
-                return s
-    except Exception:
-        pass
-    return url
-
-
-def fetch_og_image(url: str) -> str:
-    if not url or not url.startswith(("http://", "https://")):
+def fetch_wiki_image(title_text: str) -> str:
+    haystack = (title_text or "").lower()
+    wiki_title = ""
+    for pattern, page_title in ENTITY_WIKI_MAP:
+        if re.search(pattern, haystack, re.I):
+            wiki_title = page_title
+            break
+    if not wiki_title:
         return ""
-    target = decode_google_news_url(url) if "news.google.com" in url else url
-    if target in _OG_CACHE:
-        return _OG_CACHE[target]
-    try:
-        req = urllib.request.Request(
-            target,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "Accept": "text/html,application/xhtml+xml",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=3) as r:
-            final_url = r.geturl() or target
-            body = r.read(120_000).decode("utf-8", errors="ignore")
-        patterns = [
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
-        ]
-        for pat in patterns:
-            m = re.search(pat, body, re.I)
-            if m:
-                img = html.unescape(m.group(1)).strip()
-                if img.startswith("//"):
-                    img = "https:" + img
-                elif img.startswith("/"):
-                    img = urllib.parse.urljoin(final_url, img)
-                if img.startswith(("http://", "https://")):
-                    _OG_CACHE[target] = img
-                    return img
-    except Exception:
-        pass
-    _OG_CACHE[target] = ""
+    if wiki_title in _WIKI_CACHE:
+        return _WIKI_CACHE[wiki_title]
+
+    for lang in ("en", "tr"):
+        try:
+            slug = urllib.parse.quote(wiki_title.replace(" ", "_"))
+            url = f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{slug}"
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"},
+            )
+            with urllib.request.urlopen(req, timeout=4) as r:
+                data = json.loads(r.read().decode("utf-8", errors="ignore"))
+            thumb = ((data.get("thumbnail") or {}).get("source") or "").strip()
+            orig = ((data.get("originalimage") or {}).get("source") or "").strip()
+            img = thumb or orig
+            if img.startswith("http"):
+                _WIKI_CACHE[wiki_title] = img
+                return img
+        except Exception:
+            continue
+
+    _WIKI_CACHE[wiki_title] = ""
     return ""
+
+
+def resolve_image(entry_img: str, text_for_entity: str, category: str, outlet: str) -> tuple:
+    img = (entry_img or "").strip()
+    if img and not img.startswith("data:image/svg+xml"):
+        return img, False
+    wiki_img = fetch_wiki_image(text_for_entity)
+    if wiki_img:
+        return wiki_img, True
+    return make_svg_fallback(category, outlet), False
 
 
 def main() -> None:
@@ -259,7 +255,7 @@ def main() -> None:
     by_url = {}
     purged = 0
     retranslated = 0
-    images_filled = 0
+    wiki_filled = 0
 
     for item in existing_sorted:
         title = clean_text(item.get("title") or "")
@@ -274,6 +270,7 @@ def main() -> None:
             tr_title = tr_translate(title, src_lang)
             if tr_title and not is_error_text(tr_title) and tr_title != title:
                 item["title"] = tr_title
+                title = tr_title
                 if bullets:
                     tr_b0 = tr_translate(bullets[0], src_lang)
                     if tr_b0 and not is_error_text(tr_b0):
@@ -281,18 +278,13 @@ def main() -> None:
                     item["bullets"] = bullets
                 retranslated += 1
 
-        img = (item.get("image") or "").strip()
         cat = item.get("category") or "Dünya Futbol Gündemi"
         outlet = item.get("outlet") or "SporGündem"
-        if (not img or img.startswith("data:image/svg+xml")) and images_filled < 30:
-            og = fetch_og_image(item["url"])
-            if og:
-                item["image"] = og
-                images_filled += 1
-            elif not img:
-                item["image"] = fallback_image(cat, outlet)
-        elif not img:
-            item["image"] = fallback_image(cat, outlet)
+        entity_text = f"{title} {' '.join(bullets)}"
+        new_img, used_wiki = resolve_image(item.get("image") or "", entity_text, cat, outlet)
+        item["image"] = new_img
+        if used_wiki:
+            wiki_filled += 1
 
         by_url[item["url"]] = item
 
@@ -310,23 +302,14 @@ def main() -> None:
                 raw_title = clean_text(entry.get("title") or "")
                 if not link or not raw_title or is_error_text(raw_title) or link in by_url:
                     continue
-                image = extract_image(entry)
-                if not image and images_filled < 30:
-                    image = fetch_og_image(link)
-                    if image:
-                        images_filled += 1
-                if not image:
-                    src_url = (entry.get("source") or {}).get("url") or ""
-                    if src_url and images_filled < 30:
-                        image = fetch_og_image(src_url)
-                        if image:
-                            images_filled += 1
-                if not image:
-                    image = fallback_image(category, outlet)
-
-                title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_raw = clean_text(entry.get("summary") or "")
+                title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
+                entity_text = f"{raw_title} {title_tr} {summary_raw}"
+                image, used_wiki = resolve_image(extract_image(entry), entity_text, category, outlet)
+                if used_wiki:
+                    wiki_filled += 1
+
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
                 by_url[link] = {
                     "id": item_id,
@@ -366,7 +349,7 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
-        f"retranslated={retranslated} images_filled={images_filled} added={added} "
+        f"retranslated={retranslated} wiki_filled={wiki_filled} added={added} "
         f"total={len(items)} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
 
