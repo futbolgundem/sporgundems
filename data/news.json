@@ -1,5 +1,62 @@
 [
   {
+    "id": "e9277d9e6c9e7000",
+    "title": "André'nin Napoli ile yapacağı sağlık kontrolleri 30 Aralık'ta planlandı",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 17:59",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
+    "bullets": [
+      "Beklendiği gibi André bugün uçuyor ve yarın Napoli'de sağlık kontrolünden geçecek...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/andre-medical-tests-with-napoli-scheduled/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "4ef838a89fbe1096",
+    "title": "Tare: \"Milan doğru yolda, Isaksen listemdeki ilk isimdi\"",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 17:46",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/langtr-330px-Logo_of_AC_Milan.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Eski Milan ve Lazio yöneticisi Igli Tare, Rossoneri'nin \"doğru yolda\" olduğunu söylüyor...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/tare-milan-are-on-the-right-track-isaksen-list/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "8942bfb1038ff42d",
+    "title": "Haberlere göre Atalanta, Bartesaghi'yi hedefliyor ve Milan satışa açık",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 17:37",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Ac_milan_equipo_1969.jpg/960px-Ac_milan_equipo_1969.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "bullets": [
+      "Atalanta'nın, zor günler geçiren Davide Bartesaghi'nin durumu hakkında Milan'a soru yönelttiği bildiriliyor...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/report-bartesaghi-targeted-by-atalanta-milan/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
     "id": "3ff3a927df7fd1dd",
     "title": "Chelsea, İtalyan yıldız Palestra'nın yeni sakatlığı nedeniyle \"birkaç hafta\" sahalardan uzak kalacağını doğruladı",
     "outlet": "Football Italia",
@@ -453,6 +510,25 @@
     "url": "https://football-italia.net/report-kone-could-help-roma-land-garnacho-deal/",
     "sources": [
       "Football Italia"
+    ]
+  },
+  {
+    "id": "cc6de8d9525cf369",
+    "title": "PSG, Kenan Yıldız'ı transfer etmek için Juventus'a 100 milyon avro teklif edecek - Get French Football News",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:50",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "PSG, Kenan Yıldız'ı transfer etmek için Juventus'a 100 milyon € teklif edecek Get French Football News",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPS3BVSGMwTWR2Sm9JZE5aNDBPMmRKU3pEdFBKZXV5Y2NESUlBMFBJeERORTJfQW9yX3d3Wm9TeGl4ekZxYU1faVdVV1pDN2ZWYWh5ekEwT3JrNkx6Nkx4ZjZwSEI1R251NzdGaUlLMUYwalpIVzVROV9wd1ZabnpESlctN3lKQlVub3dSMUdNc1RwUERwbnFV?oc=5",
+    "sources": [
+      "Google News / Kenan"
     ]
   },
   {
@@ -2194,82 +2270,6 @@
     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdzFHeDI2eEU2U3FkNHVpa1NEQlJhdl9samp1dDJoQlZGTWM5b0FTeTYzdkY1dF9vZUVpRGRvZTZQTjZ3Q3BPNGYtWkUtcDB4b3BqdDN0YWdDM0ppaTVHbTA0NEhWLWFQNjdzNmp0YVBRRDl5aThyQzJzS0kzakFQTi1EeU5rdkxfR2NKd28ta2J3VjVzd3ZWR3pPLTRoZ1E?oc=5",
     "sources": [
       "Google News / Arda"
-    ]
-  },
-  {
-    "id": "a273f6ee481126b0",
-    "title": "Maresca, Donnarumma'nın son çığlıktan sonra 'dinlenmeye' ihtiyacı olabileceğini itiraf etti",
-    "outlet": "Football Italia",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Football Italia",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 11:49",
-    "image": "https://icdn.football-italia.net/wp-content/uploads/2026/12/newcastle-united-v-manchester-city-premier-league-2026-27-1.jpg",
-    "bullets": [
-      "Manchester City teknik direktörü Enzo Maresca, Gianluigi Donnarumma'nın bir hata daha yaptıktan sonra 'dinlenmeye' ihtiyacı olabileceğini itiraf etti...",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Football Italia üzerinden derlenen dış basın özeti.",
-    "url": "https://football-italia.net/maresca-donnarumma-rest-latest-howler/",
-    "sources": [
-      "Football Italia"
-    ]
-  },
-  {
-    "id": "639822aebd767769",
-    "title": "Endrick, Milan buna inanıyor: Rossoneri sosyal medyada kalp atıyor ve Florentino Pérez ile buluşuyor",
-    "outlet": "La Gazzetta / İtalya",
-    "category": "Transfer Radarı",
-    "source": "La Gazzetta / İtalya",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 11:48",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/22/6b2a7d7e42863.r_d.1531-702-0.jpeg",
-    "bullets": [
-      "Brezilyalı'nın vazgeçmeye niyeti yok: Ocak ayında transfer engelini kaldırmak için Real başkanıyla görüşmeyi düşünüyor.",
-      "Kardinal müzakereye hazır"
-    ],
-    "context": "La Gazzetta / İtalya üzerinden derlenen dış basın özeti; tam metin için kaynak bağlantısına geçin.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/Milan/27-12-2026/endrick-milan-real-madrid-florentino-perez.shtml",
-    "sources": [
-      "La Gazzetta / İtalya"
-    ]
-  },
-  {
-    "id": "f102ed7743daa373",
-    "title": "Yıldız: PSG bir an önce hamle yapmak istiyor. Juve duvar örüyor ama büyük bir teklif gelirse...",
-    "outlet": "la Repubblica",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Google News / Kenan Yıldız",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 11:41",
-    "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a7/Paris_Saint-Germain_F.C..svg/330px-Paris_Saint-Germain_F.C..svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "Yıldız: PSG bir an önce hamle yapmak istiyor. Juve duvar örüyor ama büyük bir teklif gelirse... la Repubblica",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "la Repubblica üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPUzNNZ3dacGEzNEsyZWlLa3kzOTB3Sjd3aWQzLXN5ZkZjSzRZdjJvdWM3bXNpQVF4bTJ4cFhLZHp1VzJWSWtfYTlOdVRaWG5hakMtX1NtRjdYdG83cVdra19neE9HUWZPTWpyUFkzUkpWeGZQRDFUcENvWkh1TENTTzF6aU9zYm5Vb1AxWlp5QXZTQU5iUVduZ01JTjhzWW4yNXowQktIUTN6YllUOGpkSjdCTnFzWXhaMFJSVGtxNGlobUJEeFhDbjZTWnpDV3Bpak9vZE13dHMyb3ZzZ1piTGRUVll2RTEyX2Qyb0JmM0FpcFBiNGJicG1ia1lPZzBOdklsSHVyUm9DSWtnblpyY3Nn?oc=5",
-    "sources": [
-      "la Repubblica"
-    ]
-  },
-  {
-    "id": "35cd16d1c2489840",
-    "title": "2027 için hepimizin bilmesi gereken beş WSL oyuncusu",
-    "outlet": "BBC Sport / İngiltere",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport / İngiltere",
-    "tone": "Nötr",
-    "published_at": "2026-12-27 11:35",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f1a7/live/c0c094d0-fd55-11f1-b462-6bbda1ac84cb.png",
-    "bullets": [
-      "BBC Sport, Kadınlar Süper Ligi'nde gözden kaçırılan beş oyuncuya göz atıyor.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BBC Sport / İngiltere üzerinden derlenen dış basın özeti.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c3x228dq14n7o?at_medium=RSS&at_campaign=rss",
-    "sources": [
-      "BBC Sport / İngiltere"
     ]
   }
 ]
