@@ -2,6 +2,7 @@ import hashlib
 import html
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -31,7 +32,8 @@ FEEDS = [
 ]
 
 _CACHE = {}
-_MM_DISABLED = False
+_GT_FAILS = 0
+_MM_FAILS = 0
 
 BAD_MARKERS = (
     "INVALID SOURCE LANGUAGE",
@@ -52,8 +54,16 @@ def clean_text(val: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def looks_turkish(text: str) -> bool:
+    if not text:
+        return True
+    if re.search(r"[ğüşıöçĞÜŞİÖÇ]", text):
+        return True
+    return False
+
+
 def tr_translate(text: str, src_lang: str = "en") -> str:
-    global _MM_DISABLED
+    global _GT_FAILS, _MM_FAILS
     text = clean_text(text)
     if not text or is_error_text(text):
         return ""
@@ -62,30 +72,34 @@ def tr_translate(text: str, src_lang: str = "en") -> str:
         return _CACHE[key]
 
     translated = ""
-    if _gt is not None:
+    if _gt is not None and _GT_FAILS < 5:
         try:
             res = clean_text(_gt.translate(text[:3000]))
-            if res and not is_error_text(res):
+            if res and not is_error_text(res) and res.lower() != text.lower():
                 translated = res
+                _GT_FAILS = 0
+            else:
+                _GT_FAILS += 1
         except Exception:
-            pass
+            _GT_FAILS += 1
+            time.sleep(0.3)
 
-    if not translated and not _MM_DISABLED:
+    if not translated and _MM_FAILS < 5:
         try:
             pair = f"{src_lang if src_lang in ('en', 'it') else 'en'}|tr"
             q = urllib.parse.quote(text[:400])
             url = f"https://api.mymemory.translated.net/get?q={q}&langpair={pair}"
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=4) as r:
+            with urllib.request.urlopen(req, timeout=5) as r:
                 data = json.loads(r.read().decode("utf-8", errors="ignore"))
             out = clean_text(((data.get("responseData") or {}).get("translatedText") or ""))
-            if is_error_text(out):
-                _MM_DISABLED = True
-                out = ""
-            if out:
+            if out and not is_error_text(out) and out.lower() != text.lower():
                 translated = out
+                _MM_FAILS = 0
+            else:
+                _MM_FAILS += 1
         except Exception:
-            pass
+            _MM_FAILS += 1
 
     final = translated or text
     _CACHE[key] = final
@@ -138,20 +152,24 @@ def main() -> None:
         except Exception:
             existing_raw = []
 
+    # Önce en yeni kayıtları sırala ki çeviri kotası üst kartlara harcansın
+    existing_sorted = sorted(
+        [x for x in existing_raw if isinstance(x, dict) and x.get("url")],
+        key=lambda x: str(x.get("published_at") or ""),
+        reverse=True,
+    )
+
     by_url = {}
     purged = 0
     retranslated = 0
-    for item in existing_raw:
-        if not isinstance(item, dict) or not item.get("url"):
-            continue
+    for item in existing_sorted:
         title = clean_text(item.get("title") or "")
         bullets = [clean_text(str(b)) for b in (item.get("bullets") or [])]
         if is_error_text(title) or any(is_error_text(b) for b in bullets):
             purged += 1
             continue
 
-        is_non_tr = not re.search(r"[ğüşıöçĞÜŞİÖÇ]", title)
-        if is_non_tr and retranslated < 25:
+        if not looks_turkish(title) and retranslated < 60:
             outlet_name = str(item.get("outlet") or "").lower()
             src_lang = "it" if "gazzetta" in outlet_name else "en"
             tr_title = tr_translate(title, src_lang)
@@ -220,7 +238,11 @@ def main() -> None:
     )
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} retranslated={retranslated} added={added} total={len(items)} now_tr={NOW_STR}")
+    print(
+        f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
+        f"retranslated={retranslated} added={added} total={len(items)} "
+        f"gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
+    )
 
 
 if __name__ == "__main__":
