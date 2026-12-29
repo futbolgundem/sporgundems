@@ -1,5 +1,62 @@
 [
   {
+    "id": "ff4801acb945e4b6",
+    "title": "Tottenham, Inter'in eski yöneticisi Ausilio ile anlaşmaya vardı",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 14:11",
+    "image": "",
+    "bullets": [
+      "Salı günkü haberlerde Tottenham'ın Inter'in eski sportif direktörü ile bir anlaşma yaptığı iddia ediliyor...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/tottenham-have-agreement-in-place-with-ausilio/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "d6132f1b04fd403f",
+    "title": "Donnarumma zaten Inter'deydi ama sonra Milan... Martorelli: \"Bir gecede operasyon\"",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:56",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/28/6b32d2df961d6.jpeg",
+    "bullets": [
+      "(Diğerlerinin yanı sıra Beppe Bergomi'nin de uzun süredir menajerliğini yapan) menajer şunları hatırlıyor: \"Ausilio ve Samaden ile anlaşma yapılmıştı. Milanlılar kimseye haber vermedi.\"",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Inter/29-12-2026/donnarumma-inter.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "d01eeafab6da75df",
+    "title": "Haber: Kone, Roma'nın Garnacho'yu Chelsea'den almasına yardımcı olabilir",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 13:53",
+    "image": "",
+    "bullets": [
+      "İtalya'dan gelen haberlere göre Roma, kanat oyuncusu için Ocak ayında olası bir transferle ilgileniyor...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/report-kone-could-help-roma-land-garnacho-deal/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
     "id": "1d16ed59af559ea9",
     "title": "Milan, Rabiot'yu hâlâ kadroya katamadı ancak Monza maçı için umut var",
     "outlet": "Gazzetta",
@@ -438,7 +495,7 @@
   },
   {
     "id": "3db8ab1aa39bc572",
-    "title": "Manchester United reject Dorgu and Zirkzee loan proposals from Juventus and Como",
+    "title": "Manchester United, Juventus ve Como'nun Dorgu ve Zirkzee için yaptığı kiralama tekliflerini reddetti",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -446,7 +503,7 @@
     "published_at": "2026-12-28 18:32",
     "image": "",
     "bullets": [
-      "Manchester United are frustrating Juventus for Patrick Dorgu and Como for Joshua Zirkzee by refusing...",
+      "Manchester United, Patrick Dorgu için Juventus'u ve Joshua Zirkzee için Como'yu reddederek hayal kırıklığına uğratıyor...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -457,7 +514,7 @@
   },
   {
     "id": "3295c9a70bd5c944",
-    "title": "World Darts Championship LIVE! Anderson thrashes Hood after Self exits",
+    "title": "Dünya Dart Şampiyonası CANLI! Self elendikten sonra Anderson, Hood'u ezip geçti",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -465,7 +522,7 @@
     "published_at": "2026-12-28 18:30",
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-gary-anderson-darts_7443210.jpg?20261228161655",
     "bullets": [
-      "World Darts Championship LIVE! Anderson thrashes Hood after Self exits",
+      "Dünya Dart Şampiyonası CANLI! Self elendikten sonra Anderson, Hood'u ezip geçti",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -476,7 +533,7 @@
   },
   {
     "id": "6f34f0a6b0b57d69",
-    "title": "Report Luis Henrique targeted by Paris FC and Roma after Inter struggle",
+    "title": "Haberlere göre Luis Henrique, Inter'deki zorlukların ardından Paris FC ve Roma'nın hedefinde",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -484,7 +541,7 @@
     "published_at": "2026-12-28 18:13",
     "image": "",
     "bullets": [
-      "Footmercato claim Inter winger Luis Henrique is targeted by Paris FC for a return to...",
+      "Footmercato, Inter'in kanat oyuncusu Luis Henrique'in Paris FC tarafından Fransa'ya dönüşü için hedeflendiğini...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -514,7 +571,7 @@
   },
   {
     "id": "28ee28ea64e37e91",
-    "title": "Mastantuono idea for Napoli and Real Madrid after Fiorentina tension",
+    "title": "Fiorentina'daki gerginliğin ardından Mastantuono için Napoli ve Real Madrid fikri",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -522,7 +579,7 @@
     "published_at": "2026-12-28 17:53",
     "image": "",
     "bullets": [
-      "Sky Sport Italia suggest Napoli could ask Real Madrid for Franco Mastantuono on loan in...",
+      "Sky Sport Italia, Napoli'nin Real Madrid'den Franco Mastantuono'yu...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -533,7 +590,7 @@
   },
   {
     "id": "cc6c3ae32997cdd5",
-    "title": "Rafa Marin, le critiche di De Laurentiis sono alle spalle: \"La battaglia continua\"",
+    "title": "Rafa Marín, De Laurentiis'in eleştirilerini geride bıraktı: \"Mücadele devam ediyor\"",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -541,7 +598,7 @@
     "published_at": "2026-12-28 17:46",
     "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/28/6b3263e4075aa.jpeg",
     "bullets": [
-      "Beccato dallo sfogo social e tv del presidente, Rafa Marin riparte con un post su Instagram alla ripresa degli allenamenti",
+      "Başkanın sosyal medya ve televizyon üzerinden yaptığı çıkışa maruz kalan Rafa Marin, antrenmanlara yeniden başlanmasıyla birlikte Instagram'da bir paylaşım yaparak geri döndü.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -552,7 +609,7 @@
   },
   {
     "id": "a6aa69abc504ab85",
-    "title": "Report Donnarumma agent met Inter, plan to leave Manchester City for free",
+    "title": "Haber: Donnarumma'nın menajeri Inter ile görüştü, Manchester City'den bedelsiz ayrılmayı planlıyor",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -560,7 +617,7 @@
     "published_at": "2026-12-28 17:31",
     "image": "",
     "bullets": [
-      "According to Sportitalia pundit Alfredo Pedullà, Inter met with Gianluigi Donnarumma’s agent before Christmas and...",
+      "Sportitalia yorumcusu Alfredo Pedullà'ya göre, Inter Noel'den önce Gianluigi Donnarumma'nın menajeriyle görüştü ve...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -571,7 +628,7 @@
   },
   {
     "id": "41aa8222ab119a72",
-    "title": "Endrick e un centrale top, il piano da 100 milioni del Milan per puntare allo scudetto",
+    "title": "Endrick ve üst düzey bir stoper, Milan'ın şampiyonluk hedefi için 100 milyonluk planı",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -579,7 +636,7 @@
     "published_at": "2026-12-28 17:04",
     "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/22/6b2a24923eb6c.r_d.1500-862-1760.jpeg",
     "bullets": [
-      "L'infortunio di Gila spingerà i rossoneri a intervenire in difesa, mentre in attacco l'obiettivo resta sempre il brasiliano del Real. Se arrivasse insieme a un difensore i rossoneri supererebbero... quota 100",
+      "Gila'nın sakatlığı, Rossonerileri savunma hattına takviye yapmaya yönlendirecek, hücum hattında ise hedef her zaman Real Madrid'in Brezilyalı oyuncusu olmaya devam edecek. Bir savunma oyuncusuyla birlikte gelirse, Milanlılar... 100 sınırını aşacaklar.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -609,7 +666,7 @@
   },
   {
     "id": "1b57ad2575427775",
-    "title": "Calabro si presenta: \"Da tifoso, un sogno essere qui. Scordatevi una squadra da 30 passaggi di fila\"",
+    "title": "Calabro kendini tanıtıyor: \"Bir taraftar olarak burada olmak bir rüya. Art arda 30 pas yapan bir takımı unutun\"",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -617,7 +674,7 @@
     "published_at": "2026-12-28 16:39",
     "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/28/6b325b5ec4041.jpeg",
     "bullets": [
-      "Il nuovo allenatore accompagnato da Trinchera e Sticchi Damiani al Via Del Mare: \"Da leccese, so bene quanto mi sto giocando. Quello che accadrà condizionerà i miei prossimi 40 anni di vita in questo territorio…”.",
+      "Yeni teknik direktör, Trinchera ve Sticchi Damiani'nin eşliğinde Via Del Mare'de: \"Lecce'li biri olarak, ne kadar büyük bir risk aldığımın gayet farkındayım. Yaşanacaklar, bu bölgedeki önümüzdeki 40 yılımı etkileyecek…”.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -628,7 +685,7 @@
   },
   {
     "id": "03b9aa6d31185751",
-    "title": "PSG optimistic about completing signing of Juventus’ Kenan Yildiz - Get French Football News",
+    "title": "PSG, Juventus'tan Kenan Yıldız'ın transferini tamamlamaya dair iyimser - Get French Football News",
     "outlet": "Google News / Kenan",
     "category": "Dış Basında Türkler",
     "source": "Google News / Kenan",
@@ -636,7 +693,7 @@
     "published_at": "2026-12-28 15:32",
     "image": "",
     "bullets": [
-      "PSG optimistic about completing signing of Juventus’ Kenan Yildiz Get French Football News",
+      "PSG, Juventus'tan Kenan Yıldız'ın transferini tamamlamaya dair iyimser Get French Football News",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
@@ -647,7 +704,7 @@
   },
   {
     "id": "e831be553a8b1a21",
-    "title": "Juventus to reject PSG’s initial Kenan Yildiz offer, €100m needed - Yahoo",
+    "title": "Juventus, PSG'nin Kenan Yıldız için yaptığı ilk teklifi reddetti; 100 milyon € gerekiyor - Yahoo",
     "outlet": "Google News / Kenan",
     "category": "Dış Basında Türkler",
     "source": "Google News / Kenan",
@@ -655,7 +712,7 @@
     "published_at": "2026-12-28 15:15",
     "image": "",
     "bullets": [
-      "Juventus to reject PSG’s initial Kenan Yildiz offer, €100m needed Yahoo",
+      "Juventus, PSG'nin Kenan Yıldız için yaptığı ilk teklifi reddedecek, 100 milyon avro gerekiyor Yahoo",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
@@ -666,7 +723,7 @@
   },
   {
     "id": "e223129ea0ce118d",
-    "title": "McNulty's Premier League half-term report: How have teams fared so far?",
+    "title": "McNulty'nin Premier Lig sezon ortası raporu: Takımlar şu ana kadar nasıl bir performans sergiledi?",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -674,7 +731,7 @@
     "published_at": "2026-12-28 15:02",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a812/live/9e10a450-021b-11f2-bd56-651598cca0c5.jpg",
     "bullets": [
-      "BBC Sport chief football writer Phil McNulty gives his verdict on every Premier League team so far this season.",
+      "BBC Sport'un baş futbol yazarı Phil McNulty, bu sezon şu ana kadar Premier Lig'deki her takım hakkında görüşlerini paylaşıyor.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -685,7 +742,7 @@
   },
   {
     "id": "07bf9164652adfef",
-    "title": "Guido Vaciago, Tuttosport: “A No That Can Save Your Life”: Why Juventus Must Keep Kenan Yildiz - Howl.Link",
+    "title": "Guido Vaciago, Tuttosport: \"Hayatınızı Kurtarabilecek Bir Hayır\": Juventus Neden Kenan Yıldız'ı Tutmalı? - Howl.Link",
     "outlet": "Google News / Kenan",
     "category": "Dış Basında Türkler",
     "source": "Google News / Kenan",
@@ -693,7 +750,7 @@
     "published_at": "2026-12-28 14:27",
     "image": "",
     "bullets": [
-      "Guido Vaciago, Tuttosport: “A No That Can Save Your Life”: Why Juventus Must Keep Kenan Yildiz Howl.Link",
+      "Guido Vaciago, Tuttosport: \"Hayatınızı Kurtarabilecek Bir Hayır\": Juventus Neden Kenan Yıldız'ı Tutmalı? Howl.Link",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
@@ -723,7 +780,7 @@
   },
   {
     "id": "23c4dc95cb397ef0",
-    "title": "From the sublime to the ridiculous - the A to Z of Scottish football in 2026",
+    "title": "Muhteşemden gülünç olana - 2026'da İskoç futbolunun A'dan Z'ye özeti",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -731,7 +788,7 @@
     "published_at": "2026-12-28 13:48",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/07f7/live/2c0f1940-feec-11f1-857b-116d6e26972c.png",
     "bullets": [
-      "BBC Scotland's chief sports writer Tom English guides us through a dramatic and event-filled 12 months in Scottish football.",
+      "BBC İskoçya'nın baş spor yazarı Tom English, İskoç futbolunda yaşanan dramatik ve olaylarla dolu 12 ayı bizlere anlatıyor.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -742,7 +799,7 @@
   },
   {
     "id": "db331727d37cd011",
-    "title": "Report Yildiz already held talks with both PSG and Arsenal - Football Italia",
+    "title": "Yıldız'ın hem PSG hem de Arsenal ile görüşmeler yaptığı bildirildi - Football Italia",
     "outlet": "Google News / Kenan",
     "category": "Dış Basında Türkler",
     "source": "Google News / Kenan",
@@ -750,7 +807,7 @@
     "published_at": "2026-12-28 13:39",
     "image": "",
     "bullets": [
-      "Report Yildiz already held talks with both PSG and Arsenal Football Italia",
+      "Yıldız'ın hem PSG hem de Arsenal ile görüştüğü bildirildi Football Italia",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
@@ -761,7 +818,7 @@
   },
   {
     "id": "64bb26dbe32d982e",
-    "title": "Web oficial del Real Madrid CF - Real Madrid CF | Web Oficial",
+    "title": "Real Madrid CF Resmi Web Sitesi - Real Madrid CF | Resmi Web Sitesi",
     "outlet": "Google News / Arda",
     "category": "Dış Basında Türkler",
     "source": "Google News / Arda",
@@ -769,7 +826,7 @@
     "published_at": "2026-12-28 12:07",
     "image": "",
     "bullets": [
-      "Web oficial del Real Madrid CF Real Madrid CF | Web Oficial",
+      "Real Madrid CF Resmi Web Sitesi Real Madrid CF | Resmi Web Sitesi",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
@@ -780,7 +837,7 @@
   },
   {
     "id": "58cc0d73a9b73290",
-    "title": "Virgil van Dijk 'agrees' to join Mo Salah at Trabzonspor in bombshell transfer claim - Liverpool.com",
+    "title": "Virgil van Dijk'in Mo Salah'a katılarak Trabzonspor'a transfer olacağı yönündeki bomba iddia - Liverpool.com",
     "outlet": "Google News / Kulüpler",
     "category": "Kulüplerimiz Avrupa'da",
     "source": "Google News / Kulüpler",
@@ -788,7 +845,7 @@
     "published_at": "2026-12-28 11:52",
     "image": "",
     "bullets": [
-      "Virgil van Dijk 'agrees' to join Mo Salah at Trabzonspor in bombshell transfer claim Liverpool.com",
+      "Liverpool.com'un bomba transfer iddiasına göre Virgil van Dijk, Mo Salah'a katılmak için Trabzonspor'a \"evet\" dedi",
       "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
@@ -818,7 +875,7 @@
   },
   {
     "id": "d1c04e138584e7a2",
-    "title": "'Player farming' and loyalty bonuses - inside football's loan market",
+    "title": "\"Oyuncu yetiştirme\" ve sadakat bonusları - futbolun kiralık oyuncu piyasasının perde arkası",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -826,7 +883,7 @@
     "published_at": "2026-12-28 11:46",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cfd7/live/6011ae90-ff89-11f1-9fa0-6d7365de9e4a.jpg",
     "bullets": [
-      "Loans have become big business for clubs in the Premier League.",
+      "Kiralık oyuncular, Premier Lig kulüpleri için büyük bir iş haline geldi.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -837,7 +894,7 @@
   },
   {
     "id": "80a3a15a3e974d45",
-    "title": "Arsenal transfer rumours: Kenan Yildiz, Vinicius Jr - BBC",
+    "title": "Arsenal transfer söylentileri: Kenan Yıldız, Vinicius Jr - BBC",
     "outlet": "Google News / Kenan",
     "category": "Dış Basında Türkler",
     "source": "Google News / Kenan",
@@ -845,7 +902,7 @@
     "published_at": "2026-12-28 11:10",
     "image": "",
     "bullets": [
-      "Arsenal transfer rumours: Kenan Yildiz, Vinicius Jr BBC",
+      "Arsenal transfer söylentileri: Kenan Yıldız, Vinicius Jr BBC",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
@@ -856,7 +913,7 @@
   },
   {
     "id": "723cbab52d4f38fe",
-    "title": "Bedingham savours century after 'tough times' and big first-innings nerves",
+    "title": "Bedingham, \"zor zamanlar\" ve ilk vuruşlardaki büyük gerginlikten sonra yüzyıllığını kutluyor",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -864,7 +921,7 @@
     "published_at": "2026-12-28 10:40",
     "image": "https://e0.365dm.com/26/12/1920x1080/skysports-david-bedingham-south-africa-test-cricket_7442915.jpg?20261228092758",
     "bullets": [
-      "Bedingham savours century after 'tough times' and big first-innings nerves",
+      "Bedingham, \"zor zamanlar\" ve ilk vuruşlardaki büyük gerginlikten sonra yüzyıllığını kutluyor",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -875,7 +932,7 @@
   },
   {
     "id": "4bf6373117d92895",
-    "title": "Mateo Kovačić Transfer from Manchester City to Trabzonspor - Howl.link",
+    "title": "Mateo Kovačić'in Manchester City'den Trabzonspor'a Transferi - Howl.link",
     "outlet": "Google News / Kulüpler",
     "category": "Kulüplerimiz Avrupa'da",
     "source": "Google News / Kulüpler",
@@ -883,7 +940,7 @@
     "published_at": "2026-12-28 03:38",
     "image": "",
     "bullets": [
-      "Mateo Kovačić Transfer from Manchester City to Trabzonspor Howl.link",
+      "Mateo Kovačić Manchester City'den Trabzonspor'a Transferi Howl.link",
       "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
@@ -894,7 +951,7 @@
   },
   {
     "id": "f33b44dfc3404d0b",
-    "title": "Besiktas Chairman Bars Oh Hyeon-gyu Transfer as Tottenham Keeps Interest - 조선일보",
+    "title": "Beşiktaş Başkanı Oh Hyeon-gyu'nun Transferine İzin Vermiyor, Tottenham İlgilenmeye Devam Ediyor - 조선일보",
     "outlet": "Google News / Kulüpler",
     "category": "Kulüplerimiz Avrupa'da",
     "source": "Google News / Kulüpler",
@@ -902,7 +959,7 @@
     "published_at": "2026-12-28 03:30",
     "image": "",
     "bullets": [
-      "Besiktas Chairman Bars Oh Hyeon-gyu Transfer as Tottenham Keeps Interest 조선일보",
+      "Beşiktaş Başkanı, Tottenham'ın İlgilenmeye Devam Ettiği Oh Hyeon-gyu'nun Transferine İzin Vermiyor 조선일보",
       "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
@@ -913,7 +970,7 @@
   },
   {
     "id": "e6d694efd8f2b291",
-    "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
+    "title": "Dokuz maçta iki galibiyet ve hiç gol yememe. Arsenal diğer kulüplere umut vermeye devam ediyor.",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -921,7 +978,7 @@
     "published_at": "2026-12-28 02:21",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4277/live/d4e7c060-024a-11f2-857b-116d6e26972c.jpg",
     "bullets": [
-      "Arsenal are top of the Premier League, but nine games without a clean sheet has given their title rivals hope.",
+      "Arsenal Premier Lig'de zirvede yer alıyor ancak dokuz maçtır gol yememeleri şampiyonluktaki rakiplerine umut verdi.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -932,7 +989,7 @@
   },
   {
     "id": "3e7cda774ba39fc4",
-    "title": "Highlights: Littler wins battle of the showboaters!",
+    "title": "Öne çıkanlar: Littler, gösteri meraklılarının mücadelesini kazandı!",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -940,7 +997,7 @@
     "published_at": "2026-12-28 02:18",
     "image": "https://e0.365dm.com/26/12/1920x1080/skysports-luke-littler-highlights_7442789.jpg?20261228000546",
     "bullets": [
-      "Luke Littler showed his class as defending champion as he held off a strong challenge from the flamboyant Scott Williams.",
+      "Luke Littler, gösterişli Scott Williams'ın güçlü mücadelesine karşı koyarak savunma şampiyonu olarak klasını gösterdi.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -970,7 +1027,7 @@
   },
   {
     "id": "2081d063e80b2b3e",
-    "title": "Another round of Kenan Yildiz transfer rumors have arrived - Black & White & Read All Over",
+    "title": "Kenan Yıldız'la ilgili transfer söylentileri yeniden gündeme geldi - Black & White & Read All Over",
     "outlet": "Google News / Kenan",
     "category": "Dış Basında Türkler",
     "source": "Google News / Kenan",
@@ -978,7 +1035,7 @@
     "published_at": "2026-12-27 21:50",
     "image": "",
     "bullets": [
-      "Another round of Kenan Yildiz transfer rumors have arrived Black & White & Read All Over",
+      "Kenan Yıldız'ın transferiyle ilgili yeni söylentiler ortaya çıktı. Black & White & Read All Over",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
@@ -1363,7 +1420,7 @@
   },
   {
     "id": "7abbee3bea31c238",
-    "title": "Ligue 1. Le salaire moyen de chaque club, le PSG 15 fois devant Le Mans",
+    "title": "Ligue 1. Her kulübün ortalama maaşı, PSG Le Mans'ın 15 katı önde",
     "outlet": "Sportune",
     "category": "Dünya Futbol Gündemi",
     "source": "Google News / Fransa",
