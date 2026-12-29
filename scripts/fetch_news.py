@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import html
 import json
@@ -31,6 +32,14 @@ FEEDS = [
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
 
+# Repoda bu dosyalar varsa birebir çalışır; yoksa aşağıda SVG data URI fallback kullanılır.
+REPO_FALLBACKS = {
+    "Dış Basında Türkler": "assets/og-turkler.jpg",
+    "Kulüplerimiz Avrupa'da": "assets/og-avrupa.jpg",
+    "Transfer Radarı": "assets/og-transfer.jpg",
+    "Dünya Futbol Gündemi": "assets/og-dunya.jpg",
+}
+
 _CACHE = {}
 _OG_CACHE = {}
 _GT_FAILS = 0
@@ -42,6 +51,31 @@ BAD_MARKERS = (
     "LANGPAIR=",
     "RFC3066",
 )
+
+
+def make_svg_fallback(category: str, outlet: str) -> str:
+    label = html.escape((category or "Spor Gündemi")[:36])
+    sub = html.escape((outlet or "SporGündem")[:32])
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#1b1424"/><stop offset="100%" stop-color="#3b1d36"/>'
+        '</linearGradient></defs>'
+        '<rect width="1200" height="630" fill="url(#g)"/>'
+        '<circle cx="980" cy="315" r="190" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="24"/>'
+        f'<text x="72" y="120" fill="#e5b8c8" font-family="Arial,sans-serif" font-size="30" font-weight="700">{label}</text>'
+        '<text x="72" y="340" fill="#ffffff" font-family="Arial,sans-serif" font-size="72" font-weight="800">SPORGÜNDEM</text>'
+        f'<text x="72" y="405" fill="#d0c6d4" font-family="Arial,sans-serif" font-size="32">{sub}</text>'
+        '</svg>'
+    )
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
+
+def fallback_image(category: str, outlet: str) -> str:
+    rel = REPO_FALLBACKS.get(category)
+    if rel and Path(rel).exists():
+        return rel
+    return make_svg_fallback(category, outlet)
 
 
 def is_error_text(val: str) -> bool:
@@ -142,21 +176,40 @@ def extract_image(entry) -> str:
     return ""
 
 
+def decode_google_news_url(url: str) -> str:
+    m = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
+    if not m:
+        return url
+    token = m.group(1)
+    pad = "=" * (-len(token) % 4)
+    try:
+        raw = base64.urlsafe_b64decode(token + pad)
+        found = re.findall(rb"https?://[A-Za-z0-9./_%?=&-]+", raw)
+        for cand in found:
+            s = cand.decode("utf-8", errors="ignore")
+            if "news.google.com" not in s and "google.com" not in s:
+                return s
+    except Exception:
+        pass
+    return url
+
+
 def fetch_og_image(url: str) -> str:
     if not url or not url.startswith(("http://", "https://")):
         return ""
-    if url in _OG_CACHE:
-        return _OG_CACHE[url]
+    target = decode_google_news_url(url) if "news.google.com" in url else url
+    if target in _OG_CACHE:
+        return _OG_CACHE[target]
     try:
         req = urllib.request.Request(
-            url,
+            target,
             headers={
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                 "Accept": "text/html,application/xhtml+xml",
             },
         )
         with urllib.request.urlopen(req, timeout=3) as r:
-            final_url = r.geturl() or url
+            final_url = r.geturl() or target
             body = r.read(120_000).decode("utf-8", errors="ignore")
         patterns = [
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
@@ -172,11 +225,11 @@ def fetch_og_image(url: str) -> str:
                 elif img.startswith("/"):
                     img = urllib.parse.urljoin(final_url, img)
                 if img.startswith(("http://", "https://")):
-                    _OG_CACHE[url] = img
+                    _OG_CACHE[target] = img
                     return img
     except Exception:
         pass
-    _OG_CACHE[url] = ""
+    _OG_CACHE[target] = ""
     return ""
 
 
@@ -228,11 +281,18 @@ def main() -> None:
                     item["bullets"] = bullets
                 retranslated += 1
 
-        if not (item.get("image") or "").strip() and images_filled < 25:
+        img = (item.get("image") or "").strip()
+        cat = item.get("category") or "Dünya Futbol Gündemi"
+        outlet = item.get("outlet") or "SporGündem"
+        if (not img or img.startswith("data:image/svg+xml")) and images_filled < 30:
             og = fetch_og_image(item["url"])
             if og:
                 item["image"] = og
                 images_filled += 1
+            elif not img:
+                item["image"] = fallback_image(cat, outlet)
+        elif not img:
+            item["image"] = fallback_image(cat, outlet)
 
         by_url[item["url"]] = item
 
@@ -251,10 +311,19 @@ def main() -> None:
                 if not link or not raw_title or is_error_text(raw_title) or link in by_url:
                     continue
                 image = extract_image(entry)
-                if not image and images_filled < 25:
+                if not image and images_filled < 30:
                     image = fetch_og_image(link)
                     if image:
                         images_filled += 1
+                if not image:
+                    src_url = (entry.get("source") or {}).get("url") or ""
+                    if src_url and images_filled < 30:
+                        image = fetch_og_image(src_url)
+                        if image:
+                            images_filled += 1
+                if not image:
+                    image = fallback_image(category, outlet)
+
                 title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_raw = clean_text(entry.get("summary") or "")
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
