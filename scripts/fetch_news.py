@@ -140,72 +140,16 @@ def main() -> None:
 
     by_url = {}
     purged = 0
+    retranslated = 0
     for item in existing_raw:
         if not isinstance(item, dict) or not item.get("url"):
             continue
-        title = item.get("title") or ""
-        bullets = item.get("bullets") or []
-        if is_error_text(title) or any(is_error_text(str(b)) for b in bullets):
+        title = clean_text(item.get("title") or "")
+        bullets = [clean_text(str(b)) for b in (item.get("bullets") or [])]
+        if is_error_text(title) or any(is_error_text(b) for b in bullets):
             purged += 1
             continue
-        by_url[item["url"]] = item
 
-    added = 0
-    fetched_ok = 0
-
-    for outlet, category, url, src_lang in FEEDS:
-        try:
-            parsed = feedparser.parse(url)
-            entries = parsed.entries or []
-            if entries:
-                fetched_ok += 1
-            for entry in entries[:4]:
-                link = (entry.get("link") or "").strip()
-                raw_title = clean_text(entry.get("title") or "")
-                if not link or not raw_title or is_error_text(raw_title) or link in by_url:
-                    continue
-                title_tr = tr_translate(raw_title, src_lang) or raw_title
-                summary_raw = clean_text(entry.get("summary") or "")
-                summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
-                item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
-                by_url[link] = {
-                    "id": item_id,
-                    "title": title_tr,
-                    "outlet": outlet,
-                    "category": category,
-                    "source": outlet,
-                    "tone": "Nötr",
-                    "published_at": parse_pub_date(entry),
-                    "image": extract_image(entry),
-                    "bullets": [
-                        summary_tr,
-                        f"{category} başlığı altında gelişmeler izleniyor.",
-                    ],
-                    "context": f"{outlet} üzerinden derlenen dış basın özeti.",
-                    "url": link,
-                    "sources": [outlet],
-                }
-                added += 1
-        except Exception as exc:
-            print(f"[WARN] {outlet}: {exc}")
-
-    items = list(by_url.values())
-    items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
-    items = items[:120]
-
-    payload = (
-        {
-            "updated_at": NOW_STR,
-            "timezone": "Europe/Istanbul (+03:00)",
-            "items": items,
-        }
-        if is_dict_format
-        else items
-    )
-
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} added={added} total={len(items)} now_tr={NOW_STR}")
-
-
-if __name__ == "__main__":
-    main()
+        is_non_tr = not re.search(r"[ğüşıöçĞÜŞİÖÇ]", title)
+        if is_non_tr and retranslated < 25:
+            src_lang = "it" if "gazzetta" in str(item.get("outlet",
