@@ -32,6 +32,7 @@ FEEDS = [
 ]
 
 _CACHE = {}
+_FAIL_STREAK = 0
 
 
 def clean_text(val: str) -> str:
@@ -50,48 +51,40 @@ def looks_turkish(text: str) -> bool:
     return len(words & markers) >= 2
 
 
-def _mymemory_tr(text: str) -> str:
-    q = urllib.parse.quote(text[:450])
-    url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=8) as r:
-        data = json.loads(r.read().decode("utf-8", errors="ignore"))
-    out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
-    if out and "MYMEMORY WARNING" not in out.upper():
-        return clean_text(out)
-    return ""
-
-
 def tr_translate(text: str) -> str:
+    global _FAIL_STREAK
     text = clean_text(text)
-    if not text:
+    if not text or _FAIL_STREAK >= 3:
         return text
     if text in _CACHE:
         return _CACHE[text]
 
     translated = ""
     if _gt is not None:
-        for attempt in range(3):
-            try:
-                res = _gt.translate(text[:4000])
-                res = clean_text(res)
-                if res and res.lower() != text.lower():
-                    translated = res
-                    break
-            except Exception:
-                time.sleep(0.8 * (attempt + 1))
-
-    if not translated:
         try:
-            res = _mymemory_tr(text)
-            if res:
+            res = clean_text(_gt.translate(text[:3000]))
+            if res and res.lower() != text.lower():
                 translated = res
+                _FAIL_STREAK = 0
         except Exception:
-            pass
+            _FAIL_STREAK += 1
+
+    if not translated and _FAIL_STREAK < 3:
+        try:
+            q = urllib.parse.quote(text[:400])
+            url = f"https://api.mymemory.translated.net/get?q={q}&langpair=auto|tr"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=4) as r:
+                data = json.loads(r.read().decode("utf-8", errors="ignore"))
+            out = ((data.get("responseData") or {}).get("translatedText") or "").strip()
+            if out and "MYMEMORY WARNING" not in out.upper():
+                translated = clean_text(out)
+                _FAIL_STREAK = 0
+        except Exception:
+            _FAIL_STREAK += 1
 
     final = translated or text
     _CACHE[text] = final
-    time.sleep(0.2)
     return final
 
 
@@ -146,16 +139,17 @@ def main() -> None:
     for item in existing_raw:
         if not isinstance(item, dict) or not item.get("url"):
             continue
-        title = item.get("title") or ""
-        if not looks_turkish(title):
-            new_title = tr_translate(title)
-            if new_title != title:
-                item["title"] = new_title
-                bullets = list(item.get("bullets") or [])
-                if bullets:
-                    bullets[0] = tr_translate(bullets[0])
-                    item["bullets"] = bullets
-                backfilled += 1
+        if backfilled < 10 and _FAIL_STREAK < 3:
+            title = item.get("title") or ""
+            if not looks_turkish(title):
+                new_title = tr_translate(title)
+                if new_title != title:
+                    item["title"] = new_title
+                    bullets = list(item.get("bullets") or [])
+                    if bullets:
+                        bullets[0] = tr_translate(bullets[0])
+                        item["bullets"] = bullets
+                    backfilled += 1
         by_url[item["url"]] = item
 
     added = 0
@@ -167,14 +161,14 @@ def main() -> None:
             entries = parsed.entries or []
             if entries:
                 fetched_ok += 1
-            for entry in entries[:6]:
+            for entry in entries[:4]:
                 link = (entry.get("link") or "").strip()
                 raw_title = clean_text(entry.get("title") or "")
                 if not link or not raw_title or link in by_url:
                     continue
                 title_tr = tr_translate(raw_title)
                 summary_raw = clean_text(entry.get("summary") or "")
-                summary_tr = tr_translate(summary_raw[:260]) if summary_raw else title_tr
+                summary_tr = tr_translate(summary_raw[:220]) if summary_raw else title_tr
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
                 by_url[link] = {
                     "id": item_id,
@@ -212,7 +206,7 @@ def main() -> None:
     )
 
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} added={added} backfilled={backfilled} total={len(items)} now_tr={NOW_STR}")
+    print(f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} added={added} backfilled={backfilled} total={len(items)} now_tr={NOW_STR} fail_streak={_FAIL_STREAK}")
 
 
 if __name__ == "__main__":
