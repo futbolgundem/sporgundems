@@ -1,5 +1,81 @@
 [
   {
+    "id": "87db558dcae96172",
+    "title": "Tottenham yükselişte ama De Zerbi bariz forvet sorununu çözmeli",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 02:23",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7950/live/c5afbca0-03d6-11f2-987f-918cf10ebde9.jpg",
+    "bullets": [
+      "Baş futbol yazarı Phil McNulty, Tottenham Hotspur'un Roberto de Zerbi yönetiminde gösterdiği belirgin ilerlemenin, Ocak ayında yetenekli bir forvetle sözleşme imzalamazlarsa durma noktasına gelebileceğini söylüyor.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cm3vvw70lek6o?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "45695881fe637a5a",
+    "title": "Farke \"büyük kulüp\"ten \"ilham\" alırken Leeds rüya âleminde",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 02:12",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1555/live/6d9d6430-03d7-11f2-987f-918cf10ebde9.jpg",
+    "bullets": [
+      "Leeds United, Premier Lig'de dördüncü sıraya yükseldi. Bu, 2002 yılından bu yana bir sezonun bu aşamasında elde ettikleri en iyi konum.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cqrkkn8jzlgpo?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "04bd58cc322e1f1c",
+    "title": "Newcastle Transfer Söylentisi: Sözleşme Kararı Yaklaşırken Beşiktaş Joe Willock İçin Sadece 4,1 Milyon £ Teklif Edebilir - Dave.Sport",
+    "outlet": "Google News / Kulüpler",
+    "category": "Kulüplerimiz Avrupa'da",
+    "source": "Google News / Kulüpler",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 02:09",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Be%C5%9Fikta%C5%9F_logo.png/330px-Be%C5%9Fikta%C5%9F_logo.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Newcastle Transfer Söylentisi: Sözleşme Kararı Yaklaşırken Beşiktaş Joe Willock İçin Sadece 4,1 Milyon £ Teklif Edebilir Dave.Sport",
+      "Kulüplerimiz Avrupa'da başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kulüpler üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBPLWExSVYxOVEtMFV6emg4VF90SW1JUEFRZVJMTFp2VVFZYUxUTXBvX1lmZm5RdkFsbkxXT3VXNzc4SmNER21lTlVQRWlrTjgydGRnZWFJTnhXZWpEM2huemZhQy11MmVUYlE?oc=5",
+    "sources": [
+      "Google News / Kulüpler"
+    ]
+  },
+  {
+    "id": "b1eafe44cdc65c5b",
+    "title": "Everton, Man City ile golsüz berabere kaldığı maçta kaçırdığı fırsatlara üzüldü",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 01:58",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3dd0/live/87e7dca0-03da-11f2-b462-6bbda1ac84cb.jpg",
+    "bullets": [
+      "Manchester City kalecisi Geronimo Rulli, Hill Dickenson Stadyumu'nda Everton'ı durdurarak Premier Lig'deki ilk maçında gol yemedi. İki takım arasındaki Premier Lig maçı golsüz sona erdi.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/videos/cmx28rrryqqeo?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
     "id": "caee6859a1f2ce39",
     "title": "Arteta: Arsenal \"özel yetenek\" Dowman'ı kullanmalı",
     "outlet": "BBC Sport",
@@ -2199,82 +2275,6 @@
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcDE0N0taVlpudzE2UG9xYTgzYUVFZS1CeVNJQnlEenR2SlppV1BqVjFhQzh4bHpORjNfT3JTNEsxY3NWYmo1MGJYWHU0cjJ2cXVpcTE3U3FHU3c0cnJrU0c3RDBjd2h4VHBPd2tCVGRodmFSY2lPakFTMS1nc2dXVHk3UnhQWU9jTnVWWGFBSGV5MjFSWVI0MUxUNFQxRklMeDNWNTNLelRmd09n?oc=5",
-    "sources": [
-      "Google News / Kenan"
-    ]
-  },
-  {
-    "id": "e831be553a8b1a21",
-    "title": "Juventus, PSG'nin Kenan Yıldız için yaptığı ilk teklifi reddetti; 100 milyon € gerekiyor - Yahoo",
-    "outlet": "Google News / Kenan",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Kenan",
-    "tone": "Nötr",
-    "published_at": "2026-12-28 15:15",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "Juventus, PSG'nin Kenan Yıldız için yaptığı ilk teklifi reddedecek, 100 milyon avro gerekiyor Yahoo",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMm9odEhfSXFJX1NYeHVuaDExcV9Lc1ZFV1JxU3M0TTBYdG4zelJ1UHV0SjJDMzRveU9fSG5lVVlNT3dqVWZaYnoyQy1iTlV3ZGcxTHNoWTNhY0NtUVVacWw2eHlfMkM1ZGFCTHdzejB4UTMyZWlXTzdBTXBKNGRlU016NUlSNGNZ?oc=5",
-    "sources": [
-      "Google News / Kenan"
-    ]
-  },
-  {
-    "id": "e223129ea0ce118d",
-    "title": "McNulty'nin Premier Lig sezon ortası raporu: Takımlar şu ana kadar nasıl bir performans sergiledi?",
-    "outlet": "BBC Sport",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport",
-    "tone": "Nötr",
-    "published_at": "2026-12-28 15:02",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a812/live/9e10a450-021b-11f2-bd56-651598cca0c5.jpg",
-    "bullets": [
-      "BBC Sport'un baş futbol yazarı Phil McNulty, bu sezon şu ana kadar Premier Lig'deki her takım hakkında görüşlerini paylaşıyor.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-      "BBC Sport"
-    ]
-  },
-  {
-    "id": "c8b2fb15dd566cb2",
-    "title": "Fulham'dan son haberler: Arbeloa, \"İşleri yoluna koyacak doğru kişi benim.\" diyor.",
-    "outlet": "Sky Sports",
-    "category": "Transfer Radarı",
-    "source": "Sky Sports",
-    "tone": "Nötr",
-    "published_at": "2026-12-28 15:00",
-    "image": "https://e2.365dm.com/26/08/1920x1080/skysports-fulham-news-rumours_7331920.jpg?20260826153855",
-    "bullets": [
-      "Fulham'dan son haberler: Arbeloa, \"İşleri yoluna koyacak doğru kişi benim.\" diyor.",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
-    "url": "https://www.skysports.com/football/live-blog/12040/13279313/fulham-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
-    "sources": [
-      "Sky Sports"
-    ]
-  },
-  {
-    "id": "07bf9164652adfef",
-    "title": "Guido Vaciago, Tuttosport: \"Hayatınızı Kurtarabilecek Bir Hayır\": Juventus Neden Kenan Yıldız'ı Tutmalı? - Howl.Link",
-    "outlet": "Google News / Kenan",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Kenan",
-    "tone": "Nötr",
-    "published_at": "2026-12-28 14:27",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "Guido Vaciago, Tuttosport: \"Hayatınızı Kurtarabilecek Bir Hayır\": Juventus Neden Kenan Yıldız'ı Tutmalı? Howl.Link",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBHQnpnOUlSY055Y21pWWNHZlZuSV9teVZySm5LbDBFZTh5X0FRa2l2Nm1LU2ZBNzhkTHIw?oc=5",
     "sources": [
       "Google News / Kenan"
     ]
