@@ -32,31 +32,31 @@ FEEDS = [
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
 
-ENTITY_WIKI_MAP = [
-    (r"\barda\s+g[uü]ler\b", "Arda Güler"),
-    (r"\bkenan\s+y[iı]ld[iı]z\b", "Kenan Yıldız"),
-    (r"\bhakan\s+[cç]alhano[gğ]lu\b", "Hakan Çalhanoğlu"),
-    (r"\borkun\s+k[oö]k[cç][uü]\b", "Orkun Kökçü"),
-    (r"\bkerem\s+akt[uü]rko[gğ]lu\b", "Kerem Aktürkoğlu"),
-    (r"\bferdi\s+kad[iı]o[gğ]lu\b", "Ferdi Kadıoğlu"),
-    (r"\bcristiano\s+ronaldo\b", "Cristiano Ronaldo"),
-    (r"\blionel\s+messi\b", "Lionel Messi"),
-    (r"\bkylian\s+mbapp[eé]\b", "Kylian Mbappé"),
-    (r"\breal\s+madrid\b", "Real Madrid CF"),
-    (r"\bbarcelona\b", "FC Barcelona"),
-    (r"\bjuventus\b", "Juventus FC"),
-    (r"\bac\s+milan\b|\bmilan\b", "AC Milan"),
-    (r"\binter\b", "Inter Milan"),
-    (r"\barsenal\b", "Arsenal F.C."),
-    (r"\bparis\s+saint-germain\b|\bpsg\b", "Paris Saint-Germain F.C."),
-    (r"\bgalatasaray\b", "Galatasaray S.K."),
-    (r"\bfenerbah[cç]e\b", "Fenerbahçe S.K."),
-    (r"\bbe[sş]ikta[sş]\b", "Beşiktaş J.K."),
-    (r"\btrabzonspor\b", "Trabzonspor"),
+ENTITY_MAP = [
+    (r"\bkenan\s+y[iı]ld[iı]z\b|\byildiz\b", "Kenan Yıldız", "Kenan Yildiz"),
+    (r"\barda\s+g[uü]ler\b|\bguler\b", "Arda Güler", "Arda Guler"),
+    (r"\bhakan\s+[cç]alhano[gğ]lu\b", "Hakan Çalhanoğlu", "Hakan Calhanoglu"),
+    (r"\borkun\s+k[oö]k[cç][uü]\b", "Orkun Kökçü", "Orkun Kokcu"),
+    (r"\bkerem\s+akt[uü]rko[gğ]lu\b", "Kerem Aktürkoğlu", "Kerem Akturkoglu"),
+    (r"\bferdi\s+kad[iı]o[gğ]lu\b", "Ferdi Kadıoğlu", "Ferdi Kadioglu"),
+    (r"\bcristiano\s+ronaldo\b", "Cristiano Ronaldo", "Cristiano Ronaldo"),
+    (r"\blionel\s+messi\b", "Lionel Messi", "Lionel Messi"),
+    (r"\bkylian\s+mbapp[eé]\b", "Kylian Mbappé", "Kylian Mbappe"),
+    (r"\breal\s+madrid\b", "Real Madrid CF", "Real Madrid"),
+    (r"\bbarcelona\b", "FC Barcelona", "FC Barcelona"),
+    (r"\bjuventus\b", "Juventus FC", "Juventus"),
+    (r"\bac\s+milan\b|\bmilan\b", "AC Milan", "AC Milan"),
+    (r"\binter\b", "Inter Milan", "Inter Milan"),
+    (r"\barsenal\b", "Arsenal F.C.", "Arsenal"),
+    (r"\bparis\s+saint-germain\b|\bpsg\b", "Paris Saint-Germain F.C.", "Paris Saint-Germain"),
+    (r"\bgalatasaray\b", "Galatasaray S.K.", "Galatasaray"),
+    (r"\bfenerbah[cç]e\b", "Fenerbahçe S.K.", "Fenerbahce"),
+    (r"\bbe[sş]ikta[sş]\b", "Beşiktaş J.K.", "Besiktas"),
+    (r"\btrabzonspor\b", "Trabzonspor", "Trabzonspor"),
 ]
 
 _CACHE = {}
-_WIKI_CACHE = {}
+_POOL_CACHE = {}
 _GT_FAILS = 0
 _MM_FAILS = 0
 
@@ -184,48 +184,90 @@ def extract_image(entry) -> str:
     return ""
 
 
-def fetch_wiki_image(title_text: str) -> str:
+def match_entity(title_text: str):
     haystack = (title_text or "").lower()
-    wiki_title = ""
-    for pattern, page_title in ENTITY_WIKI_MAP:
+    for pattern, wiki_title, commons_query in ENTITY_MAP:
         if re.search(pattern, haystack, re.I):
-            wiki_title = page_title
-            break
-    if not wiki_title:
-        return ""
-    if wiki_title in _WIKI_CACHE:
-        return _WIKI_CACHE[wiki_title]
-
-    for lang in ("en", "tr"):
-        try:
-            slug = urllib.parse.quote(wiki_title.replace(" ", "_"))
-            url = f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{slug}"
-            req = urllib.request.Request(
-                url,
-                headers={"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"},
-            )
-            with urllib.request.urlopen(req, timeout=4) as r:
-                data = json.loads(r.read().decode("utf-8", errors="ignore"))
-            thumb = ((data.get("thumbnail") or {}).get("source") or "").strip()
-            orig = ((data.get("originalimage") or {}).get("source") or "").strip()
-            img = thumb or orig
-            if img.startswith("http"):
-                _WIKI_CACHE[wiki_title] = img
-                return img
-        except Exception:
-            continue
-
-    _WIKI_CACHE[wiki_title] = ""
-    return ""
+            return wiki_title, commons_query
+    return "", ""
 
 
-def resolve_image(entry_img: str, text_for_entity: str, category: str, outlet: str) -> tuple:
+def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
+    cache_key = f"{commons_query}|{wiki_title}"
+    if cache_key in _POOL_CACHE:
+        return _POOL_CACHE[cache_key]
+
+    pool = []
+    headers = {"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"}
+
+    # 1. Wikimedia Commons arama havuzu (birden fazla farklı görsel)
+    try:
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "generator": "search",
+            "gsrnamespace": "6",
+            "gsrsearch": f"{commons_query} football",
+            "gsrlimit": "10",
+            "prop": "imageinfo",
+            "iiprop": "url|mime|width",
+            "iiurlwidth": "960",
+            "format": "json",
+        })
+        url = f"https://commons.wikimedia.org/w/api.php?{params}"
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=5) as r:
+            data = json.loads(r.read().decode("utf-8", errors="ignore"))
+        pages = (data.get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            infos = page.get("imageinfo") or []
+            if not infos:
+                continue
+            info = infos[0]
+            mime = str(info.get("mime") or "").lower()
+            if "svg" in mime or "tiff" in mime:
+                continue
+            width = int(info.get("width") or 0)
+            if width and width < 400:
+                continue
+            img = (info.get("thumburl") or info.get("url") or "").strip()
+            if img.startswith("http") and img not in pool:
+                pool.append(img)
+    except Exception:
+        pass
+
+    # 2. Yedek: Wikipedia özet görseli
+    if wiki_title:
+        for lang in ("en", "tr"):
+            try:
+                slug = urllib.parse.quote(wiki_title.replace(" ", "_"))
+                url = f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{slug}"
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=4) as r:
+                    data = json.loads(r.read().decode("utf-8", errors="ignore"))
+                thumb = ((data.get("thumbnail") or {}).get("source") or "").strip()
+                orig = ((data.get("originalimage") or {}).get("source") or "").strip()
+                img = thumb or orig
+                if img.startswith("http") and img not in pool:
+                    pool.append(img)
+            except Exception:
+                continue
+
+    _POOL_CACHE[cache_key] = pool
+    return pool
+
+
+def resolve_image(entry_img: str, title_for_entity: str, item_seed: str, category: str, outlet: str) -> tuple:
     img = (entry_img or "").strip()
     if img and not img.startswith("data:image/svg+xml"):
         return img, False
-    wiki_img = fetch_wiki_image(text_for_entity)
-    if wiki_img:
-        return wiki_img, True
+
+    wiki_title, commons_query = match_entity(title_for_entity)
+    if commons_query or wiki_title:
+        pool = fetch_commons_pool(commons_query, wiki_title)
+        if pool:
+            idx = int(hashlib.md5(item_seed.encode("utf-8")).hexdigest(), 16) % len(pool)
+            return pool[idx], True
+
     return make_svg_fallback(category, outlet), False
 
 
@@ -255,7 +297,7 @@ def main() -> None:
     by_url = {}
     purged = 0
     retranslated = 0
-    wiki_filled = 0
+    pool_filled = 0
 
     for item in existing_sorted:
         title = clean_text(item.get("title") or "")
@@ -280,11 +322,15 @@ def main() -> None:
 
         cat = item.get("category") or "Dünya Futbol Gündemi"
         outlet = item.get("outlet") or "SporGündem"
-        entity_text = f"{title} {' '.join(bullets)}"
-        new_img, used_wiki = resolve_image(item.get("image") or "", entity_text, cat, outlet)
+        seed = str(item.get("id") or item["url"])
+        cur_img = (item.get("image") or "").strip()
+        # Eski tekil Wikipedia görsellerini de havuzdan dağıtmak için sıfırla
+        if "upload.wikimedia.org" in cur_img and "commons" not in cur_img.lower():
+            cur_img = ""
+        new_img, used_pool = resolve_image(cur_img, title, seed, cat, outlet)
         item["image"] = new_img
-        if used_wiki:
-            wiki_filled += 1
+        if used_pool:
+            pool_filled += 1
 
         by_url[item["url"]] = item
 
@@ -305,12 +351,17 @@ def main() -> None:
                 summary_raw = clean_text(entry.get("summary") or "")
                 title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
-                entity_text = f"{raw_title} {title_tr} {summary_raw}"
-                image, used_wiki = resolve_image(extract_image(entry), entity_text, category, outlet)
-                if used_wiki:
-                    wiki_filled += 1
-
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
+                image, used_pool = resolve_image(
+                    extract_image(entry),
+                    f"{raw_title} {title_tr}",
+                    item_id,
+                    category,
+                    outlet,
+                )
+                if used_pool:
+                    pool_filled += 1
+
                 by_url[link] = {
                     "id": item_id,
                     "title": title_tr,
@@ -349,7 +400,7 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
-        f"retranslated={retranslated} wiki_filled={wiki_filled} added={added} "
+        f"retranslated={retranslated} pool_filled={pool_filled} added={added} "
         f"total={len(items)} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
 
