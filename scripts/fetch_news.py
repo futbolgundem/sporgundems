@@ -150,6 +150,8 @@ def main() -> None:
             purged += 1
             continue
 
-        is_non_tr = not re.search(r"[ğüşıöçĞÜŞİÖÇ]", title)
+     is_non_tr = not re.search(r"[ğüşıöçĞÜŞİÖÇ]", title)
         if is_non_tr and retranslated < 25:
-            src_lang = "it" if "gazzetta" in str(item.get("outlet",
+            outlet_name = str(item.get("outlet") or "").lower()
+            src_lang = "it" if "gazzetta" in outlet_name else "en"
+            tr_title = tr_translate(title, src_lang)
