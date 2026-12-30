@@ -1,7 +1,7 @@
 [
   {
     "id": "9dcf8b2876f2618d",
-    "title": "Match of the Day: Premier League highlights",
+    "title": "Günün Maçı: Premier Lig'den önemli anlar",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -9,7 +9,7 @@
     "published_at": "2026-12-31 03:06",
     "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0pvtwg3.jpg",
     "bullets": [
-      "All the goals from the final round of Premier League fixtures in 2026.",
+      "2026 Premier Lig fikstürlerinin son turundaki tüm goller.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -19,8 +19,27 @@
     ]
   },
   {
+    "id": "ff6dc41be0932006",
+    "title": "Liverpool, 10 kişi kalan Villa'ya karşı geri dönerek beş gol attı",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2026-12-31 02:10",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/957f/live/b06886c0-04a2-11f2-857b-116d6e26972c.jpg",
+    "bullets": [
+      "Liverpool, 2-0 geriye düştüğü maçta Aston Villa'yı Villa Park'ta 5-2 yenerek geri döndü. Andoni Iraola'nın takımı, Tyrone Mings'in devre arasında Villa'dan atılmasından yararlandı ve elde ettiği galibiyetle Premier Lig'de ilk dört sıraya geri döndü.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/videos/cxlyldde3g24o?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
     "id": "2cc367c901a5ace7",
-    "title": "Nottingham Forest fight back to snatch draw against Newcastle",
+    "title": "Nottingham Forest, Newcastle'a karşı beraberliği koparmak için mücadele etti",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -28,7 +47,7 @@
     "published_at": "2026-12-31 01:42",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/133d/live/3a4a99c0-04a1-11f2-83aa-1be806eb3ef7.jpg",
     "bullets": [
-      "Nottingham Forest come from 2-0 behind to draw with Newcastle United in a four-goal thriller at St James' Park.",
+      "Nottingham Forest, St James Park'ta oynanan ve dört golün atıldığı heyecan dolu maçta Newcastle United'a karşı 2-0 geriden gelerek berabere kaldı.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -39,7 +58,7 @@
   },
   {
     "id": "c9ea455b5ca6c658",
-    "title": "Norris, Bairstow feature on King's New Year's Honours list",
+    "title": "Norris ve Bairstow, Kral'ın Yeni Yıl Onur Listesi'nde yer aldı",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -47,7 +66,7 @@
     "published_at": "2026-12-31 01:30",
     "image": "https://e2.365dm.com/26/12/1920x1080/skysports-lando-norris-mclaren_7444271.jpg?20261230100943",
     "bullets": [
-      "Lando Norris and Jonny Bairstow are among several sports stars to have been recognised on the King's New Year's Honours list.",
+      "Lando Norris ve Jonny Bairstow, Kral'ın Yeni Yıl Onur Listesi'nde yer alan birçok spor yıldızı arasında yer alıyor.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -58,7 +77,7 @@
   },
   {
     "id": "a3ed1935e0c3b8d9",
-    "title": "Musetti sess off Djokovic comeback to win lucrative Six Kings Slam",
+    "title": "Musetti, Djokovic'in geri dönüşünü durdurarak kazançlı Six Kings Slam'i kazandı",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -66,7 +85,7 @@
     "published_at": "2026-12-31 01:30",
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-lorenzo-musetti-novak-djokovic_7444820.jpg?20261230224316",
     "bullets": [
-      "Lorenzo Musetti downed Novak Djokovic and bagged himself a huge payday as he took another big-name scalp to win the Six Kings Slam exhibition event in Riyadh.",
+      "Lorenzo Musetti, Novak Djokovic'i mağlup etti ve Riyad'da düzenlenen Six Kings Slam gösteri turnuvasını kazanmak için bir başka ünlü ismi devirerek büyük bir para ödülü kazandı.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -77,7 +96,7 @@
   },
   {
     "id": "ada4cb2f1e92cbeb",
-    "title": "Man Utd beat Sunderland to earn consecutive wins",
+    "title": "Manchester United, Sunderland'i yenerek üst üste galibiyetler aldı",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -85,7 +104,7 @@
     "published_at": "2026-12-31 01:28",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/502b/live/61e646b0-049b-11f2-857b-116d6e26972c.jpg",
     "bullets": [
-      "Marcus Rashford scores Manchester United's fastest goal of the season to help Mauricio Pochettino's side beat Sunderland 2-0 at Old Trafford and secure back-to-back wins for the first time since May.",
+      "Marcus Rashford, Manchester United'ın bu sezonki en hızlı golünü atarak Mauricio Pochettino'nun takımının Old Trafford'da Sunderland'i 2-0 yenmesine ve mayıstan bu yana ilk kez üst üste galibiyetler almasına yardımcı oldu.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -96,7 +115,7 @@
   },
   {
     "id": "007788c4f67c36c9",
-    "title": "Arsenal extend lead at the top after fighting back to beat Fulham",
+    "title": "Arsenal, Fulham'ı yenmek için mücadele ettikten sonra zirvedeki liderliğini sürdürdü",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -104,7 +123,7 @@
     "published_at": "2026-12-31 01:28",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e128/live/34b96370-04a0-11f2-b462-6bbda1ac84cb.jpg",
     "bullets": [
-      "Arsenal come from behind to beat Fulham 2-1 at Craven Cottage to move six points clear at the top of the Premier League, as Fulham suffer a fourth successive defeat.",
+      "Arsenal, Craven Cottage'da Fulham'ı 2-1 yenerek Premier Lig'in zirvesinde altı puan farkla liderliği ele geçirdi. Fulham ise üst üste dördüncü mağlubiyetini aldı.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -114,8 +133,27 @@
     ]
   },
   {
+    "id": "3436d848e73f4b93",
+    "title": "Sunderland transfer haberleri, söylentileri ve dedikoduları: Anlaşmalar, imzalar, kiralık oyuncular ve sözleşmeler hakkında canlı güncellemeler ve en son haberler - Sky Sports",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-31 01:10",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+VHJhbnNmZXIgUmFkYXLEsTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkdvb2dsZSBOZXdzIC8gVHJhbnNmZXI8L3RleHQ+PC9zdmc+",
+    "bullets": [
+      "Sunderland transfer haberleri, söylentileri ve dedikoduları: Anlaşmalar, imzalar, kiralık oyuncular ve sözleşmelerle ilgili canlı güncellemeler ve son haberler Sky Sports",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNmxZaHNHekZGb1hRNjR3bVkwRHBzd0V5OUZPT05YNG5WZVhaNTdPcU9Wa1BCZks3S2VianpqWUJOOGlBYjJRS1F0YUhRcC1BOWZGaTNQMWNkVF9IclJzUzJVVlQ3amxEQlJIOE1OTDQtVGpsN0dsWGs1bXJpd0dUdVIya3M2VmdGV2I2Wi1JcVhoTV8wbGVJRHBNY1ZmTGRHSTE4cFc0WHBwM0RyZk9HQmZIU0hlblZuT0Z3RTdWMWxlaFFZQlNYOFdTenhXeHoyUHlJeHJxN0lMU2E0cmRqY0lzcWVOMDdhMUdVVnRxNUs?oc=5",
+    "sources": [
+      "Google News / Transfer"
+    ]
+  },
+  {
     "id": "09514482380c489c",
-    "title": "Kilmarnock off the bottom as Hugill's double sees off Falkirk",
+    "title": "Hugill'in attığı iki golle Falkirk'i mağlup eden Kilmarnock, son sıradan kurtuldu",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -123,7 +161,7 @@
     "published_at": "2026-12-31 00:35",
     "image": "https://e2.365dm.com/26/12/1920x1080/skysports-joe-hugill-kilmarnock_7444812.jpg?20261230223545",
     "bullets": [
-      "Joe Hugill struck twice to lift Kilmarnock off the foot of the Scottish Premiership table with a 2-1 victory over Falkirk at Rugby Park.",
+      "Joe Hugill, Rugby Park'ta Falkirk'e karşı 2-1'lik galibiyetle Kilmarnock'u İskoç Premiership puan cetvelinin dibinden kurtardı.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -134,7 +172,7 @@
   },
   {
     "id": "482bd2b7b2aa40f2",
-    "title": "Klidje scores winner as Hibs beat St Mirren",
+    "title": "Klidje'nin golüyle Hibs, St Mirren'i mağlup etti",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -142,11 +180,49 @@
     "published_at": "2026-12-31 00:35",
     "image": "https://e2.365dm.com/26/12/1920x1080/skysports-hibernian-thibault_7444789.jpg?20261230221803",
     "bullets": [
-      "Hibs striker Thibault Klidje's early strike was enough to see off St Mirren in a 1-0 win and hand the hosts a much-needed victory in a congested battle at the Scottish Premiership basement.",
+      "Hibs'in forveti Thibault Klidje'nin maçın başlarında attığı gol, St Mirren'ı 1-0'lık skorla mağlup etmeye ve ev sahibi takıma İskoç Premier Ligi'nin alt sıralarında yaşanan yoğun mücadelede çok ihtiyaç duyulan bir galibiyeti getirmeye yetti.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
     "url": "https://www.skysports.com/football/hibernian-vs-st-mirren/report/558455",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "fa8d5291ba23c434",
+    "title": "Fadinger'in kırmızı kart görmesinin ardından Motherwell, Aberdeen'i durdurarak bir puan kazandı",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-31 00:35",
+    "image": "https://e1.365dm.com/26/12/1920x1080/skysports-lukas-fadinger-aberdeen_7444844.jpg?20261230230357",
+    "bullets": [
+      "Aberdeen, Motherwell'in Pittodrie'de oynanan ve 1-1'lik berabere sonuçlanan İskoç Premiership maçında mücadeleci bir puan almasıyla bir kişi fazla olmanın avantajını kullanamadı.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/aberdeen-vs-motherwell/report/558453",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "677834987510ce71",
+    "title": "Reus son dakikada penaltıyı kurtardı, Hearts St Johnstone karşısında puanı korudu",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2026-12-31 00:35",
+    "image": "https://e1.365dm.com/26/12/1920x1080/skysports-hearts-st-johnstone_7444828.jpg?20261230225246",
+    "bullets": [
+      "Hearts kalecisi Beau Reus, McDiarmid Park'ta 0-0 berabere biten maçta St Johnstone'dan Josh Campbell'ın penaltısını son anda kurtararak golü önledi.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/st-johnstone-vs-hearts/report/558458",
     "sources": [
       "Sky Sports"
     ]
@@ -1023,6 +1099,25 @@
     "url": "https://football-italia.net/nottingham-forest-push-for-araujo-ederson/",
     "sources": [
       "Football Italia"
+    ]
+  },
+  {
+    "id": "98b3d4a49c41b85e",
+    "title": "Manchester City Transfer Söylentisi: Arsenal, Chelsea ve Bayern'in İlgi Göstermesi Üzerine Phil Foden'ın Ayrılmayı Düşündüğü Bildiriliyor - Dave.Sport",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 16:28",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Arsenal_Football_Club_%2C_Emirates_stadium_09.jpg/960px-Arsenal_Football_Club_%2C_Emirates_stadium_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "bullets": [
+      "Manchester City Transfer Söylentisi: Arsenal, Chelsea ve Bayern'in İlgi Göstermesi Üzerine Phil Foden'ın Takımdan Ayrılmayı Düşündüğü Bildiriliyor Dave.Sport",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbVhYU3dIOUVjRlFOWkdRdUF1bXFlaG1xemk3dHh4LWlDVkJfUnQ4Y3Q5bDNieWxURXhTWWJOUDZ2TFh4MVZxaHN1c0lrUjRHNzVnWnl2Y0xWc0JMaDFydzJoNDlTOXBSRnF4cWE5M2d5N1VHNHo3bUFpdllBRS1ZMVpR?oc=5",
+    "sources": [
+      "Google News / Transfer"
     ]
   },
   {
@@ -2182,101 +2277,6 @@
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBPLWExSVYxOVEtMFV6emg4VF90SW1JUEFRZVJMTFp2VVFZYUxUTXBvX1lmZm5RdkFsbkxXT3VXNzc4SmNER21lTlVQRWlrTjgydGRnZWFJTnhXZWpEM2huemZhQy11MmVUYlE?oc=5",
     "sources": [
       "Google News / Kulüpler"
-    ]
-  },
-  {
-    "id": "b1eafe44cdc65c5b",
-    "title": "Everton, Man City ile golsüz berabere kaldığı maçta kaçırdığı fırsatlara üzüldü",
-    "outlet": "BBC Sport",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport",
-    "tone": "Nötr",
-    "published_at": "2026-12-30 01:58",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3dd0/live/87e7dca0-03da-11f2-b462-6bbda1ac84cb.jpg",
-    "bullets": [
-      "Manchester City kalecisi Geronimo Rulli, Hill Dickenson Stadyumu'nda Everton'ı durdurarak Premier Lig'deki ilk maçında gol yemedi. İki takım arasındaki Premier Lig maçı golsüz sona erdi.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/cmx28rrryqqeo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-      "BBC Sport"
-    ]
-  },
-  {
-    "id": "044d576521ea55c3",
-    "title": "Transfer news LIVE: Arsenal Nusa breakthrough; Haaland clause; Man Utd striker deal - London Evening Standard",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-30 01:33",
-    "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/53/Arsenal_FC.svg/330px-Arsenal_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "Transfer news LIVE: Arsenal Nusa breakthrough; Haaland clause; Man Utd striker deal London Evening Standard",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZnRnY1BEVjZBUW95WFFwbVpya0lxa2JkczhTcmZubzZSZkYyTXVZT25HSGdZWlZkV2szWnAxVXVhZlVQck5HZ3RHSGpOakFQRVBXZzVrUWdmcEpBOHI2NlViLTRsWThFUXFMaFdTYk4wUk9USkIxMldPVjBWanRJYjY4bEQ0cTNzRDFORjdGUHR6NDRYazhYSjV2bnc2ZzhMU0dxYUhDOG5NNkJEMW5BdjhhbzduR3BtS3RRM1FsbUVSQVNGQ29pSkxoZHlFeWM?oc=5",
-    "sources": [
-      "Google News / Transfer"
-    ]
-  },
-  {
-    "id": "caee6859a1f2ce39",
-    "title": "Arteta: Arsenal \"özel yetenek\" Dowman'ı kullanmalı",
-    "outlet": "BBC Sport",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport",
-    "tone": "Nötr",
-    "published_at": "2026-12-30 01:31",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bcda/live/c0f91dc0-03a7-11f2-a41a-23ad6c33c3a9.jpg",
-    "bullets": [
-      "Arsenal menajeri Mikel Arteta, genç Max Dowman'ın Premier Lig şampiyonluğunu koruma hedeflerinde \"kullanmaları gereken\" \"özel bir yetenek\" olduğunu söylüyor.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cm3vvwn7z75wo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-      "BBC Sport"
-    ]
-  },
-  {
-    "id": "f28d0ea00f6916c2",
-    "title": "Beş yıldızlı Leeds, Hull'u bozguna uğratarak ilk dört sıraya yükseldi",
-    "outlet": "BBC Sport",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport",
-    "tone": "Nötr",
-    "published_at": "2026-12-30 01:29",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4759/live/e4a9fe50-03d5-11f2-857b-116d6e26972c.jpg",
-    "bullets": [
-      "Leeds United, Hull City'nin bu sezonki ev sahibi olarak yenilmezlik serisine son vererek deplasmanda 5-0'lık net bir galibiyetle Premier Lig'in ilk dört sırasında yer aldı.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/ck879wwwl4gpo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-      "BBC Sport"
-    ]
-  },
-  {
-    "id": "f92a76594232a5d5",
-    "title": "Marmoush gol attı ancak Tottenham evinde Brighton'a karşı berabere kaldı",
-    "outlet": "BBC Sport",
-    "category": "Dünya Futbol Gündemi",
-    "source": "BBC Sport",
-    "tone": "Nötr",
-    "published_at": "2026-12-30 01:29",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/27c9/live/d7ce2fa0-03d8-11f2-857b-116d6e26972c.jpg",
-    "bullets": [
-      "Omar Marmoush, teknik direktörü Roberto De Zerbi'nin son eleştirilerine Tottenham'a gol atarak yanıt veriyor ancak bu galibiyet için yeterli olmuyor çünkü ev sahibi takım Premier Lig'de Brighton ile 1-1 berabere kalıyor.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
-    "url": "https://www.bbc.co.uk/sport/football/videos/cr0jx666v1yjo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-      "BBC Sport"
     ]
   }
 ]
