@@ -1,7 +1,83 @@
 [
   {
+    "id": "4b6e8607c98b5012",
+    "title": "Resmî: Hermoso, Roma ile 2028'e kadar yeni sözleşme imzaladı",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 21:05",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
+    "bullets": [
+      "Roma, Mario Hermoso'nun yeni bir sözleşme imzaladığını ve böylece...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/official-hermoso-signs-new-roma-deal/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
+    "id": "560739187be2c425",
+    "title": "Cassano 6 kez sınıfta kaldı, CR7 uzaklaştırıldı: Futbolcular ve okul, zor bir ilişki. Ama biri Cambridge'den mezun oldu",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 21:05",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/files/fp/uploads/2026/12/30/6b352c46ec127.r_d.408-255-12359.jpeg",
+    "bullets": [
+      "Buffon'un günde yedi saatlik ders çalışması, Vialli'nin diploması, Balotelli'nin lise diploması, Palmer'ın Cambridge'deki üniversite diploması: Sporun ders kitaplarıyla buluştuğu anlar",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/storie/30-12-2026/calcio-e-studi-dalla-condotta-di-cristiano-ronaldo-ai-voti-di-cassano/calciatori-a-scuola-nbsp.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "ed2c594bd9343bbd",
+    "title": "Fiorentina, Lazio maçı öncesinde Gonçalves ve Mastantuono ile ilgili son gelişmeler",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 20:55",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/30/6b3532f0d203d.jpeg",
+    "bullets": [
+      "Teknik direktör Valoni, konferansta cumartesi günü saat 15.00'te Franchi'de oynanacak maçı anlattı.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/calcio/fantanews/30-12-2026/fiorentina-le-ultime-da-vanoli-in-vista-della-lazio-su-goncalves-e-mastantuono.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "7035bbd9cebd39dc",
+    "title": "Vanoli, Napoli ile bağlantıları nedeniyle Mastantuono'nun takımdan ayrılacağına dair ima da bulundu: \"Hiç kimse Fiorentina'dan önce gelmez.\"",
+    "outlet": "Football Italia",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Football Italia",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 20:40",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
+    "bullets": [
+      "Paolo Vanoli, Real Madrid...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Football Italia üzerinden derlenen dış basın özeti.",
+    "url": "https://football-italia.net/vanoli-hints-at-mastantuono-exit-amid-napoli/",
+    "sources": [
+      "Football Italia"
+    ]
+  },
+  {
     "id": "aad62e11972c63c8",
-    "title": "Fulham vs Arsenal build-up LIVE!",
+    "title": "Fulham - Arsenal maçı öncesi CANLI!",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -9,7 +85,7 @@
     "published_at": "2026-12-30 20:30",
     "image": "https://e0.365dm.com/26/12/1920x1080/skysports-premier-league-fulham_7439146.jpg?20261221100216",
     "bullets": [
-      "Fulham vs Arsenal build-up LIVE!",
+      "Fulham - Arsenal maçı öncesi CANLI!",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -20,7 +96,7 @@
   },
   {
     "id": "68dab1fe2e0b3c7d",
-    "title": "How much do Serie A referees earn, and what do mistakes cost them?",
+    "title": "Serie A hakemleri ne kadar kazanıyor ve hataları onlara neye mal oluyor?",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -28,7 +104,7 @@
     "published_at": "2026-12-30 20:10",
     "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
     "bullets": [
-      "A top Serie A referee can earn up to €170,000 a season, but mistakes can...",
+      "Üst düzey bir Serie A hakemi sezon başına 170.000 €'ya kadar kazanabilir, ancak hatalar...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -39,7 +115,7 @@
   },
   {
     "id": "8673d1351af88aa6",
-    "title": "Sono ai margini con Spalletti, ma il mercato non ingrana: Juve, cosa fare con Gatti, Kelly e Rugani?",
+    "title": "Spalletti ile birlikte kenarda bekliyorlar, ancak transfer piyasası istenen şekilde ilerlemiyor: Juventus, Gatti, Kelly ve Rugani ile ne yapacak?",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -47,7 +123,7 @@
     "published_at": "2026-12-30 20:09",
     "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2025/03/28/67e6e3bf83b15.r_d.1246-955-2501.jpeg",
     "bullets": [
-      "Tra le necessità del bilancio e le ambizioni personali, la situazione dei tre rischia di essere poco funzionale al progetto di ricostruzione del club. Ecco la situazione",
+      "Bütçe gereklilikleri ve kişisel hedefler arasında, bu üçlünün durumu kulübün yeniden yapılanma projesi için pek de elverişli olmayabilir. İşte durum böyle.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -58,7 +134,7 @@
   },
   {
     "id": "01066c5a6b0c97c3",
-    "title": "Bristol City appoint Oxford's Ramsey as head coach",
+    "title": "Bristol City, Oxford'dan Ramsey'i baş antrenör olarak atadı",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -66,7 +142,7 @@
     "published_at": "2026-12-30 20:00",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5d03/live/7fb9f990-02b4-11f2-8f7a-674c63c71558.jpg",
     "bullets": [
-      "Bristol City appoint Oxford United boss Aaron Ramsey as their new manager.",
+      "Bristol City, Oxford United'ın teknik direktörü Aaron Ramsey'i yeni teknik direktörü olarak atadı.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -77,7 +153,7 @@
   },
   {
     "id": "559f7e40dea3e657",
-    "title": "Bristol City appoint Ramsey as head coach",
+    "title": "Bristol City, Ramsey'i teknik direktör olarak atadı",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -85,7 +161,7 @@
     "published_at": "2026-12-30 20:00",
     "image": "https://e1.365dm.com/26/12/1920x1080/skysports-aaron-ramsey-bristol-city_7443608.jpg?20261229113252",
     "bullets": [
-      "Oxford United boss and former Wales captain Aaron Ramsey has been named as the new head coach of Bristol City on a three-and-a-half-year contract.",
+      "Oxford United'ın patronu ve eski Galler kaptanı Aaron Ramsey, üç buçuk yıllık bir sözleşmeyle Bristol City'nin yeni baş antrenörü oldu.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -96,7 +172,7 @@
   },
   {
     "id": "9febcbc8b96356f4",
-    "title": "Fiorentina, Vanoli non molla: \"Pongracic recuperato, ne usciremo\"",
+    "title": "Fiorentina, Vanoli pes etmiyor: \"Pongracic iyileşti, bu durumdan çıkacağız\"",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -104,7 +180,7 @@
     "published_at": "2026-12-30 19:55",
     "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/uploads/2026/12/30/6b3532f0d203d.jpeg",
     "bullets": [
-      "Il difensore è a disposizione, ma restano due dubbi in vista della sfida",
+      "Savunma oyuncusu hazır, ancak maç öncesinde iki soru işareti var.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -115,7 +191,7 @@
   },
   {
     "id": "1fa6a6c14b6d75f2",
-    "title": "Anderson produces another vintage performance to reach last eight at Worlds",
+    "title": "Anderson, Dünya Şampiyonası'nda son sekize kalmak için bir başka üstün performans sergiledi",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -123,7 +199,7 @@
     "published_at": "2026-12-30 19:45",
     "image": "https://e0.365dm.com/26/12/1920x1080/skysports-gary-anderson-darts_7444492.jpg?20261230164327",
     "bullets": [
-      "Gary Anderson stormed into his 11th PDC World Darts Championship quarter-final with an emphatic 4-0 victory over Daryl Gurney on Wednesday.",
+      "Gary Anderson, Çarşamba günü Daryl Gurney'i 4-0 gibi net bir skorla yenerek 11. PDC Dünya Dart Şampiyonası çeyrek finaline yükseldi.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -134,7 +210,7 @@
   },
   {
     "id": "ffe8dc2b74aa13db",
-    "title": "Capello sulla proposta di Del Piero: \"Allora allarghiamo anche le porte... Ma il nuovo è bello\"",
+    "title": "Capello, Del Piero'nun teklifi hakkında: \"O zaman kaleleri de genişletelim... Ama yenilik iyidir\"",
     "outlet": "Gazzetta",
     "category": "Dünya Futbol Gündemi",
     "source": "Gazzetta",
@@ -142,7 +218,7 @@
     "published_at": "2026-12-30 19:41",
     "image": "https://dimages2.gazzettaobjects.it/files/image_618_349/files/fp/uploads/2026/12/30/6b35207b76721.r_d.572-633-3089.jpeg",
     "bullets": [
-      "L'ex capitano bianconero ha lanciato una proposta: \"Il calcio di oggi è diventato noioso, meglio giocare in 10 contro 10\". E l'ex allenatore la analizza nel dettaglio: \"Non sono un conservatore, di sicuro aumenterebbero",
+      "Siyah-beyazlıların eski kaptanı bir öneride bulundu: \"Günümüz futbolu sıkıcı hale geldi, 10'a 10 oynamak daha iyi olur.\" Eski teknik direktör ise bu öneriyi ayrıntılı bir şekilde analiz ediyor: \"Ben muhafazakâr biri değilim, bu kesinlikle",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Gazzetta üzerinden derlenen dış basın özeti.",
@@ -153,7 +229,7 @@
   },
   {
     "id": "52f9c5f759a5b7f1",
-    "title": "Palmeiras want Napoli’s David Neres to replace former Lazio and West Ham winger",
+    "title": "Palmeiras, Napoli'den David Neres'i eski Lazio ve West Ham kanat oyuncusunun yerine almak istiyor",
     "outlet": "Football Italia",
     "category": "Dünya Futbol Gündemi",
     "source": "Football Italia",
@@ -161,7 +237,7 @@
     "published_at": "2026-12-30 19:40",
     "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
     "bullets": [
-      "Palmeiras have turned to Napoli’s David Neres as they prepare for the possible departure of...",
+      "Palmeiras, olası bir ayrılığa hazırlanırken Napoli'den David Neres'e yöneldi...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "Football Italia üzerinden derlenen dış basın özeti.",
@@ -1388,7 +1464,7 @@
   },
   {
     "id": "a7e8fac01da887fb",
-    "title": "The 'next Van Dijk' thriving after Barca and Chelsea setbacks",
+    "title": "\"Geleceğin Van Dijk'ı\" Barça ve Chelsea'deki aksiliklerin ardından yükselişe geçti",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -1396,7 +1472,7 @@
     "published_at": "2026-12-30 10:43",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/da95/live/1a73daa0-e8de-11f1-a3b9-79c60ec9ab33.jpg",
     "bullets": [
-      "Xavier Mbuyamba is rebuilding his career with LASK after overcoming adversity at Barcelona and Chelsea.",
+      "Xavier Mbuyamba, Barcelona ve Chelsea'de yaşadığı sıkıntıların üstesinden geldikten sonra LASK'ta kariyerini yeniden inşa ediyor.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -2201,82 +2277,6 @@
     "url": "https://www.skysports.com/f1/news/12040/13628391/christian-horner-ferrari-hold-exploratory-talks-with-former-red-bull-team-boss-amid-assessment-of-internal-external-candidates",
     "sources": [
       "Sky Sports"
-    ]
-  },
-  {
-    "id": "55dfea53ba8791a9",
-    "title": "Resmî: Frosinone, Abraham'ı Hammarby'den yaklaşık 4 milyon € karşılığında satın aldı",
-    "outlet": "Football Italia",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Football Italia",
-    "tone": "Nötr",
-    "published_at": "2026-12-29 20:34",
-    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
-    "bullets": [
-      "Beklendiği gibi Frosinone, İsveç kulübü Hammarby'den Paulos Johannes Abraham'ı...",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Football Italia üzerinden derlenen dış basın özeti.",
-    "url": "https://football-italia.net/official-frosinone-buy-abraham-from-hammarby/",
-    "sources": [
-      "Football Italia"
-    ]
-  },
-  {
-    "id": "76ab550587765b50",
-    "title": "PSG'nin 1 Ocak'ta Kenan Yıldız için resmî teklif yapacağı bildiriliyor - Football Italia",
-    "outlet": "Google News / Kenan",
-    "category": "Dış Basında Türkler",
-    "source": "Google News / Kenan",
-    "tone": "Nötr",
-    "published_at": "2026-12-29 20:22",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "PSG'nin 1 Ocak'ta Kenan Yıldız için resmî teklif yapacağı bildirildi Football Italia",
-      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SdG1hemV4OEtxNlV3ZWpYd2tjZzVTRWJGeWZWcmx6a0w0OG9MeFkzazZjc1ktNHNOUjkwWHlUYVBBQ0o1eFM2Tm1UemRheklkdjBVa3lFMnN4MDlibmRzZVJselFTdWdobWFIYy1sV1RNTnBGWkx1cUJyZzRRZ9IBgwFBVV95cUxNR3BSNTFxd3BISkllMzdoQXhEVW1tSW1jWjZublZpZnVrZWxyYmhnRDVlUTZtUF85ZjhOY0pEOWp5dkFnbDRiTzBNNzZfVG5yaF9POUNLeWRnMlNyMkxYQXd6Q25NMkJ2WERKRS1SazFVakh3T3NQSnhhdlZTMWVoSE93MA?oc=5",
-    "sources": [
-      "Google News / Kenan"
-    ]
-  },
-  {
-    "id": "4a030b9522bca937",
-    "title": "PSG'nin 1 Ocak'ta Kenan Yıldız için resmî teklif yapacağı bildiriliyor",
-    "outlet": "Football Italia",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Football Italia",
-    "tone": "Nötr",
-    "published_at": "2026-12-29 20:20",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "L'Equipe, Paris Saint-Germain'in Juventus'a... için resmî bir teklif yapmasının beklendiğini doğruladı.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Football Italia üzerinden derlenen dış basın özeti.",
-    "url": "https://football-italia.net/report-psg-to-make-formal-kenan-yildiz-offer/",
-    "sources": [
-      "Football Italia"
-    ]
-  },
-  {
-    "id": "53513836e2b2c358",
-    "title": "Resmî: Fiorentina, 4 Ocak'tan itibaren yeni CEO olarak Antonello'yu görevlendirdi",
-    "outlet": "Football Italia",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Football Italia",
-    "tone": "Nötr",
-    "published_at": "2026-12-29 20:06",
-    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+RMO8bnlhIEZ1dGJvbCBHw7xuZGVtaTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkZvb3RiYWxsIEl0YWxpYTwvdGV4dD48L3N2Zz4=",
-    "bullets": [
-      "Fiorentina, Inter'deki görevlerinin ardından Alessandro Antonello'yu resmî olarak yeni CEO'su olarak atadı...",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Football Italia üzerinden derlenen dış basın özeti.",
-    "url": "https://football-italia.net/official-fiorentina-hire-antonello-as-new-ceo/",
-    "sources": [
-      "Football Italia"
     ]
   }
 ]
