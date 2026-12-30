@@ -1,5 +1,24 @@
 [
   {
+    "id": "6251c3550413b196",
+    "title": "Inter ve Milan, 2026'da aşk dolu bir yıl. San Siro'da iki milyon Inter taraftarı, Milan ise ortalama 74 bin seyirciyle rekor kırdı",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-31 00:33",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/30/6b35181317271.jpeg",
+    "bullets": [
+      "Milano'da tutku dolu bir yıl oldu. 2025-26 Serie A sezonunda maç başına seyirci sayısında lider olan Rossoneriler, Ocak ayından bu yana toplamda ise lider konumda olan Nerazzurrilere karşı mücadele ediyor. Ocak-Aralık dönemi arasındaki en iyi maç? Tabii ki de derbi...",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Milan/30-12-2026/milan-e-inter-spettatori-record-nel-2026-due-milioni.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
     "id": "1ff0cc132545c596",
     "title": "Welbeck ve Estevao'nun önünde seçildi - Chelsea'nin genç oyuncusu Ezenwata kim?",
     "outlet": "BBC Sport",
@@ -130,6 +149,25 @@
     "url": "https://football-italia.net/besiktas-close-in-on-deal-for-napoli-rrahmani/",
     "sources": [
       "Football Italia"
+    ]
+  },
+  {
+    "id": "a7f279254d3824d3",
+    "title": "Manchester United transfer haberleri, söylentileri ve dedikoduları: Anlaşmalar, imzalar, kiralık oyuncular ve sözleşmeler hakkında canlı güncellemeler ve en son haberler - Sky Sports",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 22:17",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEyMDAgNjMwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWIxNDI0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2IxZDM2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTgwIiBjeT0iMzE1IiByPSIxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMjQiLz48dGV4dCB4PSI3MiIgeT0iMTIwIiBmaWxsPSIjZTViOGM4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCI+VHJhbnNmZXIgUmFkYXLEsTwvdGV4dD48dGV4dCB4PSI3MiIgeT0iMzQwIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3MiIgZm9udC13ZWlnaHQ9IjgwMCI+U1BPUkfDnE5ERU08L3RleHQ+PHRleHQgeD0iNzIiIHk9IjQwNSIgZmlsbD0iI2QwYzZkNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiPkdvb2dsZSBOZXdzIC8gVHJhbnNmZXI8L3RleHQ+PC9zdmc+",
+    "bullets": [
+      "Manchester United transfer haberleri, söylentileri ve dedikoduları: Anlaşmalar, imzalar, kiralık oyuncular ve sözleşmeler hakkında canlı güncellemeler ve en son haberler Sky Sports",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNVGxETjVqU2RwQ2J1N2o5MHliQkNSM2lLejh6TGN1UjIyTnZ3R3YyZVlQM0NBZ3dVOXF0Wk5yWHpvRl9zcmpmU2plOXRZeEhULTJuZGo3TDg2ai1SaUZObl9Md2IzUWUzNVU4LXhRWEhoeHhRZDFYb0x5T2F5dGFqZlZRWEhGZE5NTjNLdEpUSFV6bFJFM3BaQnZYU3p5OEJsMTJHS0xNbGlwbzZWM3o5a2FlUEZ1ZEtjaUIzdWxUaEdzNlcyNGMtTGE3N0FnN1pCZnk2TjBoZ1dnQUxyWUhLb0VFYWF0VC1VMDJiZQ?oc=5",
+    "sources": [
+      "Google News / Transfer"
     ]
   },
   {
@@ -2239,44 +2277,6 @@
     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1MYlZyaVI5a2ZUS0Z5TmVKMjJSRnV4bE04M3ZJeVhvQkswbWZFa3RWX1VmVUhwaXdKbHNROEJNX3BrS3NlLVpabzVURkdvMGNmdkI2UGpmazdodVBmdzZ3R0RocXhmTTY1am5uM3BRbjRqV3lGZjBqdw?oc=5",
     "sources": [
       "Google News / Arda"
-    ]
-  },
-  {
-    "id": "bc66c19251372da6",
-    "title": "EFL'den son haberler: Appleton, Oxford'a dönmeye hazırlanıyor, Ramsey Bristol City'ye transfer olmaya çok yakın",
-    "outlet": "Sky Sports",
-    "category": "Transfer Radarı",
-    "source": "Sky Sports",
-    "tone": "Nötr",
-    "published_at": "2026-12-29 23:42",
-    "image": "https://e2.365dm.com/26/12/1920x1080/skysports-ramsey-oxford_7441578.jpg?20261226102857",
-    "bullets": [
-      "EFL'den son haberler: Appleton, Oxford'a dönmeye hazırlanıyor, Ramsey Bristol City'ye transfer olmaya çok yakın",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
-    "url": "https://www.skysports.com/football/live-blog/12040/13163353/championship-news-transfer-latest-and-gossip-plus-efl-updates-from-league-one-and-league-two",
-    "sources": [
-      "Sky Sports"
-    ]
-  },
-  {
-    "id": "45a29848376395a2",
-    "title": "Chelsea'de Bugün Transfer Haberleri: Fofana'nın geleceği netleşti, 50 milyon €'luk yıldız hedefleniyor - FootballTransfers.com",
-    "outlet": "Google News / Transfer",
-    "category": "Transfer Radarı",
-    "source": "Google News / Transfer",
-    "tone": "Nötr",
-    "published_at": "2026-12-29 23:05",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "bullets": [
-      "Chelsea Transfer Haberleri Bugün: Fofana'nın geleceği netleşti, 50 milyon €'luk yıldız hedefleniyor FootballTransfers.com",
-      "Transfer Radarı başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
-    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxON29kX0J1S2V5d3k5VEJ4bWN2VGpSanVHMUNIbGw1c2tEdTBLYnZlQWk4TTJWNkl0Nm1oT1VXVk9JYkZKSnQtZTJyNGdoTWlVRGo1aWRZREF1bllXQnlPb0lPTmpDNEM4UmJaZ2RCWXJyUjM1TW1BdnkzdTlzNkNnaGJUV2hBMTYtbkVrN2UtcEFXS3VPOEZ6RnFOakVDaXJxNEFOanhSVjBENEp5WVpHLWxYajFaZ2J4dkpNYkFnd1NLZHNPNkN3MHJuX0pBWmExRU9zMDFsU18zZWJ3Sjl3MFZEQzNoMTN6UjdvUHVJRnN4Zw?oc=5",
-    "sources": [
-      "Google News / Transfer"
     ]
   }
 ]
