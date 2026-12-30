@@ -1,5 +1,24 @@
 [
   {
+    "id": "735b48205831bffe",
+    "title": "Woltemade: \"İyi olmadığımı yazıyordunuz, peki şimdi ne olacak? Moda, Play'den daha iyi. Spalletti, ne hava ama!\"",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 09:41",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/28/6b321db5a9651.r_d.987-529-3958.jpeg",
+    "bullets": [
+      "Juventus'un forvet oyuncusu ilk kez saha içi ve saha dışındaki hayatını anlatıyor: \"Kolo Muani ile inanılmaz bir uyumumuz var, daha önce hiç böyle bir takım arkadaşım olmamıştı. Hedefler? Dördüncü sıra ve Avrupa'da şampiyonluk",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Juventus/30-12-2026/juve-woltemade-intervista-kolo-muani-moda-spalletti.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
     "id": "4fbe07575be3959a",
     "title": "Bernardo Silva'nın Real Madrid'de bir Arda Güler Sorunu Var - roundtable.io",
     "outlet": "Google News / Arda",
@@ -2258,25 +2277,6 @@
     "url": "https://football-italia.net/mastantuono-idea-napoli-real-madrid-fiorentina/",
     "sources": [
       "Football Italia"
-    ]
-  },
-  {
-    "id": "cc6c3ae32997cdd5",
-    "title": "Rafa Marín, De Laurentiis'in eleştirilerini geride bıraktı: \"Mücadele devam ediyor\"",
-    "outlet": "Gazzetta",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Gazzetta",
-    "tone": "Nötr",
-    "published_at": "2026-12-28 17:46",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/uploads/2026/12/28/6b3263e4075aa.jpeg",
-    "bullets": [
-      "Başkanın sosyal medya ve televizyon üzerinden yaptığı çıkışa maruz kalan Rafa Marin, antrenmanlara yeniden başlanmasıyla birlikte Instagram'da bir paylaşım yaparak geri döndü.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
-    "url": "https://www.gazzetta.it/Calcio/Serie-A/Napoli/28-12-2026/napoli-rafa-marin-le-critiche-di-de-laurentiis-sono-alle-spalle-la-battaglia-continua.shtml",
-    "sources": [
-      "Gazzetta"
     ]
   }
 ]
