@@ -1,7 +1,7 @@
 [
   {
     "id": "d71a6153b9d718cb",
-    "title": "'Be careful what you wish for' - Moyes warns fans",
+    "title": "\"Ne dilediğinize dikkat edin\" - Moyes taraftarları uyarıyor",
     "outlet": "BBC Sport",
     "category": "Dünya Futbol Gündemi",
     "source": "BBC Sport",
@@ -9,7 +9,7 @@
     "published_at": "2026-12-30 02:54",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/30ef/live/c39503e0-03df-11f2-bc25-99effdf91edc.jpg",
     "bullets": [
-      "Everton boss David Moyes warns fans to be \"careful what you wish for\" after they voiced their frustration at the club's recent poor run of form.",
+      "Everton'un teknik direktörü David Moyes, kulübün son dönemdeki kötü gidişatından duydukları hayal kırıklığını dile getiren taraftarları \"Dilediğinize dikkat edin\" diye uyardı.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
     ],
     "context": "BBC Sport üzerinden derlenen dış basın özeti.",
@@ -20,7 +20,7 @@
   },
   {
     "id": "d54c6d7ac0f7b0d1",
-    "title": "Papers: Everton and Man Utd keen on Stones",
+    "title": "Gazeteler: Everton ve Manchester United, Stones ile ilgileniyor",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -28,7 +28,7 @@
     "published_at": "2026-12-30 02:39",
     "image": "https://e2.365dm.com/26/08/1920x1080/skysports-paper-talk-football_7317647.jpg?20260809160824",
     "bullets": [
-      "The top stories and transfer rumours from Wednesday's newspapers...",
+      "Çarşamba günkü gazetelerden en önemli haberler ve transfer söylentileri...",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -58,7 +58,7 @@
   },
   {
     "id": "d0b811b23f616941",
-    "title": "Littler eases past Dekker to set up quarter-final with Cross",
+    "title": "Littler, Dekker'ı kolayca geçerek Cross ile çeyrek finalde eşleşti",
     "outlet": "Sky Sports",
     "category": "Transfer Radarı",
     "source": "Sky Sports",
@@ -66,7 +66,7 @@
     "published_at": "2026-12-30 02:19",
     "image": "https://e2.365dm.com/26/12/1920x1080/skysports-darts-littler-dekker_7444151.jpg?20261229232117",
     "bullets": [
-      "Highlights from the fourth round of the World Darts Championship match between Luke Littler and Cor Dekker at Alexandra Palace.",
+      "Alexandra Palace'ta Luke Littler ile Cor Dekker arasında oynanan Dünya Dart Şampiyonası dördüncü tur maçından önemli anlar.",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
@@ -339,6 +339,25 @@
     "url": "https://www.gazzetta.it/Calcio/Calciomercato/Inter/storie/29-12-2026/donnarumma-all-inter-i-portieri-che-hanno-giocato-con-milan-e-inter/donnarumma-il-prossimo.shtml",
     "sources": [
       "Gazzetta"
+    ]
+  },
+  {
+    "id": "2acf28725714ff90",
+    "title": "Real Madrid CF Resmi Sitesi - Real Madrid CF | Resmi Site",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 23:45",
+    "image": "https://upload.wikimedia.org/wikipedia/tr/9/98/Real_Madrid.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bullets": [
+      "Real Madrid CF Resmi Web Sitesi Real Madrid CF | Resmi Web Sitesi",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1MYlZyaVI5a2ZUS0Z5TmVKMjJSRnV4bE04M3ZJeVhvQkswbWZFa3RWX1VmVUhwaXdKbHNROEJNX3BrS3NlLVpabzVURkdvMGNmdkI2UGpmazdodVBmdzZ3R0RocXhmTTY1am5uM3BRbjRqV3lGZjBqdw?oc=5",
+    "sources": [
+      "Google News / Arda"
     ]
   },
   {
@@ -2258,25 +2277,6 @@
     "url": "https://football-italia.net/report-donnarumma-agent-met-inter-man-city/",
     "sources": [
       "Football Italia"
-    ]
-  },
-  {
-    "id": "41aa8222ab119a72",
-    "title": "Endrick ve üst düzey bir stoper, Milan'ın şampiyonluk hedefi için 100 milyonluk planı",
-    "outlet": "Gazzetta",
-    "category": "Dünya Futbol Gündemi",
-    "source": "Gazzetta",
-    "tone": "Nötr",
-    "published_at": "2026-12-28 17:04",
-    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/12/22/6b2a24923eb6c.r_d.1500-862-1760.jpeg",
-    "bullets": [
-      "Gila'nın sakatlığı, Rossonerileri savunma hattına takviye yapmaya yönlendirecek, hücum hattında ise hedef her zaman Real Madrid'in Brezilyalı oyuncusu olmaya devam edecek. Bir savunma oyuncusuyla birlikte gelirse, Milanlılar... 100 sınırını aşacaklar.",
-      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
-    ],
-    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
-    "url": "https://www.gazzetta.it/Calcio/Calciomercato/Milan/28-12-2026/mercato-milan-endrick-difensore-centrale-100-milioni-scudetto.shtml",
-    "sources": [
-      "Gazzetta"
     ]
   }
 ]
