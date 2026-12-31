@@ -21,7 +21,7 @@ TR_TZ = timezone(timedelta(hours=3))
 NOW_TR = datetime.now(TR_TZ)
 NOW_STR = NOW_TR.strftime("%Y-%m-%d %H:%M")
 
-MAX_IMG_USES = 2
+MAX_IMG_USES = 3
 
 FEEDS = [
     ("Football Italia", "Dünya Futbol Gündemi", "https://football-italia.net/feed/", "en"),
@@ -33,6 +33,39 @@ FEEDS = [
     ("Google News / Kulüpler", "Kulüplerimiz Avrupa'da", "https://news.google.com/rss/search?q=(Galatasaray+OR+Fenerbahce+OR+Besiktas+OR+Trabzonspor)+transfer&hl=en-US&gl=US&ceid=US:en", "en"),
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
+
+# Sabit, yüksek çözünürlüklü, futbol/stadyum/saha görselleri (arama yok, çöp/cenaze/koltuk yok)
+CURATED_POOLS = {
+    "Dış Basında Türkler": [
+        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
+    ],
+    "Kulüplerimiz Avrupa'da": [
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    ],
+    "Transfer Radarı": [
+        "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+    ],
+    "Dünya Futbol Gündemi": [
+        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+    ],
+}
 
 BAD_IMG_WORDS = (
     "funeral", "cemetery", "grave", "soldier", "military", "memorial",
@@ -242,19 +275,31 @@ def fetch_og_image(article_url: str) -> str:
     return ""
 
 
-def assign_unique_image(candidates: list, article_url: str, img_counts: dict) -> tuple:
+def pick_curated_image(category: str, seed: str, img_counts: dict) -> str:
+    pool = CURATED_POOLS.get(category) or CURATED_POOLS["Dünya Futbol Gündemi"]
+    start = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(pool)
+    ordered = pool[start:] + pool[:start]
+    for u in ordered:
+        if img_counts.get(u, 0) < MAX_IMG_USES:
+            return u
+    return min(ordered, key=lambda u: img_counts.get(u, 0))
+
+
+def assign_image(candidates: list, article_url: str, category: str, seed: str, img_counts: dict) -> tuple:
     for cand in candidates:
         c = (cand or "").strip()
         if not is_bad_image_url(c) and img_counts.get(c, 0) < MAX_IMG_USES:
             img_counts[c] = img_counts.get(c, 0) + 1
-            return c, "rss_or_keep"
+            return c, "keep"
 
     og = fetch_og_image(article_url)
     if not is_bad_image_url(og) and img_counts.get(og, 0) < MAX_IMG_USES:
         img_counts[og] = img_counts.get(og, 0) + 1
         return og, "og"
 
-    return "", "none"
+    curated = pick_curated_image(category, seed, img_counts)
+    img_counts[curated] = img_counts.get(curated, 0) + 1
+    return curated, "curated"
 
 
 def main() -> None:
@@ -285,6 +330,7 @@ def main() -> None:
     purged = 0
     retranslated = 0
     og_filled = 0
+    curated_filled = 0
     cleared = 0
 
     for item in existing_sorted:
@@ -317,10 +363,14 @@ def main() -> None:
             cur_img = ""
             cleared += 1
 
-        img, kind = assign_unique_image([cur_img], resolved_url, img_counts)
+        cat = item.get("category") or "Dünya Futbol Gündemi"
+        seed = str(item.get("id") or resolved_url)
+        img, kind = assign_image([cur_img], resolved_url, cat, seed, img_counts)
         item["image"] = img
         if kind == "og":
             og_filled += 1
+        elif kind == "curated":
+            curated_filled += 1
 
         by_url[resolved_url] = item
 
@@ -346,9 +396,11 @@ def main() -> None:
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
 
-                img, kind = assign_unique_image([extract_image(entry)], link, img_counts)
+                img, kind = assign_image([extract_image(entry)], link, category, item_id, img_counts)
                 if kind == "og":
                     og_filled += 1
+                elif kind == "curated":
+                    curated_filled += 1
 
                 by_url[link] = {
                     "id": item_id,
@@ -388,8 +440,8 @@ def main() -> None:
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
         f"retranslated={retranslated} cleared={cleared} og_filled={og_filled} "
-        f"unique_imgs={len(img_counts)} added={added} total={len(items)} "
-        f"gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
+        f"curated_filled={curated_filled} unique_imgs={len(img_counts)} "
+        f"added={added} total={len(items)} now_tr={NOW_STR}"
     )
 
 
