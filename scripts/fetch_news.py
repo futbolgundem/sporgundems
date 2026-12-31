@@ -193,6 +193,15 @@ def match_entity(title_text: str):
     return "", ""
 
 
+def fetch_json(url: str, headers: dict, timeout: int = 5):
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8", errors="ignore"))
+    except Exception:
+        return None
+
+
 def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
     cache_key = f"{commons_query}|{wiki_title}"
     if cache_key in _POOL_CACHE:
@@ -202,17 +211,212 @@ def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
     headers = {"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"}
 
     if commons_query:
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "generator": "search",
+            "gsrnamespace": "6",
+            "gsrsearch": commons_query,
+            "gsrlimit": "12",
+            "prop": "imageinfo",
+            "iiprop": "url|mime|width",
+            "iiurlwidth": "960",
+            "format": "json",
+        })
+        data = fetch_json(f"https://commons.wikimedia.org/w/api.php?{params}", headers, timeout=5)
+        pages = ((data or {}).get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            if is_bad_image_url(str(page.get("title") or "")):
+                continue
+            infos = page.get("imageinfo") or []
+            if not infos:
+                continue
+            info = infos[0]
+            mime = str(info.get("mime") or "").lower()
+            if "svg" in mime or "tiff" in mime:
+                continue
+            width = int(info.get("width") or 0)
+            if width and width < 400:
+                continue
+            img = (info.get("thumburl") or info.get("url") or "").strip()
+            if img.startswith("http") and not is_bad_image_url(img) and img not in pool:
+                pool.append(img)
+
+    if not pool and wiki_title:
+        for lang in ("en", "tr"):
+            slug = urllib.parse.quote(wiki_title.replace(" ", "_"))
+            data = fetch_json(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{slug}", headers, timeout=4)
+            if not data:
+                continue
+            thumb = ((data.get("thumbnail") or {}).get("source") or "").strip()
+            orig = ((data.get("originalimage") or {}).get("source") or "").strip()
+            img = thumb or orig
+            if img.startswith("http") and not is_bad_image_url(img) and img not in pool:
+                pool.append(img)
+
+    _POOL_CACHE[cache_key] = pool
+    return pool
+
+
+def resolve_image(entry_img: str, title_for_entity: str, item_seed: str) -> tuple:
+    img = (entry_img or "").strip()
+    if img and not is_bad_image_url(img):
+        return img, False
+
+    wiki_title, commons_query = match_entity(title_for_entity)
+    if commons_query or wiki_title:
+        pool = fetch_commons_pool(commons_query, wiki_title)
+        if pool:
+            idx = int(hashlib.md5(item_seed.encode("utf-8")).hexdigest(), 16) % len(pool)
+            return pool[idx], True
+
+    return "", False
+
+
+def decode_google_news_url(url: str) -> str:
+    m = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
+    if not m:
+        return url
+    token = m.group(1)
+    pad = "=" * (-len(token) % 4)
+    try:
+        raw = base64.urlsafe_b64decode(token + pad)
+        for cand in re.findall(rb"https?://[A-Za-z0-9./_%?=&-]+", raw):
+            s = cand.decode("utf-8", errors="ignore")
+            if "google.com" not in s:
+                return s
+    except Exception:
+        pass
+    return url
+
+
+def main() -> None:
+    out_path = Path("data/news.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    existing_raw = []
+    is_dict_format = False
+    if out_path.exists():
         try:
-            params = urllib.parse.urlencode({
-                "action": "query",
-                "generator": "search",
-                "gsrnamespace": "6",
-                "gsrsearch": commons_query,
-                "gsrlimit": "12",
-                "prop": "imageinfo",
-                "iiprop": "url|mime|width",
-                "iiurlwidth": "960",
-                "format": "json",
-            })
-            url = f"https://commons.wikimedia.org/w/api.php?{params}"
-            req = urllib
+            loaded = json.loads(out_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                is_dict_format = True
+                existing_raw = loaded.get("items") or []
+            elif isinstance(loaded, list):
+                existing_raw = loaded
+        except Exception:
+            existing_raw = []
+
+    existing_sorted = sorted(
+        [x for x in existing_raw if isinstance(x, dict) and x.get("url")],
+        key=lambda x: str(x.get("published_at") or ""),
+        reverse=True,
+    )
+
+    by_url = {}
+    purged = 0
+    retranslated = 0
+    pool_filled = 0
+
+    for item in existing_sorted:
+        title = clean_text(item.get("title") or "")
+        bullets = [clean_text(str(b)) for b in (item.get("bullets") or [])]
+        if is_error_text(title) or any(is_error_text(b) for b in bullets):
+            purged += 1
+            continue
+
+        if not looks_turkish(title) and retranslated < 60:
+            outlet_name = str(item.get("outlet") or "").lower()
+            src_lang = "it" if "gazzetta" in outlet_name else "en"
+            tr_title = tr_translate(title, src_lang)
+            if tr_title and not is_error_text(tr_title) and tr_title != title:
+                item["title"] = tr_title
+                title = tr_title
+                if bullets:
+                    tr_b0 = tr_translate(bullets[0], src_lang)
+                    if tr_b0 and not is_error_text(tr_b0):
+                        bullets[0] = tr_b0
+                    item["bullets"] = bullets
+                retranslated += 1
+
+        seed = str(item.get("id") or item["url"])
+        cur_img = (item.get("image") or "").strip()
+        if is_bad_image_url(cur_img):
+            cur_img = ""
+        new_img, used_pool = resolve_image(cur_img, title, seed)
+        item["image"] = new_img
+        if used_pool:
+            pool_filled += 1
+
+        by_url[item["url"]] = item
+
+    added = 0
+    fetched_ok = 0
+
+    for outlet, category, url, src_lang in FEEDS:
+        try:
+            parsed = feedparser.parse(url)
+            entries = parsed.entries or []
+            if entries:
+                fetched_ok += 1
+            for entry in entries[:6]:
+                link = (entry.get("link") or "").strip()
+                raw_title = clean_text(entry.get("title") or "")
+                if not link or not raw_title or is_error_text(raw_title) or link in by_url:
+                    continue
+                summary_raw = clean_text(entry.get("summary") or "")
+                title_tr = tr_translate(raw_title, src_lang) or raw_title
+                summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
+                item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
+                image, used_pool = resolve_image(
+                    extract_image(entry),
+                    f"{raw_title} {title_tr}",
+                    item_id,
+                )
+                if used_pool:
+                    pool_filled += 1
+
+                by_url[link] = {
+                    "id": item_id,
+                    "title": title_tr,
+                    "outlet": outlet,
+                    "category": category,
+                    "source": outlet,
+                    "tone": "Nötr",
+                    "published_at": parse_pub_date(entry),
+                    "image": image,
+                    "bullets": [
+                        summary_tr,
+                        f"{category} başlığı altında gelişmeler izleniyor.",
+                    ],
+                    "context": f"{outlet} üzerinden derlenen dış basın özeti.",
+                    "url": decode_google_news_url(link) if "news.google.com" in link else link,
+                    "sources": [outlet],
+                }
+                added += 1
+        except Exception as exc:
+            print(f"[WARN] {outlet}: {exc}")
+
+    items = list(by_url.values())
+    items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
+
+    pool_sizes = {k: len(v) for k, v in _POOL_CACHE.items()}
+    payload = (
+        {
+            "updated_at": NOW_STR,
+            "timezone": "Europe/Istanbul (+03:00)",
+            "items": items,
+        }
+        if is_dict_format
+        else items
+    )
+
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(
+        f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
+        f"retranslated={retranslated} pool_filled={pool_filled} added={added} "
+        f"total={len(items)} pools={pool_sizes} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
+    )
+
+
+if __name__ == "__main__":
+    main()
