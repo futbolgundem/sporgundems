@@ -91,6 +91,19 @@
     .hero-media img, .card-media img {
       width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block;
     }
+    .media-fallback {
+      background: linear-gradient(135deg, #1b1b1f 0%, #2d2424 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px; color: #f3f4f6;
+    }
+    .media-badge {
+      align-self: flex-start; font-size: 11px; letter-spacing: 0.04em;
+      text-transform: uppercase; color: #f3f4f6; background: rgba(0, 0, 0, 0.45);
+      padding: 4px 8px; border-radius: 6px;
+    }
+    .media-outlet {
+      font-size: 12px; font-weight: 700; opacity: 0.85;
+    }
     .grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
     }
@@ -234,7 +247,7 @@
       "Dünya Futbol Gündemi",
       "Transfer Radarı",
     ];
-    const INITIAL_LIMIT = 19; // 1 hero + 18 grid
+    const INITIAL_LIMIT = 19;
     const STEP_LIMIT = 24;
 
     let activeCat = "Tümü";
@@ -269,36 +282,19 @@
       return m ? m[0] : "Tarihsiz";
     }
 
-    function coverSvgDataUri(category, outlet) {
-      const palettes = {
-        "Dış Basında Türkler": ["#7f1d1d", "#111827", "#fca5a5"],
-        "Kulüplerimiz Avrupa'da": ["#064e3b", "#0f172a", "#6ee7b7"],
-        "Transfer Radarı": ["#1e3a8a", "#0f172a", "#fde68a"],
-        "Dünya Futbol Gündemi": ["#1f2937", "#090d16", "#d1d5db"],
-      };
-      const [c1, c2, accent] = palettes[category] || palettes["Dünya Futbol Gündemi"];
-      const label = esc(category || "FUTBOL").slice(0, 26);
-      const sub = esc(outlet || "DIŞ BASIN").slice(0, 28);
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">` +
-        `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
-        `<stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>` +
-        `</linearGradient></defs>` +
-        `<rect width="800" height="450" fill="url(#g)"/>` +
-        `<circle cx="650" cy="225" r="135" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="3"/>` +
-        `<line x1="650" y1="40" x2="650" y2="410" stroke="${accent}" stroke-opacity="0.16" stroke-width="2"/>` +
-        `<rect x="44" y="44" width="240" height="32" rx="16" fill="rgba(255,255,255,0.14)"/>` +
-        `<text x="62" y="65" fill="#fff" font-family="sans-serif" font-size="14" font-weight="700">${label}</text>` +
-        `<text x="44" y="368" fill="#fff" font-family="sans-serif" font-size="34" font-weight="800">SPORGÜNDEM</text>` +
-        `<text x="44" y="402" fill="${accent}" font-family="sans-serif" font-size="16" font-weight="600">${sub}</text>` +
-        `</svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    function fallbackHtml(item) {
+      const cat = esc(item.category || "Gündem");
+      const outlet = esc(parseOutlet(item));
+      return `<span class="media-badge">${cat}</span><span class="media-outlet">${outlet}</span>`;
     }
 
     function mediaBlock(item, cls) {
-      const fallback = coverSvgDataUri(item.category, parseOutlet(item));
-      const src = item.image || fallback;
-      return `<div class="${cls}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}'" /></div>`;
+      const img = (item.image || "").trim();
+      if (!img) {
+        return `<div class="${cls} media-fallback">${fallbackHtml(item)}</div>`;
+      }
+      const fb = fallbackHtml(item).replace(/'/g, "\\'");
+      return `<div class="${cls}"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('media-fallback');this.parentElement.innerHTML='${fb}';" /></div>`;
     }
 
     function renderKpis(list) {
@@ -325,10 +321,15 @@
     }
 
     function openModal(item) {
-      const fallback = coverSvgDataUri(item.category, parseOutlet(item));
       const imgEl = document.getElementById("modal-img");
-      imgEl.src = item.image || fallback;
-      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
+      const img = (item.image || "").trim();
+      if (img) {
+        imgEl.style.display = "block";
+        imgEl.src = img;
+        imgEl.onerror = () => { imgEl.style.display = "none"; };
+      } else {
+        imgEl.style.display = "none";
+      }
       document.getElementById("modal-meta").innerHTML = `
         <span class="badge cat">${esc(item.category || "Gündem")}</span>
         <span class="badge outlet">${esc(parseOutlet(item))}</span>
