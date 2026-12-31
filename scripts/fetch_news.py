@@ -21,6 +21,8 @@ TR_TZ = timezone(timedelta(hours=3))
 NOW_TR = datetime.now(TR_TZ)
 NOW_STR = NOW_TR.strftime("%Y-%m-%d %H:%M")
 
+MAX_IMG_USES = 2
+
 FEEDS = [
     ("Football Italia", "Dünya Futbol Gündemi", "https://football-italia.net/feed/", "en"),
     ("BBC Sport", "Dünya Futbol Gündemi", "https://feeds.bbci.co.uk/sport/football/rss.xml", "en"),
@@ -32,48 +34,13 @@ FEEDS = [
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
 
-# (regex, wiki_slug, commons_query)
-ENTITY_PROFILES = [
-    (r"\bkenan\s+y[iı]ld[iı]z\b|\byildiz\b", "Kenan_Y%C4%B1ld%C4%B1z", "Kenan Yildiz"),
-    (r"\barda\s+g[uü]ler\b|\bguler\b", "Arda_G%C3%BCler", "Arda Guler"),
-    (r"\bhakan\s+[cç]alhano[gğ]lu\b", "Hakan_%C3%87alhano%C4%9Flu", "Hakan Calhanoglu"),
-    (r"\borkun\s+k[oö]k[cç][uü]\b", "Orkun_K%C3%B6k%C3%A7%C3%BC", "Orkun Kokcu"),
-    (r"\bkerem\s+akt[uü]rko[gğ]lu\b", "Kerem_Akt%C3%BCrko%C4%9Flu", "Kerem Akturkoglu"),
-    (r"\bferdi\s+kad[iı]o[gğ]lu\b", "Ferdi_Kad%C4%B1o%C4%9Flu", "Ferdi Kadioglu"),
-    (r"\bmourinho\b", "Jos%C3%A9_Mourinho", "Jose Mourinho"),
-    (r"\bcristiano\s+ronaldo\b|\bronaldo\b", "Cristiano_Ronaldo", "Cristiano Ronaldo"),
-    (r"\blionel\s+messi\b|\bmessi\b", "Lionel_Messi", "Lionel Messi"),
-    (r"\bkylian\s+mbapp[eé]\b|\bmbappe\b", "Kylian_Mbapp%C3%A9", "Kylian Mbappe"),
-    (r"\bvin[ií]cius\b", "Vin%C3%ADcius_J%C3%BAnior", "Vinicius Junior"),
-    (r"\bbellingham\b", "Jude_Bellingham", "Jude Bellingham"),
-    (r"\bhaal+and\b|\bhaaland\b", "Erling_Haaland", "Erling Haaland"),
-    (r"\bcarreras\b", "%C3%81lvaro_Carreras", "Alvaro Carreras"),
-    (r"\breal\s+madrid\b", "Real_Madrid_CF", "Real Madrid player"),
-    (r"\bjuventus\b", "Juventus_FC", "Juventus player"),
-    (r"\bbarcelona\b", "FC_Barcelona", "Barcelona player"),
-    (r"\bac\s+milan\b|\bmilan\b", "AC_Milan", "AC Milan player"),
-    (r"\binter\b", "Inter_Milan", "Inter Milan player"),
-    (r"\barsenal\b", "Arsenal_F.C.", "Arsenal player"),
-    (r"\bpsg\b|paris\s+saint-germain", "Paris_Saint-Germain_F.C.", "Paris Saint-Germain player"),
-    (r"\bgalatasaray\b", "Galatasaray_S.K._(football)", "Galatasaray football"),
-    (r"\bfenerbah[cç]e\b", "Fenerbah%C3%A7e_S.K._(football)", "Fenerbahce football"),
-    (r"\bbe[sş]ikta[sş]\b", "Be%C5%9Fikta%C5%9F_J.K.", "Besiktas football"),
-    (r"\btrabzonspor\b", "Trabzonspor", "Trabzonspor football"),
-]
-
-CATEGORY_PROFILES = {
-    "Dış Basında Türkler": ("Turkey_national_football_team", "Turkey national football team player"),
-    "Kulüplerimiz Avrupa'da": ("UEFA_Champions_League", "UEFA Champions League football player"),
-    "Transfer Radarı": ("Transfer_(association_football)", "football player transfer"),
-    "Dünya Futbol Gündemi": ("Association_football", "football player match"),
-}
-
 BAD_IMG_WORDS = (
     "funeral", "cemetery", "grave", "soldier", "military", "memorial",
     "war", "coffin", "ceremony", "cenaze", "sehit", "şehit", "asker",
     "toren", "tören", "flag", "coat_of_arms", "logo", "map", "google",
     "icon", "avatar", "sprite", "seats", "seat", "tribune", "interior",
     "hall", "press_room", "locker", "ticket", "museum", "stands",
+    "wikimedia.org",
 )
 
 BAD_MARKERS = (
@@ -95,7 +62,6 @@ BROWSER_HEADERS = {
 _CACHE = {}
 _URL_CACHE = {}
 _OG_CACHE = {}
-_POOL_CACHE = {}
 _OG_CHECKS = 0
 _GT_FAILS = 0
 _MM_FAILS = 0
@@ -108,7 +74,7 @@ def is_error_text(val: str) -> bool:
 
 def is_bad_image_url(url: str) -> bool:
     u = urllib.parse.unquote(url or "").lower()
-    if not u or u.startswith("data:image/svg+xml"):
+    if not u or not u.startswith("http") or u.startswith("data:image/svg+xml"):
         return True
     return any(w in u for w in BAD_IMG_WORDS)
 
@@ -276,128 +242,17 @@ def fetch_og_image(article_url: str) -> str:
     return ""
 
 
-def fetch_wiki_image(slug: str) -> str:
-    if not slug:
-        return ""
-    headers = {"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"}
-    for lang in ("en", "tr"):
-        try:
-            url = f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{slug}"
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=4) as r:
-                data = json.loads(r.read().decode("utf-8", errors="ignore"))
-            thumb = ((data.get("thumbnail") or {}).get("source") or "").strip()
-            orig = ((data.get("originalimage") or {}).get("source") or "").strip()
-            img = thumb or orig
-            if img.startswith("http") and not is_bad_image_url(img):
-                return img
-        except Exception:
-            continue
-    return ""
-
-
-def fetch_commons_pool(query: str) -> list:
-    if query in _POOL_CACHE:
-        return _POOL_CACHE[query]
-    pool = []
-    headers = {"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"}
-    try:
-        params = urllib.parse.urlencode({
-            "action": "query",
-            "list": "search",
-            "srnamespace": "6",
-            "srsearch": query,
-            "srlimit": "12",
-            "format": "json",
-        })
-        req = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{params}", headers=headers)
-        with urllib.request.urlopen(req, timeout=5) as r:
-            data = json.loads(r.read().decode("utf-8", errors="ignore"))
-        titles = [
-            row.get("title") for row in ((data.get("query") or {}).get("search") or [])
-            if row.get("title") and not is_bad_image_url(row.get("title"))
-        ]
-        if titles:
-            iparams = urllib.parse.urlencode({
-                "action": "query",
-                "titles": "|".join(titles[:10]),
-                "prop": "imageinfo",
-                "iiprop": "url|mime|width|height",
-                "iiurlwidth": "960",
-                "format": "json",
-            })
-            ireq = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{iparams}", headers=headers)
-            with urllib.request.urlopen(ireq, timeout=5) as r:
-                idata = json.loads(r.read().decode("utf-8", errors="ignore"))
-            for page in ((idata.get("query") or {}).get("pages") or {}).values():
-                infos = page.get("imageinfo") or []
-                if not infos:
-                    continue
-                info = infos[0]
-                mime = str(info.get("mime") or "").lower()
-                if "svg" in mime or "tiff" in mime:
-                    continue
-                width = int(info.get("width") or 0)
-                height = int(info.get("height") or 0)
-                if width and width < 320:
-                    continue
-                if width and height and height > width * 1.85:
-                    continue
-                img = (info.get("thumburl") or info.get("url") or "").strip()
-                if img.startswith("http") and not is_bad_image_url(img) and img not in pool:
-                    pool.append(img)
-    except Exception:
-        pass
-    _POOL_CACHE[query] = pool
-    return pool
-
-
-def pick_entity_image(title: str, category: str, seed: str, img_counts: dict) -> str:
-    hay = (title or "").lower()
-    matched_slug, matched_query = CATEGORY_PROFILES.get(
-        category, ("Association_football", "football player match")
-    )
-    for pat, slug, q in ENTITY_PROFILES:
-        if re.search(pat, hay, re.I):
-            matched_slug, matched_query = slug, q
-            break
-
-    candidates = []
-    wiki_img = fetch_wiki_image(matched_slug)
-    if wiki_img:
-        candidates.append(wiki_img)
-
-    pool = fetch_commons_pool(matched_query)
-    if not pool:
-        pool = fetch_commons_pool("football player match")
-    for p in pool:
-        if p not in candidates:
-            candidates.append(p)
-
-    if not candidates:
-        return ""
-
-    start = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(candidates)
-    ordered = candidates[start:] + candidates[:start]
-    return min(ordered, key=lambda u: img_counts.get(u, 0))
-
-
-def resolve_item_image(entry_img: str, article_url: str, title: str, category: str, seed: str, cur_img: str, img_counts: dict) -> tuple:
-    for cand in (entry_img, cur_img):
+def assign_unique_image(candidates: list, article_url: str, img_counts: dict) -> tuple:
+    for cand in candidates:
         c = (cand or "").strip()
-        if c and not is_bad_image_url(c):
+        if not is_bad_image_url(c) and img_counts.get(c, 0) < MAX_IMG_USES:
             img_counts[c] = img_counts.get(c, 0) + 1
-            return c, "keep"
+            return c, "rss_or_keep"
 
     og = fetch_og_image(article_url)
-    if og:
+    if not is_bad_image_url(og) and img_counts.get(og, 0) < MAX_IMG_USES:
         img_counts[og] = img_counts.get(og, 0) + 1
         return og, "og"
-
-    entity_img = pick_entity_image(title, category, seed, img_counts)
-    if entity_img:
-        img_counts[entity_img] = img_counts.get(entity_img, 0) + 1
-        return entity_img, "entity"
 
     return "", "none"
 
@@ -430,8 +285,7 @@ def main() -> None:
     purged = 0
     retranslated = 0
     og_filled = 0
-    entity_filled = 0
-    refreshed_bad = 0
+    cleared = 0
 
     for item in existing_sorted:
         title = clean_text(item.get("title") or "")
@@ -461,16 +315,12 @@ def main() -> None:
         cur_img = (item.get("image") or "").strip()
         if is_bad_image_url(cur_img):
             cur_img = ""
-            refreshed_bad += 1
+            cleared += 1
 
-        cat = item.get("category") or "Dünya Futbol Gündemi"
-        seed = str(item.get("id") or resolved_url)
-        img, kind = resolve_item_image("", resolved_url, title, cat, seed, cur_img, img_counts)
+        img, kind = assign_unique_image([cur_img], resolved_url, img_counts)
         item["image"] = img
         if kind == "og":
             og_filled += 1
-        elif kind == "entity":
-            entity_filled += 1
 
         by_url[resolved_url] = item
 
@@ -496,11 +346,9 @@ def main() -> None:
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
 
-                img, kind = resolve_item_image(extract_image(entry), link, f"{raw_title} {title_tr}", category, item_id, "", img_counts)
+                img, kind = assign_unique_image([extract_image(entry)], link, img_counts)
                 if kind == "og":
                     og_filled += 1
-                elif kind == "entity":
-                    entity_filled += 1
 
                 by_url[link] = {
                     "id": item_id,
@@ -539,8 +387,7 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
-        f"retranslated={retranslated} refreshed_bad={refreshed_bad} "
-        f"og_filled={og_filled} entity_filled={entity_filled} "
+        f"retranslated={retranslated} cleared={cleared} og_filled={og_filled} "
         f"unique_imgs={len(img_counts)} added={added} total={len(items)} "
         f"gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
