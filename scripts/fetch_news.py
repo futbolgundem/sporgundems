@@ -45,6 +45,15 @@ BAD_MARKERS = (
     "RFC3066",
 )
 
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
+}
+
 _CACHE = {}
 _URL_CACHE = {}
 _OG_CACHE = {}
@@ -186,15 +195,22 @@ def resolve_article_url(url: str) -> str:
             pass
 
     try:
-        req = urllib.request.Request(
-            u,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; SporGundemBot/1.0)"},
-        )
-        with urllib.request.urlopen(req, timeout=4) as r:
+        req = urllib.request.Request(u, headers=BROWSER_HEADERS)
+        with urllib.request.urlopen(req, timeout=5) as r:
             final_url = r.geturl() or u
+            body = r.read(40000).decode("utf-8", errors="ignore")
             if "google.com" not in final_url:
                 _URL_CACHE[u] = final_url
                 return final_url
+            for pat in (
+                r'data-n-au=["\']([^"\']+)["\']',
+                r'<a[^>]+href=["\'](https?://[^"\']+)["\']',
+            ):
+                for match in re.findall(pat, body):
+                    cand = html.unescape(match)
+                    if "google.com" not in cand and "gstatic.com" not in cand:
+                        _URL_CACHE[u] = cand
+                        return cand
     except Exception:
         pass
 
@@ -209,30 +225,29 @@ def fetch_og_image(article_url: str) -> str:
         return ""
     if url in _OG_CACHE:
         return _OG_CACHE[url]
-    if _OG_CHECKS >= 40:
+    if _OG_CHECKS >= 120:
         return ""
     _OG_CHECKS += 1
 
     try:
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (compatible; SporGundemBot/1.0)",
-                "Accept": "text/html,application/xhtml+xml",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=4) as r:
-            page = r.read(120000).decode("utf-8", errors="ignore")
+        hdrs = dict(BROWSER_HEADERS)
+        hdrs["Referer"] = urllib.parse.urljoin(url, "/")
+        req = urllib.request.Request(url, headers=hdrs)
+        with urllib.request.urlopen(req, timeout=5) as r:
+            page = r.read(160000).decode("utf-8", errors="ignore")
         for pat in (
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url)?["\']',
+            r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
         ):
             m = re.search(pat, page, re.I)
             if m:
                 img = html.unescape(m.group(1)).strip()
                 if img.startswith("//"):
                     img = "https:" + img
+                elif img.startswith("/"):
+                    img = urllib.parse.urljoin(url, img)
                 if img.startswith("http") and not is_bad_image_url(img):
                     _OG_CACHE[url] = img
                     return img
