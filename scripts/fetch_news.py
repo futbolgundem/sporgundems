@@ -32,10 +32,34 @@ FEEDS = [
     ("Google News / Transfer", "Transfer Radarı", "https://news.google.com/rss/search?q=football+transfer+rumours&hl=en-US&gl=US&ceid=US:en", "en"),
 ]
 
+ENTITY_QUERIES = [
+    (r"\bkenan\s+y[iı]ld[iı]z\b", "Kenan Yildiz Juventus", "Kenan Yıldız"),
+    (r"\barda\s+g[uü]ler\b", "Arda Guler Real Madrid", "Arda Güler"),
+    (r"\bhakan\s+[cç]alhano[gğ]lu\b", "Hakan Calhanoglu Inter", "Hakan Çalhanoğlu"),
+    (r"\borkun\s+k[oö]k[cç][uü]\b", "Orkun Kokcu Benfica", "Orkun Kökçü"),
+    (r"\bkerem\s+akt[uü]rko[gğ]lu\b", "Kerem Akturkoglu football", "Kerem Aktürkoğlu"),
+    (r"\bcristiano\s+ronaldo\b", "Cristiano Ronaldo football", "Cristiano Ronaldo"),
+    (r"\bkylian\s+mbapp[eé]\b", "Kylian Mbappe Real Madrid", "Kylian Mbappé"),
+    (r"\breal\s+madrid\b", "Santiago Bernabeu stadium", "Real Madrid CF"),
+    (r"\bjuventus\b", "Juventus Stadium", "Juventus FC"),
+    (r"\bgalatasaray\b", "Rams Park Galatasaray", "Galatasaray S.K."),
+    (r"\bfenerbah[cç]e\b", "Sukru Saracoglu stadium", "Fenerbahçe S.K."),
+    (r"\bbe[sş]ikta[sş]\b", "Tupras Stadium Besiktas", "Beşiktaş J.K."),
+    (r"\btrabzonspor\b", "Papara Park Trabzonspor", "Trabzonspor"),
+]
+
+CATEGORY_QUERIES = {
+    "Dış Basında Türkler": "Turkey national football team match",
+    "Kulüplerimiz Avrupa'da": "UEFA Champions League stadium match",
+    "Transfer Radarı": "football transfer pitch stadium",
+    "Dünya Futbol Gündemi": "association football match stadium",
+}
+
 BAD_IMG_WORDS = (
     "funeral", "cemetery", "grave", "soldier", "military", "memorial",
     "war", "coffin", "ceremony", "cenaze", "sehit", "şehit", "asker",
     "toren", "tören", "flag", "coat_of_arms", "logo", "map", "google",
+    "icon", "avatar", "sprite",
 )
 
 BAD_MARKERS = (
@@ -57,6 +81,7 @@ BROWSER_HEADERS = {
 _CACHE = {}
 _URL_CACHE = {}
 _OG_CACHE = {}
+_POOL_CACHE = {}
 _OG_CHECKS = 0
 _GT_FAILS = 0
 _MM_FAILS = 0
@@ -194,26 +219,6 @@ def resolve_article_url(url: str) -> str:
         except Exception:
             pass
 
-    try:
-        req = urllib.request.Request(u, headers=BROWSER_HEADERS)
-        with urllib.request.urlopen(req, timeout=5) as r:
-            final_url = r.geturl() or u
-            body = r.read(40000).decode("utf-8", errors="ignore")
-            if "google.com" not in final_url:
-                _URL_CACHE[u] = final_url
-                return final_url
-            for pat in (
-                r'data-n-au=["\']([^"\']+)["\']',
-                r'<a[^>]+href=["\'](https?://[^"\']+)["\']',
-            ):
-                for match in re.findall(pat, body):
-                    cand = html.unescape(match)
-                    if "google.com" not in cand and "gstatic.com" not in cand:
-                        _URL_CACHE[u] = cand
-                        return cand
-    except Exception:
-        pass
-
     _URL_CACHE[u] = u
     return u
 
@@ -225,7 +230,7 @@ def fetch_og_image(article_url: str) -> str:
         return ""
     if url in _OG_CACHE:
         return _OG_CACHE[url]
-    if _OG_CHECKS >= 120:
+    if _OG_CHECKS >= 80:
         return ""
     _OG_CHECKS += 1
 
@@ -233,13 +238,12 @@ def fetch_og_image(article_url: str) -> str:
         hdrs = dict(BROWSER_HEADERS)
         hdrs["Referer"] = urllib.parse.urljoin(url, "/")
         req = urllib.request.Request(url, headers=hdrs)
-        with urllib.request.urlopen(req, timeout=5) as r:
-            page = r.read(160000).decode("utf-8", errors="ignore")
+        with urllib.request.urlopen(req, timeout=4) as r:
+            page = r.read(140000).decode("utf-8", errors="ignore")
         for pat in (
             r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
             r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url)?["\']',
             r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
         ):
             m = re.search(pat, page, re.I)
             if m:
@@ -258,20 +262,87 @@ def fetch_og_image(article_url: str) -> str:
     return ""
 
 
-def pick_source_image(entry_img: str, article_url: str, used_images: set) -> tuple:
-    img = (entry_img or "").strip()
-    if img and not is_bad_image_url(img) and "wikimedia.org" not in img.lower():
-        if img not in used_images:
-            used_images.add(img)
-            return img, "rss"
-        return "", "dup"
+def fetch_commons_pool(query: str) -> list:
+    if query in _POOL_CACHE:
+        return _POOL_CACHE[query]
+    pool = []
+    headers = {"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"}
+    try:
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "generator": "search",
+            "gsrnamespace": "6",
+            "gsrsearch": query,
+            "gsrlimit": "12",
+            "prop": "imageinfo",
+            "iiprop": "url|mime|width|height",
+            "iiurlwidth": "960",
+            "format": "json",
+        })
+        req = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{params}", headers=headers)
+        with urllib.request.urlopen(req, timeout=5) as r:
+            data = json.loads(r.read().decode("utf-8", errors="ignore"))
+        pages = ((data or {}).get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            if is_bad_image_url(str(page.get("title") or "")):
+                continue
+            infos = page.get("imageinfo") or []
+            if not infos:
+                continue
+            info = infos[0]
+            mime = str(info.get("mime") or "").lower()
+            if "svg" in mime or "tiff" in mime:
+                continue
+            width = int(info.get("width") or 0)
+            height = int(info.get("height") or 0)
+            if width and width < 480:
+                continue
+            if width and height and height > width * 1.2:
+                continue
+            img = (info.get("thumburl") or info.get("url") or "").strip()
+            if img.startswith("http") and not is_bad_image_url(img) and img not in pool:
+                pool.append(img)
+    except Exception:
+        pass
+    _POOL_CACHE[query] = pool
+    return pool
 
-    og_img = fetch_og_image(article_url)
-    if og_img and "wikimedia.org" not in og_img.lower():
-        if og_img not in used_images:
-            used_images.add(og_img)
-            return og_img, "og"
-        return "", "dup"
+
+def pick_pool_image(title: str, category: str, seed: str, img_counts: dict) -> str:
+    hay = (title or "").lower()
+    query = CATEGORY_QUERIES.get(category, "association football match stadium")
+    for pat, q, _ in ENTITY_QUERIES:
+        if re.search(pat, hay, re.I):
+            query = q
+            break
+    pool = fetch_commons_pool(query)
+    if not pool:
+        pool = fetch_commons_pool("association football match stadium")
+    if not pool:
+        return ""
+
+    start = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(pool)
+    ordered = pool[start:] + pool[:start]
+    best = min(ordered, key=lambda u: img_counts.get(u, 0))
+    return best
+
+
+def resolve_item_image(entry_img: str, article_url: str, title: str, category: str, seed: str, cur_img: str, img_counts: dict) -> tuple:
+    for cand in (entry_img, cur_img):
+        c = (cand or "").strip()
+        if c and not is_bad_image_url(c):
+            img_counts[c] = img_counts.get(c, 0) + 1
+            return c, "keep"
+
+    og = fetch_og_image(article_url)
+    if og:
+        img_counts[og] = img_counts.get(og, 0) + 1
+        return og, "og"
+
+    pooled = pick_pool_image(title, category, seed, img_counts)
+    if pooled:
+        img_counts[pooled] = img_counts.get(pooled, 0) + 1
+        return pooled, "pool"
 
     return "", "none"
 
@@ -300,11 +371,11 @@ def main() -> None:
     )
 
     by_url = {}
-    used_images = set()
+    img_counts = {}
     purged = 0
     retranslated = 0
     og_filled = 0
-    cleared_wiki = 0
+    pool_filled = 0
 
     for item in existing_sorted:
         title = clean_text(item.get("title") or "")
@@ -332,18 +403,17 @@ def main() -> None:
         item["url"] = resolved_url
 
         cur_img = (item.get("image") or "").strip()
-        if is_bad_image_url(cur_img) or "wikimedia.org" in cur_img.lower():
+        if is_bad_image_url(cur_img):
             cur_img = ""
-            cleared_wiki += 1
 
-        if cur_img and cur_img not in used_images:
-            used_images.add(cur_img)
-            item["image"] = cur_img
-        else:
-            og_img, kind = pick_source_image("", resolved_url, used_images)
-            item["image"] = og_img
-            if kind == "og":
-                og_filled += 1
+        cat = item.get("category") or "Dünya Futbol Gündemi"
+        seed = str(item.get("id") or resolved_url)
+        img, kind = resolve_item_image("", resolved_url, title, cat, seed, cur_img, img_counts)
+        item["image"] = img
+        if kind == "og":
+            og_filled += 1
+        elif kind == "pool":
+            pool_filled += 1
 
         by_url[resolved_url] = item
 
@@ -369,9 +439,11 @@ def main() -> None:
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
 
-                image, kind = pick_source_image(extract_image(entry), link, used_images)
+                img, kind = resolve_item_image(extract_image(entry), link, f"{raw_title} {title_tr}", category, item_id, "", img_counts)
                 if kind == "og":
                     og_filled += 1
+                elif kind == "pool":
+                    pool_filled += 1
 
                 by_url[link] = {
                     "id": item_id,
@@ -381,7 +453,7 @@ def main() -> None:
                     "source": outlet,
                     "tone": "Nötr",
                     "published_at": parse_pub_date(entry),
-                    "image": image,
+                    "image": img,
                     "bullets": [
                         summary_tr,
                         f"{category} başlığı altında gelişmeler izleniyor.",
@@ -410,8 +482,8 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
-        f"retranslated={retranslated} cleared_wiki={cleared_wiki} og_filled={og_filled} "
-        f"unique_imgs={len(used_images)} added={added} total={len(items)} "
+        f"retranslated={retranslated} og_filled={og_filled} pool_filled={pool_filled} "
+        f"unique_imgs={len(img_counts)} added={added} total={len(items)} "
         f"gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
 
