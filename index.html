@@ -48,7 +48,7 @@
     }
     .tab:hover { background: var(--chip); color: var(--ink); }
     .tab.active { background: var(--accent); color: #fff; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 72px; }
     .subhead {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 12px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;
@@ -70,7 +70,7 @@
     .hero {
       display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px;
       background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 22px; margin-bottom: 18px; cursor: pointer;
+      padding: 22px; margin-bottom: 18px; cursor: pointer; align-items: start;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .hero:hover { border-color: #c2bcb2; box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
@@ -83,10 +83,13 @@
     .hero-desc { margin: 0 0 12px; font-size: 15px; color: #363431; }
     .hero-media {
       border-radius: 12px; overflow: hidden; background: #0f172a;
-      min-height: 240px; position: relative; display: flex;
+      height: 280px; max-height: 280px; position: relative;
+    }
+    .card-media {
+      height: 168px; max-height: 168px; position: relative; background: #0f172a; overflow: hidden;
     }
     .hero-media img, .card-media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block;
     }
     .grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
@@ -97,7 +100,6 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .card:hover { border-color: #c2bcb2; transform: translateY(-2px); }
-    .card-media { height: 160px; position: relative; background: #0f172a; overflow: hidden; }
     .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
     .card-title { margin: 0 0 8px; font-size: 16px; line-height: 1.32; font-weight: 700; }
     .card-desc { margin: 0 0 12px; font-size: 13px; color: #47443f; flex: 1; }
@@ -112,6 +114,33 @@
       display: flex; justify-content: space-between; align-items: center;
       font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto;
     }
+    .more-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px;
+    }
+    .more-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 700;
+    }
+    .more-btn:hover { background: var(--chip); }
+    .more-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .archive-section { margin-top: 32px; }
+    .archive-heading {
+      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin: 0 0 12px;
+    }
+    .day-group {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      margin-bottom: 10px; overflow: hidden;
+    }
+    .day-toggle {
+      width: 100%; border: 0; background: transparent; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink); text-align: left;
+    }
+    .day-toggle:hover { background: var(--bg); }
+    .day-count { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .day-panel { display: none; padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    .day-group.open .day-panel { display: block; padding-top: 14px; }
     .empty {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
       padding: 36px; text-align: center; color: var(--muted);
@@ -126,7 +155,7 @@
       background: var(--surface); border-radius: 16px; border: 1px solid var(--line);
       box-shadow: 0 24px 60px rgba(0,0,0,0.28); overflow-x: hidden;
     }
-    .modal-img { width: 100%; height: 240px; object-fit: cover; display: block; background: #0f172a; }
+    .modal-img { width: 100%; height: 250px; object-fit: cover; object-position: 50% 18%; display: block; background: #0f172a; }
     .modal-inner { padding: 22px 24px 24px; }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
     .close-btn {
@@ -145,6 +174,7 @@
     @media (max-width: 900px) {
       .kpi-bar { grid-template-columns: repeat(2, 1fr); }
       .hero { grid-template-columns: 1fr; }
+      .hero-media { height: 230px; max-height: 230px; }
       .grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
@@ -173,6 +203,8 @@
     <div class="kpi-bar" id="kpis"></div>
     <div id="hero"></div>
     <div class="grid" id="grid"></div>
+    <div class="more-bar" id="more-bar"></div>
+    <section class="archive-section" id="archive"></section>
   </div>
 
   <div class="backdrop" id="backdrop" aria-hidden="true">
@@ -202,14 +234,22 @@
       "Dünya Futbol Gündemi",
       "Transfer Radarı",
     ];
+    const INITIAL_LIMIT = 19; // 1 hero + 18 grid
+    const STEP_LIMIT = 24;
+
     let activeCat = "Tümü";
     let items = [];
     let visibleItems = [];
+    let displayLimit = INITIAL_LIMIT;
+    let showArchiveSection = false;
+    const openDays = new Set();
 
     const tabsEl = document.getElementById("tabs");
     const kpisEl = document.getElementById("kpis");
     const heroEl = document.getElementById("hero");
     const gridEl = document.getElementById("grid");
+    const moreBarEl = document.getElementById("more-bar");
+    const archiveEl = document.getElementById("archive");
     const statusEl = document.getElementById("status");
     const searchEl = document.getElementById("search");
     const backdropEl = document.getElementById("backdrop");
@@ -222,6 +262,11 @@
 
     function parseOutlet(item) {
       return item.outlet || item.source || "Dış Basın";
+    }
+
+    function itemDay(item) {
+      const m = String(item.published_at || "").match(/\d{4}-\d{2}-\d{2}/);
+      return m ? m[0] : "Tarihsiz";
     }
 
     function coverSvgDataUri(category, outlet) {
@@ -272,7 +317,7 @@
       const topCat = Object.entries(catCounts).sort((a,b) => b[1]-a[1])[0] || ["—", 0];
 
       kpisEl.innerHTML = `
-        <div class="kpi"><div class="kpi-label">Haber</div><div class="kpi-val">${total}</div><div class="kpi-sub">Sadece futbol akışı</div></div>
+        <div class="kpi"><div class="kpi-label">Haber</div><div class="kpi-val">${total}</div><div class="kpi-sub">Arşivdeki toplam kayıt</div></div>
         <div class="kpi"><div class="kpi-label">Kaynak</div><div class="kpi-val">${outlets}</div><div class="kpi-sub">Farklı yayın organı</div></div>
         <div class="kpi"><div class="kpi-label">Ton · En Büyük Pay</div><div class="kpi-val">${esc(topTone[0])} %${topTonePct}</div><div class="kpi-sub">${topTone[1]} başlıkta</div></div>
         <div class="kpi"><div class="kpi-label">Öne Çıkan Başlık</div><div class="kpi-val" style="font-size:17px;">${esc(topCat[0])}</div><div class="kpi-sub">${topCat[1]} haber</div></div>
@@ -315,7 +360,101 @@
         `<button class="tab ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
       ).join("");
       tabsEl.querySelectorAll(".tab").forEach(btn => {
-        btn.onclick = () => { activeCat = btn.dataset.cat; renderTabs(); renderAll(); };
+        btn.onclick = () => {
+          activeCat = btn.dataset.cat;
+          displayLimit = INITIAL_LIMIT;
+          renderTabs();
+          renderAll();
+        };
+      });
+    }
+
+    function cardHtml(it, idx) {
+      const desc = (it.bullets && it.bullets[0]) || "";
+      return `
+        <article class="card" data-idx="${idx}">
+          ${mediaBlock(it, "card-media")}
+          <div class="card-body">
+            <div class="rank-row" style="margin-bottom:8px;">
+              <span class="rank" style="width:24px;height:24px;font-size:12px;">${idx + 1}</span>
+              <span>${esc(it.published_at || "")}</span>
+            </div>
+            <h3 class="card-title">${esc(it.title)}</h3>
+            <p class="card-desc">${esc(desc.length > 140 ? desc.slice(0, 140) + "…" : desc)}</p>
+            <div class="badges">
+              <span class="badge cat">${esc(it.category || "Gündem")}</span>
+              <span class="badge outlet">${esc(parseOutlet(it))}</span>
+              <span class="badge tone-${esc(it.tone || "Nötr")}">${esc(it.tone || "Nötr")}</span>
+            </div>
+            <div class="card-foot"><span>Özeti aç</span><span>→</span></div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderArchive(list) {
+      const groups = new Map();
+      list.forEach((it, idx) => {
+        const day = itemDay(it);
+        if (!groups.has(day)) groups.set(day, []);
+        groups.get(day).push({ it, idx });
+      });
+
+      const days = Array.from(groups.keys());
+      if (days.length <= 1 && list.length <= INITIAL_LIMIT) {
+        archiveEl.innerHTML = "";
+        return;
+      }
+
+      if (!showArchiveSection) {
+        archiveEl.innerHTML = `
+          <div class="more-bar" style="margin-top:12px;">
+            <button class="more-btn" id="open-archive-btn" type="button">
+              Devamı · Önceki Günler Arşivi (${days.length} gün)
+            </button>
+          </div>
+        `;
+        document.getElementById("open-archive-btn").onclick = () => {
+          showArchiveSection = true;
+          if (days[1]) openDays.add(days[1]);
+          renderArchive(list);
+        };
+        return;
+      }
+
+      archiveEl.innerHTML = `
+        <h2 class="archive-heading">Tarih Arşivi (Tüm Kayıtlar)</h2>
+        ${days.map(day => {
+          const entries = groups.get(day);
+          const isOpen = openDays.has(day);
+          return `
+            <div class="day-group ${isOpen ? "open" : ""}" data-day="${esc(day)}">
+              <button class="day-toggle" type="button">
+                <span>${esc(day)}</span>
+                <span class="day-count">${entries.length} haber ${isOpen ? "▲" : "▼"}</span>
+              </button>
+              <div class="day-panel">
+                <div class="grid">
+                  ${entries.map(({ it, idx }) => cardHtml(it, idx)).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      archiveEl.querySelectorAll(".day-toggle").forEach(btn => {
+        btn.onclick = () => {
+          const group = btn.closest(".day-group");
+          const day = group.dataset.day;
+          if (openDays.has(day)) openDays.delete(day);
+          else openDays.add(day);
+          renderArchive(list);
+        };
+      });
+
+      archiveEl.querySelectorAll("[data-idx]").forEach(el => {
+        el.onclick = () => openModal(visibleItems[Number(el.dataset.idx)]);
       });
     }
 
@@ -323,7 +462,7 @@
       const q = searchEl.value.trim().toLowerCase();
       visibleItems = items.filter(it => {
         const catOk = activeCat === "Tümü" || it.category === activeCat;
-        const hay = `${it.title} ${it.outlet || ""} ${it.source} ${(it.bullets || []).join(" ")}`.toLowerCase();
+        const hay = `${it.title} ${it.outlet || ""} ${it.source || ""} ${(it.bullets || []).join(" ")}`.toLowerCase();
         return catOk && (!q || hay.includes(q));
       });
 
@@ -332,6 +471,8 @@
       if (!visibleItems.length) {
         heroEl.innerHTML = "";
         gridEl.innerHTML = `<div class="empty" style="grid-column:1/-1;">Bu sekmede henüz kayıt yok.</div>`;
+        moreBarEl.innerHTML = "";
+        archiveEl.innerHTML = "";
         return;
       }
 
@@ -356,41 +497,36 @@
         </article>
       `;
 
-      gridEl.innerHTML = visibleItems.slice(1).map((it, i) => {
-        const idx = i + 1;
-        const desc = (it.bullets && it.bullets[0]) || "";
-        return `
-          <article class="card" data-idx="${idx}">
-            ${mediaBlock(it, "card-media")}
-            <div class="card-body">
-              <div class="rank-row" style="margin-bottom:8px;">
-                <span class="rank" style="width:24px;height:24px;font-size:12px;">${idx + 1}</span>
-                <span>${esc(it.published_at || "")}</span>
-              </div>
-              <h3 class="card-title">${esc(it.title)}</h3>
-              <p class="card-desc">${esc(desc.length > 140 ? desc.slice(0, 140) + "…" : desc)}</p>
-              <div class="badges">
-                <span class="badge cat">${esc(it.category || "Gündem")}</span>
-                <span class="badge outlet">${esc(parseOutlet(it))}</span>
-                <span class="badge tone-${esc(it.tone || "Nötr")}">${esc(it.tone || "Nötr")}</span>
-              </div>
-              <div class="card-foot"><span>Özeti aç</span><span>→</span></div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      const slice = visibleItems.slice(1, displayLimit);
+      gridEl.innerHTML = slice.map((it, i) => cardHtml(it, i + 1)).join("");
 
-      document.querySelectorAll("[data-idx]").forEach(el => {
+      const remaining = visibleItems.length - Math.min(visibleItems.length, displayLimit);
+      moreBarEl.innerHTML = remaining > 0
+        ? `<button class="more-btn primary" id="load-more-btn" type="button">Daha fazla haber göster (+${Math.min(remaining, STEP_LIMIT)} / ${remaining} kaldı)</button>`
+        : "";
+
+      const loadMoreBtn = document.getElementById("load-more-btn");
+      if (loadMoreBtn) {
+        loadMoreBtn.onclick = () => {
+          displayLimit += STEP_LIMIT;
+          renderAll();
+        };
+      }
+
+      document.querySelectorAll("#hero [data-idx], #grid [data-idx]").forEach(el => {
         el.onclick = () => openModal(visibleItems[Number(el.dataset.idx)]);
       });
+
+      renderArchive(visibleItems);
     }
 
     async function load() {
       try {
         const res = await fetch("data/news.json?t=" + Date.now());
         const raw = await res.json();
-        items = (Array.isArray(raw) ? raw : [])
-          .filter(x => x.source !== "SporGündem / Test")
+        const list = Array.isArray(raw) ? raw : (Array.isArray(raw && raw.items) ? raw.items : []);
+        items = list
+          .filter(x => x && x.source !== "SporGündem / Test")
           .sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
         const latest = items[0] ? items[0].published_at : "—";
         statusEl.textContent = `Dünya futbol gündemi · Son güncelleme: ${latest}`;
@@ -401,7 +537,7 @@
       renderAll();
     }
 
-    searchEl.oninput = renderAll;
+    searchEl.oninput = () => { displayLimit = INITIAL_LIMIT; renderAll(); };
     load();
   </script>
 </body>
