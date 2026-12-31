@@ -42,23 +42,23 @@ ENTITY_MAP = [
     (r"\bcristiano\s+ronaldo\b", "Cristiano Ronaldo", "Cristiano Ronaldo football"),
     (r"\blionel\s+messi\b", "Lionel Messi", "Lionel Messi football"),
     (r"\bkylian\s+mbapp[eé]\b", "Kylian Mbappé", "Kylian Mbappe Real Madrid"),
-    (r"\breal\s+madrid\b", "Real Madrid CF", "Real Madrid stadium"),
-    (r"\bbarcelona\b", "FC Barcelona", "Camp Nou stadium"),
+    (r"\breal\s+madrid\b", "Real Madrid CF", "Santiago Bernabeu"),
+    (r"\bbarcelona\b", "FC Barcelona", "Camp Nou"),
     (r"\bjuventus\b", "Juventus FC", "Juventus Stadium"),
-    (r"\bac\s+milan\b|\bmilan\b", "AC Milan", "San Siro stadium"),
-    (r"\binter\b", "Inter Milan", "Inter Milan football"),
+    (r"\bac\s+milan\b|\bmilan\b", "AC Milan", "San Siro"),
+    (r"\binter\b", "Inter Milan", "Inter Milan"),
     (r"\barsenal\b", "Arsenal F.C.", "Emirates Stadium"),
     (r"\bparis\s+saint-germain\b|\bpsg\b", "Paris Saint-Germain F.C.", "Parc des Princes"),
-    (r"\bgalatasaray\b", "Galatasaray S.K.", "Galatasaray football"),
-    (r"\bfenerbah[cç]e\b", "Fenerbahçe S.K.", "Fenerbahce football"),
-    (r"\bbe[sş]ikta[sş]\b", "Beşiktaş J.K.", "Besiktas football"),
-    (r"\btrabzonspor\b", "Trabzonspor", "Trabzonspor football"),
+    (r"\bgalatasaray\b", "Galatasaray S.K.", "Galatasaray"),
+    (r"\bfenerbah[cç]e\b", "Fenerbahçe S.K.", "Fenerbahce"),
+    (r"\bbe[sş]ikta[sş]\b", "Beşiktaş J.K.", "Besiktas"),
+    (r"\btrabzonspor\b", "Trabzonspor", "Trabzonspor"),
 ]
 
 BAD_IMG_WORDS = (
     "funeral", "cemetery", "grave", "soldier", "military", "memorial",
     "war", "coffin", "ceremony", "cenaze", "sehit", "şehit", "asker",
-    "toren", "tören", "flag", "coat_of_arms", "logo", "map",
+    "toren", "tören", "flag", "coat_of_arms", "logo", "map", "google",
 )
 
 BAD_MARKERS = (
@@ -70,6 +70,8 @@ BAD_MARKERS = (
 
 _CACHE = {}
 _POOL_CACHE = {}
+_OG_CACHE = {}
+_OG_CHECKS = 0
 _GT_FAILS = 0
 _MM_FAILS = 0
 
@@ -185,6 +187,64 @@ def extract_image(entry) -> str:
     return ""
 
 
+def decode_google_news_url(url: str) -> str:
+    m = re.search(r"/articles/([A-Za-z0-9_-]+)", url or "")
+    if not m:
+        return url
+    token = m.group(1)
+    pad = "=" * (-len(token) % 4)
+    try:
+        raw = base64.urlsafe_b64decode(token + pad)
+        for cand in re.findall(rb"https?://[A-Za-z0-9./_%?=&-]+", raw):
+            s = cand.decode("utf-8", errors="ignore")
+            if "google.com" not in s:
+                return s
+    except Exception:
+        pass
+    return url
+
+
+def fetch_og_image(article_url: str) -> str:
+    global _OG_CHECKS
+    url = (article_url or "").strip()
+    if not url.startswith("http") or "news.google.com" in url:
+        return ""
+    if url in _OG_CACHE:
+        return _OG_CACHE[url]
+    if _OG_CHECKS >= 25:
+        return ""
+    _OG_CHECKS += 1
+
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; SporGundemBot/1.0)",
+                "Accept": "text/html,application/xhtml+xml",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=4) as r:
+            page = r.read(120000).decode("utf-8", errors="ignore")
+        for pat in (
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+        ):
+            m = re.search(pat, page, re.I)
+            if m:
+                img = html.unescape(m.group(1)).strip()
+                if img.startswith("//"):
+                    img = "https:" + img
+                if img.startswith("http") and not is_bad_image_url(img):
+                    _OG_CACHE[url] = img
+                    return img
+    except Exception:
+        pass
+
+    _OG_CACHE[url] = ""
+    return ""
+
+
 def match_entity(title_text: str):
     haystack = (title_text or "").lower()
     for pattern, wiki_title, commons_query in ENTITY_MAP:
@@ -218,7 +278,7 @@ def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
             "gsrsearch": commons_query,
             "gsrlimit": "12",
             "prop": "imageinfo",
-            "iiprop": "url|mime|width",
+            "iiprop": "url|mime|width|height",
             "iiurlwidth": "960",
             "format": "json",
         })
@@ -235,7 +295,11 @@ def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
             if "svg" in mime or "tiff" in mime:
                 continue
             width = int(info.get("width") or 0)
-            if width and width < 400:
+            height = int(info.get("height") or 0)
+            if width and width < 500:
+                continue
+            # Dikey dar portreleri eleyerek yatay/dengeli kareleri tercih et
+            if width and height and height > width * 1.15:
                 continue
             img = (info.get("thumburl") or info.get("url") or "").strip()
             if img.startswith("http") and not is_bad_image_url(img) and img not in pool:
@@ -257,36 +321,23 @@ def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
     return pool
 
 
-def resolve_image(entry_img: str, title_for_entity: str, item_seed: str) -> tuple:
+def resolve_image(entry_img: str, article_url: str, title_for_entity: str, item_seed: str) -> tuple:
     img = (entry_img or "").strip()
     if img and not is_bad_image_url(img):
-        return img, False
+        return img, "rss"
+
+    og_img = fetch_og_image(article_url)
+    if og_img:
+        return og_img, "og"
 
     wiki_title, commons_query = match_entity(title_for_entity)
     if commons_query or wiki_title:
         pool = fetch_commons_pool(commons_query, wiki_title)
         if pool:
             idx = int(hashlib.md5(item_seed.encode("utf-8")).hexdigest(), 16) % len(pool)
-            return pool[idx], True
+            return pool[idx], "pool"
 
-    return "", False
-
-
-def decode_google_news_url(url: str) -> str:
-    m = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
-    if not m:
-        return url
-    token = m.group(1)
-    pad = "=" * (-len(token) % 4)
-    try:
-        raw = base64.urlsafe_b64decode(token + pad)
-        for cand in re.findall(rb"https?://[A-Za-z0-9./_%?=&-]+", raw):
-            s = cand.decode("utf-8", errors="ignore")
-            if "google.com" not in s:
-                return s
-    except Exception:
-        pass
-    return url
+    return "", "none"
 
 
 def main() -> None:
@@ -315,6 +366,7 @@ def main() -> None:
     by_url = {}
     purged = 0
     retranslated = 0
+    og_filled = 0
     pool_filled = 0
 
     for item in existing_sorted:
@@ -338,16 +390,27 @@ def main() -> None:
                     item["bullets"] = bullets
                 retranslated += 1
 
-        seed = str(item.get("id") or item["url"])
+        raw_url = str(item.get("url") or "").strip()
+        resolved_url = decode_google_news_url(raw_url) if "news.google.com" in raw_url else raw_url
+        item["url"] = resolved_url
+
+        seed = str(item.get("id") or resolved_url)
         cur_img = (item.get("image") or "").strip()
         if is_bad_image_url(cur_img):
             cur_img = ""
-        new_img, used_pool = resolve_image(cur_img, title, seed)
-        item["image"] = new_img
-        if used_pool:
-            pool_filled += 1
 
-        by_url[item["url"]] = item
+        # Eski kayıtlarda og:image yoksa ve havuzdan gelmişse yenilemeyi dene
+        if not cur_img or "upload.wikimedia.org" in cur_img:
+            new_img, src_kind = resolve_image("", resolved_url, title, seed)
+            item["image"] = new_img
+            if src_kind == "og":
+                og_filled += 1
+            elif src_kind == "pool":
+                pool_filled += 1
+        else:
+            item["image"] = cur_img
+
+        by_url[resolved_url] = item
 
     added = 0
     fetched_ok = 0
@@ -359,20 +422,26 @@ def main() -> None:
             if entries:
                 fetched_ok += 1
             for entry in entries[:6]:
-                link = (entry.get("link") or "").strip()
+                raw_link = (entry.get("link") or "").strip()
                 raw_title = clean_text(entry.get("title") or "")
-                if not link or not raw_title or is_error_text(raw_title) or link in by_url:
+                if not raw_link or not raw_title or is_error_text(raw_title):
+                    continue
+                link = decode_google_news_url(raw_link) if "news.google.com" in raw_link else raw_link
+                if link in by_url or raw_link in by_url:
                     continue
                 summary_raw = clean_text(entry.get("summary") or "")
                 title_tr = tr_translate(raw_title, src_lang) or raw_title
                 summary_tr = (tr_translate(summary_raw[:220], src_lang) or summary_raw[:220]) if summary_raw else title_tr
                 item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:16]
-                image, used_pool = resolve_image(
+                image, src_kind = resolve_image(
                     extract_image(entry),
+                    link,
                     f"{raw_title} {title_tr}",
                     item_id,
                 )
-                if used_pool:
+                if src_kind == "og":
+                    og_filled += 1
+                elif src_kind == "pool":
                     pool_filled += 1
 
                 by_url[link] = {
@@ -389,7 +458,7 @@ def main() -> None:
                         f"{category} başlığı altında gelişmeler izleniyor.",
                     ],
                     "context": f"{outlet} üzerinden derlenen dış basın özeti.",
-                    "url": decode_google_news_url(link) if "news.google.com" in link else link,
+                    "url": link,
                     "sources": [outlet],
                 }
                 added += 1
@@ -413,8 +482,9 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
-        f"retranslated={retranslated} pool_filled={pool_filled} added={added} "
-        f"total={len(items)} pools={pool_sizes} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
+        f"retranslated={retranslated} og_filled={og_filled} pool_filled={pool_filled} "
+        f"added={added} total={len(items)} pools={pool_sizes} gt_fails={_GT_FAILS} "
+        f"mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
 
 
