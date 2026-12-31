@@ -83,7 +83,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-31 13:00",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/langtr-330px-Logo_of_AC_Milan.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "Luka Modriç bu sezonun ardından oynamaya devam edip etmeyeceğine henüz karar vermedi, ancak...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -415,6 +415,25 @@
     "url": "https://www.skysports.com/darts/news/12040/13628631/world-darts-championship-gary-anderson-ross-smith-alan-soutar-and-ryan-joyce-vying-for-place-in-the-final",
     "sources": [
       "Sky Sports"
+    ]
+  },
+  {
+    "id": "775e636b322dca7e",
+    "title": "Kenan Yıldız'ın Ocak ayında PSG'ye transferiyle ilgili gerçekler ortaya çıktı – Forza Juve - Howl.Link",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-31 11:08",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Kenan Yıldız'ın Ocak ayında PSG'ye katılacağı iddiasıyla ilgili gerçek ortaya çıktı – Forza Juve Howl.Link",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1jYTFYYWVxUXlJQzNmYXI4bHVZSGVUUmhGN2t2NDlpb2xNR3U5a2J1UnFja0h3aFdoYUtv?oc=5",
+    "sources": [
+      "Google News / Kenan"
     ]
   },
   {
@@ -1109,7 +1128,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-30 22:35",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Be%C5%9Fikta%C5%9F_logo.png/330px-Be%C5%9Fikta%C5%9F_logo.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "Beşiktaş, Amir Rrahmani ile anlaşmaya varmak üzere. Bunun için ödenecek ücret...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1432,7 +1451,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-30 19:12",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg/langtr-330px-Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "Juventus, Khéphren Thuram'ın... ortasına kadar takım antrenmanlarına dönmesini umuyor.",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1565,7 +1584,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-30 18:45",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/330px-Logo_of_AC_Milan.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "Milan'ın Francesco Camarda'yı yurt dışına göndermektense Serie A'da tutma olasılığı daha yüksek...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -1660,7 +1679,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-30 17:50",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg/langtr-330px-Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "Gianluigi Buffon, eğitimine geri döndükten sonra dersleri yüzünden uykusuz kaldığını itiraf etti...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -2401,7 +2420,7 @@
     "source": "Football Italia",
     "tone": "Nötr",
     "published_at": "2026-12-30 13:50",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg/langtr-330px-Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg.png?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "La Gazzetta dello Sport'a verdiği röportajda Nick Woltemade, Luciano Spalletti'nin taktiklerinin...",
       "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
@@ -2515,13 +2534,32 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-30 10:22",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kenan_Evren_cenaze.jpg/960px-Kenan_Evren_cenaze.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "bullets": [
       "Juventus'tan Kenan Yıldız, PSG'den daha yüksek maaş istiyor; henüz resmî bir teklif yok Yahoo Sports",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
     ],
     "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbllpYjRqd0wxcUNIbTB3ZHhFV1dackhxMWdYVlZMWkJwUE0yR3ZlTmJQbkFZNEVHc3ZiQUJLUUhHb182cVNrQUxBTkFQcW9ib3lJd0I3VWY4MTJ0cERDdWM4TV9VaVBfcHBrVkpVUW5KeFowc01iZE10ZXBiMG5vZFdBNkh3aGhQc2NaZHduYmp5OXpa?oc=5",
+    "sources": [
+      "Google News / Kenan"
+    ]
+  },
+  {
+    "id": "893fe3e63ee05b0b",
+    "title": "Spor - PSG, Juventus'un Türk yıldızı Kenan Yıldız için harekete geçmeye hazır - France 24",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 09:59",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Spor - PSG, Juventus'un Türk harikası Kenan Yıldız için harekete geçmeye hazır France 24",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZkVvNnRqQ1JScW0zQ2dheGZZaFVuZVgtLUNBbUl3QlJxNktLT3hFM3luZERCX0xIMWZEMXF4ZU1mTXBVdWk1ZF84MTVVc1hKRkdoRndIWUtlMzJyQTRIMDNpQkVyZ0gyb0ZzaUlDZG5KUllSOVVWYjQ4T3lDSVRXd0o1ZEhaZmt3TXNMRFlaNlZiZkZGXzJHX3d6NDhFSnE3UlVTN01RVHM5VFNBM3luYTlVRG1tQnQzakpj?oc=5",
     "sources": [
       "Google News / Kenan"
     ]
@@ -2534,7 +2572,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-30 03:41",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Kenan_Evren_cenaze_%289%29.jpg/960px-Kenan_Evren_cenaze_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "bullets": [
       "PSG'nin 1 Ocak'ta Kenan Yıldız için resmî teklif yapacağı bildiriliyor Football Italia",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -2543,6 +2581,101 @@
     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SdG1hemV4OEtxNlV3ZWpYd2tjZzVTRWJGeWZWcmx6a0w0OG9MeFkzazZjc1ktNHNOUjkwWHlUYVBBQ0o1eFM2Tm1UemRheklkdjBVa3lFMnN4MDlibmRzZVJselFTdWdobWFIYy1sV1RNTnBGWkx1cUJyZzRRZ9IBgwFBVV95cUxNR3BSNTFxd3BISkllMzdoQXhEVW1tSW1jWjZublZpZnVrZWxyYmhnRDVlUTZtUF85ZjhOY0pEOWp5dkFnbDRiTzBNNzZfVG5yaF9POUNLeWRnMlNyMkxYQXd6Q25NMkJ2WERKRS1SazFVakh3T3NQSnhhdlZTMWVoSE93MA?oc=5",
     "sources": [
       "Google News / Kenan"
+    ]
+  },
+  {
+    "id": "044d576521ea55c3",
+    "title": "Transfer haberleri CANLI: Arsenal Nusa'da ilerleme kaydetti; Haaland maddesi; Man Utd forvetiyle anlaşma - London Evening Standard",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-30 01:33",
+    "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/53/Arsenal_FC.svg/330px-Arsenal_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Transfer haberleri CANLI: Arsenal Nusa'da ilerleme kaydetti; Haaland maddesi; Man Utd forvetiyle anlaşma London Evening Standard",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZnRnY1BEVjZBUW95WFFwbVpya0lxa2JkczhTcmZubzZSZkYyTXVZT25HSGdZWlZkV2szWnAxVXVhZlVQck5HZ3RHSGpOakFQRVBXZzVrUWdmcEpBOHI2NlViLTRsWThFUXFMaFdTYk4wUk9USkIxMldPVjBWanRJYjY4bEQ0cTNzRDFORjdGUHR6NDRYazhYSjV2bnc2ZzhMU0dxYUhDOG5NNkJEMW5BdjhhbzduR3BtS3RRM1FsbUVSQVNGQ29pSkxoZHlFeWM?oc=5",
+    "sources": [
+      "Google News / Transfer"
+    ]
+  },
+  {
+    "id": "0ee817d4f43df612",
+    "title": "Arda Güler, Real Madrid'de kimsenin ulaşamadığı rakamlara ulaşıyor - The Real Champs",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 17:23",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Derbide_Fenerbah%C3%A7e_Yedek_Oyuncu_Arda_G%C3%BCler_%282021-22_S%C3%BCper_Lig_-_Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bullets": [
+      "Arda Güler, Real Madrid'de kimsenin ulaşamayacağı rakamlara imza atıyor. The Real Champs",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPS254T2ZEZ19JcXRWcC1XbHU3RExHRGgwY3hGT2J0MVZmOUpDQ1RGT3A5dm1iQlpSZWZVanBfSDFRS1l5YXUxYlNlaDliYy1MM09xWDZtQV93QUYzOW1wQUlxQU9kV3NERE5XcVBnVjMwNUE0TUJjczVWRlR2SWE2M05iOGI4dktCc1gxbEZTdnlWY0NURVZ2d2VXMFFKUWZOMU1uanJB?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "fb91855ce1c56ef1",
+    "title": "PSG'nin Juventus'un yıldızı Kenan Yıldız için 100 milyon avronun üzerinde bir teklif hazırladığı bildiriliyor - Türkiye Today",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 16:18",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "PSG, Juventus'un yıldızı Kenan Yıldız için 100 milyon avronun üzerinde bir teklif hazırlıyor: Haber Türkiye Bugün",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObG5ZaVAxVTQ1N1V1SGtHMWpxVjRScm9vZV9pQWthcFE0dm9LbUd5dEJNU3o0S2R4TE5ZNExLdlhWRmNrMFBmQUVrWE95YXRLeWlsZGstOGpJbnk1eHNpb3JGdGF1YUdRWHUyUDBHdXIxUFVYeWpPdFI2cWVoa2d0Tk9aTkFrYU45WjE4UUNBVXhleDF5NlRVTmtzcDFhWFFtZGpvV1VfN08wb29nM1JB?oc=5",
+    "sources": [
+      "Google News / Kenan"
+    ]
+  },
+  {
+    "id": "88de48fb6042562d",
+    "title": "Arsenal Transfer Haberleri Bugün: Gunners, Ocak ayında 35 milyon €'luk forveti kadrosuna katmak için baskı yapıyor - www.footballtransfers.com",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 12:00",
+    "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/53/Arsenal_FC.svg/330px-Arsenal_FC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Arsenal Transfer Haberleri Bugün: Topçular, Ocak ayında 35 milyon Avroluk forveti kadrosuna katmak için baskı yapıyor www.footballtransfers.com",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPVUpVRlhHQ2pLSHRXdkx1aThULXZTY2FFM1ExVHREYjBfc3l0dERtRmlWcmowdk1paEFZakdReUozd1dSRko1WktnYlU0b2lyMFVqTGNfTEJodGk0Q0J1UzREQlFFUHZFODRUOVNqMFN1WDdsdk9zZWlqa1NGa1pQQ2dLRkRMbDBrZXNSdS1EYVBWSm5mRllNSVJYSkl6bDRqYjY5T2pMZUphcVdDVWl2MUJpMGFLVWpidWY2X2lVLXR2NG9sX1FWaGsxT0NqdC15MTRMVEFqRkYyalRPRnpUR1kxanExbmZTYkE?oc=5",
+    "sources": [
+      "Google News / Transfer"
+    ]
+  },
+  {
+    "id": "6a4235074aa01a09",
+    "title": "Cristiano Ronaldo, Türkiye'den Arda Güler'i yeni nesil elit oyuncular arasında gösterdi | Daily Sabah - Daily Sabah",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 10:23",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Derbide_Fenerbah%C3%A7e_Yedek_Oyuncu_Arda_G%C3%BCler_%282021-22_S%C3%BCper_Lig_-_Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bullets": [
+      "Cristiano Ronaldo, Türkiye'den Arda Güler'i yeni nesil elit oyuncular arasında gösterdi | Daily Sabah Daily Sabah",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeURKNGRrNUZvQjVVcjJfbnU4eFJ1X2tOMVpCMWV0ZU1JRXNzWVBvZ0p2UXRKX0dSWHBCZlg4ampZYkRpemJnZmZxdk1WOGpyTkZvY0N2dkVNWU9PRi1Mdk5teTJ3SkJnb05adUlaakFSRGFYSXRSbVZfa21NaERLeVU5ZzY2N3JxQTRBSTF0R211NVV4NG5yb3pYUjlWdHFrUzVnZXpxOEtUX1HSAbABQVVfeXFMTnZiUml3a0Foa2g4TGhucWQzTng1bUxkZ054Q3kxb3lURWQzc3B5cmpiNjdzcnNkSkVrRkMwZWlRY29VcjhvakpycnNocWtzZklTTUpoclNCb0lBTkUxdklrX1B4NE5GaFdvdWpMbWp1VUxGb3pFVVF1eEpBeVFGYUVHakc3VEx6TFJyam9fRFpqZ3ppU1BwcU9IbFBSQkNyQ3gxbmNvMVpzeVE2TDlIR1k?oc=5",
+    "sources": [
+      "Google News / Arda"
     ]
   },
   {
@@ -2565,6 +2698,25 @@
     ]
   },
   {
+    "id": "b000d8cde0a301cf",
+    "title": "Kylian Mbappe ve Arda Güler, Globe Soccer Ödülleri'nde ikişer ödül kazandı - Managing Madrid",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 02:26",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Derbide_Fenerbah%C3%A7e_Yedek_Oyuncu_Arda_G%C3%BCler_%282021-22_S%C3%BCper_Lig_-_Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bullets": [
+      "Kylian Mbappe ve Arda Güler, Globe Soccer Ödülleri'nde ikişer ödül kazandı Managing Madrid",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQbGZvcDdLZ2JpXzlWUVdDQ2ZyWHNzV2lpQzNHUmcwZnFTUHFyLXRpS0lUanNtcG93WlU5cGdHcHNYVk5UVzVSMEl1TmNyMjF6SlpiX1I2Q0Z2emxGdWJ2U3lHV0RXVzFKMlRKSjlhMm1ObmtlWklkWE14TXJBNlJDLTNSN1dNSFd2cllQUE9pT0V6eHhQbHZtb2R6LTUwMFRKWHpNWHp6SzdIaGQxRWlRUXNEVWNmTzRLWFYwTWlvb3VqakVhampsNEtqbw?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
     "id": "97abdd2e8a59e22a",
     "title": "Cristiano Ronaldo, Arda Güler'i yeni neslin en iyi yıldızları arasında görüyor - Anadolu Ajansı",
     "outlet": "Google News / Arda",
@@ -2581,6 +2733,44 @@
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbUR3bmoycGxCdUduS1A2NklSakFNamFRNzhXdl9rbXdGTHZMdEFuN3NXUGJLcUhIRGRBN00tVlc1RHowbEh4a0hpU1RWbmtWRFlCSlJWMGpQR2FDdGJ5YnR3QzRERmtUSGJIckFpRDdaejNGTXBuY3VkSHRKNEd5WmJvNVBtVUlKU2NleUlrc2F3N2NnSEtmSENHa2ZiTFRsaVVJcURlU0xCVms?oc=5",
     "sources": [
       "Google News / Arda"
+    ]
+  },
+  {
+    "id": "6fef1f6250d317e0",
+    "title": "Real Madrid'in yıldızı Yılın Golü için Maradona Ödülü'nü kazandı - Yahoo Sports",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-29 00:25",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Real_Madrid%27s_Santiago_Bernab%C3%A9u_Stadium%2C_Madrid%2C_Spain_%28Ank_Kumar%29_05.jpg/960px-Real_Madrid%27s_Santiago_Bernab%C3%A9u_Stadium%2C_Madrid%2C_Spain_%28Ank_Kumar%29_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "bullets": [
+      "Real Madrid'in yıldızı Yılın Golü için Maradona Ödülü'nü kazandı Yahoo Sports",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTzR6NXJOWlNwUDZWMDhGQWFWN1lhQ3RQYUkyWF9MM2JpVmZxQ29YYThobHZKSGlJUi1mbVZDaEdzclZUMzBqQVR2cVhFVXFjR2lWakhBT05scGZPTTdaWEtsR0ZVRTZUQ3FnSDlHek9aUHdzSmpNb2VSUGZiYkhiZXdvZFBlMWd0VTFHeVFWVQ?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "4061bc7acfc120b4",
+    "title": "Haber: Juventus, Kenan Yıldız'ı 120 milyon avronun altında bir fiyata satmayacak - Black & White & Read All Over",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 23:30",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Haber: Juventus, Kenan Yıldız'ı 120 milyon avronun altında satmayacak Black & White & Read All Over Sky Italia: Juventus tavrını koruyor; Kenan Yıldız'ı satmak istemiyor Black & White & Read All Over Fransız medyası",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMmZtd0pfemg1OURkTndGWjVYcW1QeE5JRDFjUU81T1RZX0E0dkNUbmJuVXNNYjROUk5taUN4TWNHWGFRdDZObmctRDVXcGtLb1JuVk96TDlDdlNFdHROVU85SjdFT3NFMER5M0hCNWl1dGkxVUZvMWhzLThidnM1TVpKM0xHc3YzZlpzWnducnVoNGlaZi1ES2gxR1pnTTA3ZGxKdUl4djMza3dnTFJHenNpdVJuOTRCQkh6Vng0dWgyTENmVUF3RjJZRkplS2ZxN05ocmhR?oc=5",
+    "sources": [
+      "Google News / Kenan"
     ]
   },
   {
@@ -2610,7 +2800,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-28 22:15",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kenan_Evren_cenaze_%283%29.jpg/960px-Kenan_Evren_cenaze_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "",
     "bullets": [
       "Football Italia Programı: Donnarumma ve Yildiz'ın ikilemleri, İtalya'da kıvılcım hâlâ yok Football Italia",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -2636,6 +2826,25 @@
     ],
     "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbXFQM2JBeDE4YTVicFUyRjQ2T3UxX2VxbUkxbEhoQlltVkt5aFNHR0Q0X0JBMDA0LTBFYTBySTZucEZ0bmVFNjV1SDFIWDFEQzEtT0lFZ0NOMTl4RVdJN1Vrd295VXMxWDIzaVJHNlpfYzIzZFc4TnhJQ0ZiR08wQ3ltc2p0Q2pKb3c1VE40amxLeV9veEM0TmhVYS0xZjh4WXU1RGJxc2h6eUV5ZVNnSHZB0gG3AUFVX3lxTE1haTdQSThveGk0M3U5cVpPX1BERHlwWXFzX1otaVNsdTVJaUFRV0hST2VlV2VTOVlIQUxkOG14ZGRtcWRNMDlXM3pzbkdIN195dW1FOGl6TXgzLXhHS254eGt5d3ctMGE3V3J4ZXZqb0p5S0JGWGFCeVNMeUg2NFNvMXV1T1U2cHhLUXgxbDdlUDM4eE41a3FyV0NHcWtvdDNtb3RTYWQwT29JemhFcjRFcTRBSVVvMA?oc=5",
+    "sources": [
+      "Google News / Arda"
+    ]
+  },
+  {
+    "id": "439e38a6f81995dc",
+    "title": "Bugün, 28 Aralık 2026 tarihli Real Madrid haberleri ve söylentileri: Kylian Mbappe, Arda Güler, Cristiano Ronaldo ve daha fazlası - World Soccer Talk",
+    "outlet": "Google News / Arda",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Arda",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 18:45",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Arda_G%C3%BCler_2025.jpg/330px-Arda_G%C3%BCler_2025.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Bugün, 28 Aralık 2026 tarihli Real Madrid haberleri ve söylentileri: Kylian Mbappe, Arda Güler, Cristiano Ronaldo ve daha fazlası World Soccer Talk",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Arda üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORkZWZTdpb3dTRXgzdjZHaEEzb25xdGFFNWFaa3FFX1UxdzA1dVdqbWpYbzVYZ2FwVkZOU252M2xLUFN2cU4zaDAyYlkyamFCUkpjVHUtdGdwT1Z4aFZTb3Q2YzFtbGpBaUhDS21UX0ZBRXVmQzdMeldGNW1FUTRxWWZ4MlRROHQ5MjMzStIBkAFBVV95cUxQT25pOXJ1ZFhtZjhacXVJVnlsM0wzMkVOX3o4YVlOU2dhNnJ6cG04S3pDYll1LWVabUZXRE5CSF9BSU5yWktLeVZIWjZvS040WVJxRDRBS2JoTHJzRGx4YmszQzJGLUx3d3FybVAxZ2FwaVZlUDRYdjlYWXFLcU5yUmF2YWpjMi1vWFlyRDluZU4?oc=5",
     "sources": [
       "Google News / Arda"
     ]
@@ -2679,6 +2888,25 @@
     ]
   },
   {
+    "id": "808bc9a3362306b9",
+    "title": "Juventus, PSG'nin ilk Kenan Yıldız teklifini reddetti, 100 milyon avro istiyor - Yahoo Sports",
+    "outlet": "Google News / Kenan",
+    "category": "Dış Basında Türkler",
+    "source": "Google News / Kenan",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 15:26",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg/330px-Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_%28March_2025%29_%28cropped%29.jpg?utm_source=tr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bullets": [
+      "Juventus, PSG'nin Kenan Yıldız için yaptığı ilk teklifi reddedecek, 100 milyon avro gerekiyor Yahoo Sports",
+      "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Kenan üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOU29CMlB3TGtTVkZDRmwzWl92OGxZODJXcWlfa3R1czFjYlVGLUVUdTFSRFVyaUlQNXNCSHE4bWVYblY2NGtTZUlXa3AxanBWVWRWcVBBX1FCTUtXNFNhV0c2ZVdEakdyUE1WRE9aWVhmdDV1aGlNMzZMem9DWG1TaVhlNnVaeDZrajdneXc0cDNSY2M?oc=5",
+    "sources": [
+      "Google News / Kenan"
+    ]
+  },
+  {
     "id": "25c7d02f44bb943e",
     "title": "Arda Güler'in bu sezondaki 10 asisti - Real Madrid CF | Resmi Web Sitesi",
     "outlet": "Google News / Arda",
@@ -2712,6 +2940,25 @@
     ],
     "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4xcDAtbkZvazlBRjEza1JSYUxhVDlIQl93c2w1elFhRE9Pa3ZWS29WSzQ0c1dYa1ZRbXlTLXJBNUIwdlg1ZXhjUDJrdkdQTXpPc3ZMOW1EUnJzUUxmRGxDTFJJN1VHNlg4aHFYakR1MGpCSTg1enFWbld3a2k?oc=5",
+    "sources": [
+      "Google News / Transfer"
+    ]
+  },
+  {
+    "id": "aaa3fd4ed9297ad4",
+    "title": "Rayan Cherki, ilk 11'deki yerini kaybettikten sonra Manchester City'deki geleceğini düşünüyor - Basında Çıkanlar | Futbol Haberleri - Sky Sports",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-28 11:00",
+    "image": "",
+    "bullets": [
+      "Rayan Cherki, ilk 11'deki yerini kaybettikten sonra Manchester City'deki geleceğini düşünüyor - Gazetelerden Haberler | Futbol Haberleri Sky Sports",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNdEotUkh1OXZHbjhOVy1PN0pNWHViRmxvSl9LczZGeDFPN0p4WjFXSzZJZlJZaUJNR0pyX2ltSlp3elFhSG1iZnZkQXIxQm9PVjFTcXhQbGRDckctU2VXOU56cWNVc2ZteHNRa2o1X2haM0FGZzFmMW9sUWd1ZHFPaTcwNnFaZy00NWZLWWU1Mm44ZGYzYmJHcS1Ta2pLNlJ2MnFJNXpuYl9hUkJWdThjSEU4cjVNQm9uVTJLOXFad2JRb3hqcGJDRHg0WXRiQVBVV2ZVU0Y4dU1ETjNQSUx2aW9ic2FuYmVGY1ZBZXhR?oc=5",
     "sources": [
       "Google News / Transfer"
     ]
@@ -2752,6 +2999,44 @@
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOW1fUUlMT3VyUlBOZnRLZkp5bFl3ck1OM3RYSDJRN0syM1REX2lwN2xhaFVYanYzR0F3UFRmR2c2U2xHZTJmZVJham5ISXVxSzd3LUlabFlBNWxmMlpqLUgweDJvTlZydUNWb0xqUi1PVGc5VmtYWk95VTNRd0l0dTJmbkhMUkM5Tmdlei1TWHJ3bW10SFhzYTJ6LVlFdElycmc?oc=5",
     "sources": [
       "Google News / Kulüpler"
+    ]
+  },
+  {
+    "id": "aa859b1a04575183",
+    "title": "Premier Lig transfer haberleri: Her kulübün 2027 Ocak transfer döneminde yapmayı planladığı şeyler - Sky Sports",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-23 11:00",
+    "image": "",
+    "bullets": [
+      "Premier Lig transfer haberleri: Her kulübün 2027 Ocak transfer döneminde yapmayı planladığı şeyler Sky Sports",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVWhhR0t2clZPbmRRZGs2SzNiSzl1V1FkcTE2NkE2Z0ZxaVVpRGFhQ1pYbGNFZkxheTBGYVgtS2JVTm1VRXAwa2RrZ25SNnlLOVBIUUZ3QmdFZTVZbzRMcGZsVEItd2VEczhZNzFiWkZiOWlRN0lLLTdFaU1ySkg5cDJKNXdtUGF3c1JCNmhSY0JUVHhKT3BVZVhpTnkwU2E5T1pGdF9pR0hkU2V2OGRBZEFMLWVuVkZpTXFqb3R5eGFtTEM2VEY4?oc=5",
+    "sources": [
+      "Google News / Transfer"
+    ]
+  },
+  {
+    "id": "b56f76b07a75ea76",
+    "title": "Manchester United, Ocak ayı transfer döneminde Fulham'ın savunma oyuncusu Antonee Robinson'a olan ilgisini yeniden canlandırmaya hazırlanıyor - Basında Çıkanlar - Sky Sports",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2026-12-21 11:00",
+    "image": "",
+    "bullets": [
+      "Manchester United, Ocak ayı transfer döneminde Fulham'ın savunma oyuncusu Antonee Robinson'a olan ilgisini yeniden canlandırmaya hazırlanıyor - Paper Talk Sky Sports",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNWE4xMjZUODFYdGtHdkJMb0puaEZLODNXbHE2RWFWVERpLXUtcGh0MVNUNGYzN0hMZ20tYkZsNlVUbER2RDRFY2lXT09uOXEwOUZZcUF5d0pQMENyWHBZUUdrZXJUZVkwSm1WTS10RFF0OHpqLUZIajRVMXpIU09Eb2t4ZWxfckVoWFdwWEtkWDZPUHVPeElnMEVqTDU2RW1fQ3FSZTUyeDYwOXBvVmdhTUFvek9YTUhmZ0R1WnpZYy1sYjdqb09lRjAyd0VVeHNaM3FFdkxZU3ROcGlvdUgyMlVVVHdEdjVwYmsyZ3lFcmRtSy1tVFVNZS1pNV8?oc=5",
+    "sources": [
+      "Google News / Transfer"
     ]
   }
 ]
