@@ -68,24 +68,6 @@ BAD_MARKERS = (
 )
 
 
-def make_svg_fallback(category: str, outlet: str) -> str:
-    label = html.escape((category or "Spor Gündemi")[:36])
-    sub = html.escape((outlet or "SporGündem")[:32])
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#1b1424"/><stop offset="100%" stop-color="#3b1d36"/>'
-        '</linearGradient></defs>'
-        '<rect width="1200" height="630" fill="url(#g)"/>'
-        '<circle cx="980" cy="315" r="190" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="24"/>'
-        f'<text x="72" y="120" fill="#e5b8c8" font-family="Arial,sans-serif" font-size="30" font-weight="700">{label}</text>'
-        '<text x="72" y="340" fill="#ffffff" font-family="Arial,sans-serif" font-size="72" font-weight="800">SPORGÜNDEM</text>'
-        f'<text x="72" y="405" fill="#d0c6d4" font-family="Arial,sans-serif" font-size="32">{sub}</text>'
-        '</svg>'
-    )
-    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
-
-
 def is_error_text(val: str) -> bool:
     u = (val or "").upper()
     return any(m in u for m in BAD_MARKERS)
@@ -200,43 +182,42 @@ def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
     pool = []
     headers = {"User-Agent": "SporGundemBot/1.0 (https://futbolgundem.github.io/sporgundems/)"}
 
-    # 1. Wikimedia Commons arama havuzu (birden fazla farklı görsel)
-    try:
-        params = urllib.parse.urlencode({
-            "action": "query",
-            "generator": "search",
-            "gsrnamespace": "6",
-            "gsrsearch": f"{commons_query} football",
-            "gsrlimit": "10",
-            "prop": "imageinfo",
-            "iiprop": "url|mime|width",
-            "iiurlwidth": "960",
-            "format": "json",
-        })
-        url = f"https://commons.wikimedia.org/w/api.php?{params}"
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=5) as r:
-            data = json.loads(r.read().decode("utf-8", errors="ignore"))
-        pages = (data.get("query") or {}).get("pages") or {}
-        for page in pages.values():
-            infos = page.get("imageinfo") or []
-            if not infos:
-                continue
-            info = infos[0]
-            mime = str(info.get("mime") or "").lower()
-            if "svg" in mime or "tiff" in mime:
-                continue
-            width = int(info.get("width") or 0)
-            if width and width < 400:
-                continue
-            img = (info.get("thumburl") or info.get("url") or "").strip()
-            if img.startswith("http") and img not in pool:
-                pool.append(img)
-    except Exception:
-        pass
+    if commons_query:
+        try:
+            params = urllib.parse.urlencode({
+                "action": "query",
+                "generator": "search",
+                "gsrnamespace": "6",
+                "gsrsearch": commons_query,
+                "gsrlimit": "12",
+                "prop": "imageinfo",
+                "iiprop": "url|mime|width",
+                "iiurlwidth": "960",
+                "format": "json",
+            })
+            url = f"https://commons.wikimedia.org/w/api.php?{params}"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=5) as r:
+                data = json.loads(r.read().decode("utf-8", errors="ignore"))
+            pages = (data.get("query") or {}).get("pages") or {}
+            for page in pages.values():
+                infos = page.get("imageinfo") or []
+                if not infos:
+                    continue
+                info = infos[0]
+                mime = str(info.get("mime") or "").lower()
+                if "svg" in mime or "tiff" in mime:
+                    continue
+                width = int(info.get("width") or 0)
+                if width and width < 400:
+                    continue
+                img = (info.get("thumburl") or info.get("url") or "").strip()
+                if img.startswith("http") and img not in pool:
+                    pool.append(img)
+        except Exception:
+            pass
 
-    # 2. Yedek: Wikipedia özet görseli
-    if wiki_title:
+    if not pool and wiki_title:
         for lang in ("en", "tr"):
             try:
                 slug = urllib.parse.quote(wiki_title.replace(" ", "_"))
@@ -256,7 +237,7 @@ def fetch_commons_pool(commons_query: str, wiki_title: str) -> list:
     return pool
 
 
-def resolve_image(entry_img: str, title_for_entity: str, item_seed: str, category: str, outlet: str) -> tuple:
+def resolve_image(entry_img: str, title_for_entity: str, item_seed: str) -> tuple:
     img = (entry_img or "").strip()
     if img and not img.startswith("data:image/svg+xml"):
         return img, False
@@ -264,11 +245,30 @@ def resolve_image(entry_img: str, title_for_entity: str, item_seed: str, categor
     wiki_title, commons_query = match_entity(title_for_entity)
     if commons_query or wiki_title:
         pool = fetch_commons_pool(commons_query, wiki_title)
-        if pool:
+        if len(pool) >= 2:
             idx = int(hashlib.md5(item_seed.encode("utf-8")).hexdigest(), 16) % len(pool)
             return pool[idx], True
+        if len(pool) == 1 and not img:
+            return pool[0], True
 
-    return make_svg_fallback(category, outlet), False
+    return "", False
+
+
+def decode_google_news_url(url: str) -> str:
+    m = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
+    if not m:
+        return url
+    token = m.group(1)
+    pad = "=" * (-len(token) % 4)
+    try:
+        raw = base64.urlsafe_b64decode(token + pad)
+        for cand in re.findall(rb"https?://[A-Za-z0-9./_%?=&-]+", raw):
+            s = cand.decode("utf-8", errors="ignore")
+            if "google.com" not in s:
+                return s
+    except Exception:
+        pass
+    return url
 
 
 def main() -> None:
@@ -320,14 +320,11 @@ def main() -> None:
                     item["bullets"] = bullets
                 retranslated += 1
 
-        cat = item.get("category") or "Dünya Futbol Gündemi"
-        outlet = item.get("outlet") or "SporGündem"
         seed = str(item.get("id") or item["url"])
         cur_img = (item.get("image") or "").strip()
-        # Eski tekil Wikipedia görsellerini de havuzdan dağıtmak için sıfırla
-        if "upload.wikimedia.org" in cur_img and "commons" not in cur_img.lower():
+        if cur_img.startswith("data:image/svg+xml"):
             cur_img = ""
-        new_img, used_pool = resolve_image(cur_img, title, seed, cat, outlet)
+        new_img, used_pool = resolve_image(cur_img, title, seed)
         item["image"] = new_img
         if used_pool:
             pool_filled += 1
@@ -343,7 +340,7 @@ def main() -> None:
             entries = parsed.entries or []
             if entries:
                 fetched_ok += 1
-            for entry in entries[:4]:
+            for entry in entries[:6]:
                 link = (entry.get("link") or "").strip()
                 raw_title = clean_text(entry.get("title") or "")
                 if not link or not raw_title or is_error_text(raw_title) or link in by_url:
@@ -356,8 +353,6 @@ def main() -> None:
                     extract_image(entry),
                     f"{raw_title} {title_tr}",
                     item_id,
-                    category,
-                    outlet,
                 )
                 if used_pool:
                     pool_filled += 1
@@ -376,7 +371,7 @@ def main() -> None:
                         f"{category} başlığı altında gelişmeler izleniyor.",
                     ],
                     "context": f"{outlet} üzerinden derlenen dış basın özeti.",
-                    "url": link,
+                    "url": decode_google_news_url(link) if "news.google.com" in link else link,
                     "sources": [outlet],
                 }
                 added += 1
@@ -385,8 +380,8 @@ def main() -> None:
 
     items = list(by_url.values())
     items.sort(key=lambda x: str(x.get("published_at") or ""), reverse=True)
-    items = items[:120]
 
+    pool_sizes = {k: len(v) for k, v in _POOL_CACHE.items()}
     payload = (
         {
             "updated_at": NOW_STR,
@@ -401,7 +396,7 @@ def main() -> None:
     print(
         f"[DONE] feeds_ok={fetched_ok}/{len(FEEDS)} purged={purged} "
         f"retranslated={retranslated} pool_filled={pool_filled} added={added} "
-        f"total={len(items)} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
+        f"total={len(items)} pools={pool_sizes} gt_fails={_GT_FAILS} mm_fails={_MM_FAILS} now_tr={NOW_STR}"
     )
 
 
