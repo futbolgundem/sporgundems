@@ -1,5 +1,62 @@
 [
   {
+    "id": "8facac33cad0115d",
+    "title": "Calvert-Lewin eski takımına kabus yaşatırken Leeds, Everton'a karşı üstünlük sağladı",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2027-01-02 01:04",
+    "image": "https://e1.365dm.com/27/01/1920x1080/skysports-premier-league-everton_7445967.jpg?20270101220629",
+    "bullets": [
+      "ÜCRETSİZ İZLEYİN: Premier Lig'de Leeds ile Everton arasındaki maçın öne çıkan anları.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/watch/video/13629236/leeds-united-3-1-everton-premier-league-highlights",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "3bde99446035d249",
+    "title": "Juventus'un kadrosu tıkanmış durumda: Yer açılması gerekiyor ve fazlalıkları elden çıkarmak yeterli değil. İşte Ocak ayı için plan",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2027-01-02 01:02",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2027/01/01/6b382204bbc4b.r_d.1500-870-2501.jpeg",
+    "bullets": [
+      "Spalletti, transfer döneminin sonunda Serie A ve UEFA listelerini yönetmek zorunda: Thuram'ın dönüşü ve Kelly veya Gatti'nin olası vedaları arasında",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Calciomercato/Juventus/01-01-2027/juve-rebus-liste-come-cambia-la-rosa-a-gennaio.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "02496c5b95618bda",
+    "title": "Pickford için kötü geçen gecede Calvert-Lewin parladı, Leeds Everton'ı ezip geçti",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2027-01-02 01:00",
+    "image": "https://e1.365dm.com/27/01/1920x1080/skysports-leeds-everton_7445961.jpg?20270101214811",
+    "bullets": [
+      "Dominic Calvert-Lewin, eski kulübüne karşı parladı. Leeds, Jordan Pickford'un İngiltere millî takımındaki takım arkadaşı James Trafford'un ardından neden ikinci kaleci olduğunu gösterdiği bir gecede Everton'ı 3-1 gibi rahat bir skorla mağlup etti.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/leeds-united-vs-everton/report/559629",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
     "id": "a1e989b2e9136f8d",
     "title": "Şefin anlattığı Modriç ve aile yemeği: Şans getiren üzümlerle, ama \"onun\" pennette makarnası olmadan",
     "outlet": "Gazzetta",
