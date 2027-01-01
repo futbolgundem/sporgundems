@@ -1,5 +1,62 @@
 [
   {
+    "id": "10397b6fed4f9a97",
+    "title": "My family received death threats - Calvert-Lewin",
+    "outlet": "BBC Sport",
+    "category": "Dünya Futbol Gündemi",
+    "source": "BBC Sport",
+    "tone": "Nötr",
+    "published_at": "2027-01-02 02:00",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/39b4/live/c743e140-0633-11f2-8527-71940bf75952.jpg",
+    "bullets": [
+      "Leeds United striker Dominic Calvert-Lewin says that his family received death threats when he left Everton in 2025.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "BBC Sport üzerinden derlenen dış basın özeti.",
+    "url": "https://www.bbc.co.uk/sport/football/articles/crgqq3ny2q4no?at_medium=RSS&at_campaign=rss",
+    "sources": [
+      "BBC Sport"
+    ]
+  },
+  {
+    "id": "6de2f1cd716fa91d",
+    "title": "Moreira e Pulisic non al meglio: rischio panchina a Monza. Pronto Jashari",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2027-01-02 01:34",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2027/01/01/6b381676b1481.r_d.414-355-6384.jpeg",
+    "bullets": [
+      "I due talenti di Amorim non sono al 100% e, con tante partite a gennaio, potrebbero non venire rischiati. Provati Hutchinson a destra e lo svizzero da centrocampista-trequartista con Musah e Modric",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Milan/01-01-2027/formazione-milan-moreira-e-pulisic-fuori-pronti-jashari-e-hutchinson.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "a81246ad06e3a314",
+    "title": "Arteta: Saka closing in on Arsenal return against Ipswich",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2027-01-02 01:30",
+    "image": "https://e1.365dm.com/26/10/1920x1080/skysports-premier-league-arsenal_7380052.jpg?20261018171440",
+    "bullets": [
+      "Arsenal forward Bukayo Saka could return from injury when the Gunners face Ipswich on Saturday, according to manager Mikel Arteta.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/football/news/12040/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
     "id": "8facac33cad0115d",
     "title": "Calvert-Lewin eski takımına kabus yaşatırken Leeds, Everton'a karşı üstünlük sağladı",
     "outlet": "Sky Sports",
@@ -622,6 +679,25 @@
     ],
     "context": "Sky Sports üzerinden derlenen dış basın özeti.",
     "url": "https://www.skysports.com/darts/news/12040/13629061/world-darts-championship-ross-smith-hammers-gary-anderson-as-ryan-joyce-defeats-alan-soutar-to-reach-semi-finals",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "33e9268008379624",
+    "title": "Teenager Knight scores four as Gloucester rout Bristol after snow delay",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2027-01-01 18:35",
+    "image": "https://e1.365dm.com/27/01/1920x1080/skysports-will-knight-gloucester_7445975.jpg?20270101221740",
+    "bullets": [
+      "Gloucester wing Will Knight had a night to remember with four tries as his side convincingly won a West Country derby against Bristol in front of a sold-out crowd at Kingsholm.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/rugby-union/gloucester-vs-bristol/report/113871",
     "sources": [
       "Sky Sports"
     ]
