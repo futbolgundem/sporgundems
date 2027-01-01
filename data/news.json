@@ -1,5 +1,62 @@
 [
   {
+    "id": "277b8b30649c0490",
+    "title": "Diallo-Milan, mümkün mü? İlgi var, ancak henüz görüşme yok. İşte maliyeti şu kadar.",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2027-01-01 23:59",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2027/01/01/6b3813878e130.r_d.1466-414-4232.jpeg",
+    "bullets": [
+      "United'da forma giyen Fildişi Sahilli oyuncu, Milan'ın beğenisini kazanmış durumda ve Manchester'da Amorim tarafından çalıştırılmıştı. İki husus: pozisyonu ve fiyatı",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Milan/01-01-2027/diallo-milan-costi-trattativa-richiesta-del-manchester-united.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
+    "id": "3da1bbbbbf84d4a4",
+    "title": "Longstaff'ın MUHTEŞEM GOLÜ Leeds'in Everton karşısındaki farkı ikiye katladı",
+    "outlet": "Sky Sports",
+    "category": "Transfer Radarı",
+    "source": "Sky Sports",
+    "tone": "Nötr",
+    "published_at": "2027-01-01 23:33",
+    "image": "https://e2.365dm.com/27/01/1920x1080/skysports-premier-league-leeds_7445926.jpg?20270101203809",
+    "bullets": [
+      "Sean Longstaff'ın attığı güzel golle Leeds, Premier Lig'de Everton karşısında farkı ikiye çıkardı.",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Sky Sports üzerinden derlenen dış basın özeti.",
+    "url": "https://www.skysports.com/watch/video/13629221/goal-s-longstaff-24-leeds-2-0-everton",
+    "sources": [
+      "Sky Sports"
+    ]
+  },
+  {
+    "id": "0f55716d6acc9c90",
+    "title": "Liderlikten takım dışına: Cagliari, Mina vakası. Pisacane: \"Kulübün kararı.\" Ancak savunma hattında acil durum var...",
+    "outlet": "Gazzetta",
+    "category": "Dünya Futbol Gündemi",
+    "source": "Gazzetta",
+    "tone": "Nötr",
+    "published_at": "2027-01-01 23:33",
+    "image": "https://dimages2.gazzettaobjects.it/files/image_640_384/files/fp/uploads/2026/10/13/6ace93a26fccf.r_d.1428-548-2748.jpeg",
+    "bullets": [
+      "Kırmızı-mavili takımın önemli bir parçası olan Kolombiyalı oyuncu artık resmen teknik kadronun dışında (Nzola da onunla birlikte). Tatilden geç dönmesinden kulübün ona olan güveninin kaybolmasına kadar: İşte hikâye böyle.",
+      "Dünya Futbol Gündemi başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Gazzetta üzerinden derlenen dış basın özeti.",
+    "url": "https://www.gazzetta.it/Calcio/Serie-A/Cagliari/01-01-2027/cagliari-caso-mina-e-fuori-dal-progetto.shtml",
+    "sources": [
+      "Gazzetta"
+    ]
+  },
+  {
     "id": "720db233015d3168",
     "title": "Juventus'tan Kenan Yıldız: PSG 75 milyon avro artı bonuslar teklif edecek, Arsenal de peşinde - Yahoo Sports",
     "outlet": "Google News / Kenan",
@@ -225,6 +282,25 @@
     "url": "https://www.gazzetta.it/scommesse/pronostici/calcio/serie-a/01-01-2027/pronostico-monza-milan-risultato-ia-17-giornata-83684.shtml?refresh_ce",
     "sources": [
       "Gazzetta"
+    ]
+  },
+  {
+    "id": "9873d28d8d06be30",
+    "title": "Transfer haberleri CANLI: Arsenal'den Nusa hakkında son durum, Paz'ın transferi; Man Utd'nin anlaşması - London Evening Standard",
+    "outlet": "Google News / Transfer",
+    "category": "Transfer Radarı",
+    "source": "Google News / Transfer",
+    "tone": "Nötr",
+    "published_at": "2027-01-01 20:50",
+    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
+    "bullets": [
+      "Transfer haberleri CANLI: Arsenal'den Nusa hakkında son haberler, Paz'ın transferi; Man Utd'nin anlaşması London Evening Standard",
+      "Transfer Radarı başlığı altında gelişmeler izleniyor."
+    ],
+    "context": "Google News / Transfer üzerinden derlenen dış basın özeti.",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQWHdZa0FwMXNiRGNxaUh6TEwwSHVtTnJGRWVoRFFEUGhHRVFrdmlhNzczTzJ1dVRtZ0t4T19EMkxNM2J5LU5kVk5qMGtJdzhxaHFzM0hNTlVQcFNsZWtmU1lLeWF1eHdrSFRiNldkY2R4UUhjSDlHSmNRYjB3a3JjUldTbWpwWHJSbmpSS1IxbmJaTm9ua2V6aWxNRWZtR3dGd0IySl82ODE3eWJkcmFsSTBabG5Md1F6OUNGblBzTDI2WE54ZEp1eTdiOGw?oc=5",
+    "sources": [
+      "Google News / Transfer"
     ]
   },
   {
@@ -1831,7 +1907,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-31 17:19",
-    "image": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arsenal, Juventus'un forveti Kenan Yıldız için harekete geçecek; yarışta PSG önde Get French Football News",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -1869,7 +1945,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-31 17:03",
-    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Juventus 120 milyon avroluk sınır belirlerken PSG henüz Yıldız için teklif vermedi Football Italia",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -2040,7 +2116,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-31 16:01",
-    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arsenal, PSG'nin hedefindeki kanat oyuncusu için yarışa katıldı Daily Cannon",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -2097,7 +2173,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-31 15:41",
-    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "SportMediaset: PSG, Yildiz'ın maliyetini düşürmek için Juventus'a Kolo Muani transferinde indirim yapmaya hazır Goal.com",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -2496,7 +2572,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-31 14:00",
-    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Juventus 120 milyon avroluk sınır belirlerken PSG henüz Yıldız için teklif vermedi Yahoo Sports",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -3047,7 +3123,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-31 10:08",
-    "image": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Lisandro Martínez'in United'daki geleceğine dair şüpheler artarken Manchester United ve Everton, John Stones'u İngiltere'ye geri getirmekle ilgileniyor - Paper Talk Sky Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -3370,7 +3446,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-31 02:01",
-    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Transfer haberleri CANLI: Arsenal şok bir hamle yaptı; Chelsea'nin teklifleri doğrulandı London Evening Standard",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -3503,7 +3579,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-31 01:10",
-    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Sunderland transfer haberleri, söylentileri ve dedikoduları: Anlaşmalar, imzalar, kiralık oyuncular ve sözleşmelerle ilgili canlı güncellemeler ve son haberler Sky Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -3617,7 +3693,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-30 23:51",
-    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Penn State'in Transfer Etmeyi Hedeflediği Oyun Kurucular Arasında DaOne Owens da Olabilir Yahoo Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -4491,7 +4567,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-30 16:28",
-    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Manchester City Transfer Söylentisi: Arsenal, Chelsea ve Bayern'in İlgi Göstermesi Üzerine Phil Foden'ın Takımdan Ayrılmayı Düşündüğü Bildiriliyor Dave.Sport",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5023,7 +5099,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-30 13:52",
-    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Futbol transferleri, söylentiler, piyasa değerleri ve haberler | Transfermarkt Transfermarkt",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5156,7 +5232,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-30 11:53",
-    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Liverpool transfer söylentileri: Cody Gakpo BBC",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5175,7 +5251,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-30 11:00",
-    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arsenal, RB Leipzig tarafından Antonio Nusa için yaz transfer dönemini beklemesi konusunda teşvik edildi - Transfer Söylentileri | Futbol Haberleri Sky Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5270,7 +5346,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-30 01:33",
-    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Transfer haberleri CANLI: Arsenal Nusa'da ilerleme kaydetti; Haaland maddesi; Man Utd forvetiyle anlaşma London Evening Standard",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5365,7 +5441,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-29 12:30",
-    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Juventus, PSG'nin Yıldız için yarın teklif vermesini bekliyor: Rakamlar, Jorge Mendes'in rolü ve Fransız kulübünün alternatifleri Goal.com",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5384,7 +5460,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-29 12:00",
-    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arsenal Transfer Haberleri Bugün: Topçular, Ocak ayında 35 milyon Avroluk forveti kadrosuna katmak için baskı yapıyor www.footballtransfers.com",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5422,7 +5498,7 @@
     "source": "Google News / Arda",
     "tone": "Nötr",
     "published_at": "2026-12-29 10:23",
-    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Cristiano Ronaldo, Türkiye'den Arda Güler'i yeni nesil elit oyuncular arasında gösterdi | Daily Sabah Daily Sabah",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5517,7 +5593,7 @@
     "source": "Google News / Arda",
     "tone": "Nötr",
     "published_at": "2026-12-29 00:25",
-    "image": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Real Madrid'in yıldızı Yılın Golü için Maradona Ödülü'nü kazandı Yahoo Sports",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5536,7 +5612,7 @@
     "source": "Google News / Arda",
     "tone": "Nötr",
     "published_at": "2026-12-29 00:04",
-    "image": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arda Güler, Maradona Ödülü'nü ve La Liga Sezonun Golü Ödülü'nü kazandı Citi Sports Online",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5555,7 +5631,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-28 23:30",
-    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Haber: Juventus, Kenan Yıldız'ı 120 milyon avronun altında satmayacak Black & White & Read All Over Sky Italia: Juventus tavrını koruyor; Kenan Yıldız'ı satmak istemiyor Black & White & Read All Over Fransız medyası",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5574,7 +5650,7 @@
     "source": "Google News / Arda",
     "tone": "Nötr",
     "published_at": "2026-12-28 22:50",
-    "image": "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arda Güler, 2026 Globe Soccer Ödülleri'nde Maradona Ödülü'nü aldı Real Madrid CF | Resmi Web Sitesi",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5631,7 +5707,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-28 19:29",
-    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "PSG ve Arsenal'in ilgilendiği Kenan Yıldız'ın fiyatı 120 milyon avro olarak belirlendi Football Italia",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5650,7 +5726,7 @@
     "source": "Google News / Arda",
     "tone": "Nötr",
     "published_at": "2026-12-28 18:45",
-    "image": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Bugün, 28 Aralık 2026 tarihli Real Madrid haberleri ve söylentileri: Kylian Mbappe, Arda Güler, Cristiano Ronaldo ve daha fazlası World Soccer Talk",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5688,7 +5764,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-28 18:01",
-    "image": "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "PSG'li kanat oyuncusunun transfer kararı Arsenal Daily Cannon için karışık haberler içeriyor",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5745,7 +5821,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-28 15:52",
-    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Eski Bayern Münih oyuncusu 100 milyon avro değerinde mi? Kenan Yıldız, muhteşem bir kış transferine hazırlanıyor olabilir Goal.com",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5783,7 +5859,7 @@
     "source": "Google News / Kenan",
     "tone": "Nötr",
     "published_at": "2026-12-28 15:26",
-    "image": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Juventus, PSG'nin Kenan Yıldız için yaptığı ilk teklifi reddedecek, 100 milyon avro gerekiyor Yahoo Sports",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5802,7 +5878,7 @@
     "source": "Google News / Arda",
     "tone": "Nötr",
     "published_at": "2026-12-28 14:18",
-    "image": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Arda Güler'in bu sezondaki 10 asisti Real Madrid CF | Resmi Web Sitesi",
       "Dış Basında Türkler başlığı altında gelişmeler izleniyor."
@@ -5840,7 +5916,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-28 11:00",
-    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Rayan Cherki, ilk 11'deki yerini kaybettikten sonra Manchester City'deki geleceğini düşünüyor - Gazetelerden Haberler | Futbol Haberleri Sky Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5916,7 +5992,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-23 11:00",
-    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Premier Lig transfer haberleri: Her kulübün 2027 Ocak transfer döneminde yapmayı planladığı şeyler Sky Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
@@ -5935,7 +6011,7 @@
     "source": "Google News / Transfer",
     "tone": "Nötr",
     "published_at": "2026-12-21 11:00",
-    "image": "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
     "bullets": [
       "Manchester United, Ocak ayı transfer döneminde Fulham'ın savunma oyuncusu Antonee Robinson'a olan ilgisini yeniden canlandırmaya hazırlanıyor - Paper Talk Sky Sports",
       "Transfer Radarı başlığı altında gelişmeler izleniyor."
